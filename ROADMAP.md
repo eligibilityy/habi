@@ -23,7 +23,7 @@ Which Habi components are built and which are planned. Built components have a d
 | ID number input        | Planned |
 | [Inset text]           | Built   |
 | [Link]                 | Built   |
-| Mobile number input    | Planned |
+| [Mobile number input]  | Built   |
 | [Modal]                | Built   |
 | Name fields            | Planned |
 | [Notification]         | Built   |
@@ -70,6 +70,7 @@ Which Habi components are built and which are planned. Built components have a d
 [File input]: https://habi.yiliya.studio/docs/components/file-input
 [Inset text]: https://habi.yiliya.studio/docs/components/inset-text
 [Link]: https://habi.yiliya.studio/docs/components/link
+[Mobile number input]: https://habi.yiliya.studio/docs/components/mobile-number-input
 [Modal]: https://habi.yiliya.studio/docs/components/modal
 [Notification]: https://habi.yiliya.studio/docs/components/notification
 [Official banner]: https://habi.yiliya.studio/docs/components/official-banner
