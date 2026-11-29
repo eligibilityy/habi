@@ -220,6 +220,27 @@
       ]
     },
     {
+      "name": "mobile-number-input",
+      "type": "registry:ui",
+      "title": "Mobile number input",
+      "description": "Lets people enter a Philippine mobile number, with +63 already filled in.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/habi/ui/mobile-number-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/habi/ui/mobile-number-input.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "modal",
       "type": "registry:ui",
       "title": "Modal",

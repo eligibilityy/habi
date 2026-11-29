@@ -38,6 +38,9 @@ import LinkDemo from "./link-demo";
 import LinkExternal from "./link-external";
 import LinkNext from "./link-next";
 import LinkStandalone from "./link-standalone";
+import MobileNumberInputDemo from "./mobile-number-input-demo";
+import MobileNumberInputDisabled from "./mobile-number-input-disabled";
+import MobileNumberInputValidation from "./mobile-number-input-validation";
 import ModalDemo from "./modal-demo";
 import ModalForm from "./modal-form";
 import NotificationDemo from "./notification-demo";
@@ -118,6 +121,9 @@ export const examples: Record<string, ComponentType> = {
   "link-external": LinkExternal,
   "link-next": LinkNext,
   "link-standalone": LinkStandalone,
+  "mobile-number-input-demo": MobileNumberInputDemo,
+  "mobile-number-input-disabled": MobileNumberInputDisabled,
+  "mobile-number-input-validation": MobileNumberInputValidation,
   "modal-demo": ModalDemo,
   "modal-form": ModalForm,
   "notification-demo": NotificationDemo,

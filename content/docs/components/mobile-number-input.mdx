@@ -1,8 +1,9 @@
 ---
 title: Mobile number input
 description: Lets people enter a Philippine mobile number, with +63 already filled in.
-status: planned
 ---
+
+<ComponentPreview name="mobile-number-input-demo" />
 
 ## When to use
 
@@ -11,39 +12,165 @@ Use a mobile number input when you need a Philippine mobile number, like to send
 Use something else when:
 
 - **The number can be from another country.** Use a [Text input](/docs/components/text-input) with `type="tel"`.
+- **You need a landline.** Landline numbers have area codes and different lengths. Use a [Text input](/docs/components/text-input) with `type="tel"`.
 
-## How it will look and work
+## Installation
 
-- **A Text input with +63 fixed at the start,** in secondary text with a divider. People don't type or delete it.
-- **The number is shown in groups** as people type: 917 123 4567.
-- **It accepts the number however people write it:** 0917…, 917… or +63917…, with or without spaces.
-- **A hint says why you need it,** like "We'll send a one-time PIN (OTP) to this number."
-- **States** match Text input: Default, Hover, Focus, Error and Disabled.
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/mobile-number-input.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Field](/docs/components/field#installation) first, then install the packages this component uses:
+
+```npm
+npm install @base-ui/react class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/mobile-number-input.tsx"
+  title="components/ui/mobile-number-input.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/mobile-number-input.variants.ts"
+  title="components/ui/mobile-number-input.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Put the mobile number input in a [Field](/docs/components/field), so its label, hint and errors are linked to it.
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
+import { MobileNumberInput } from "@/components/ui/mobile-number-input";
+
+<Field>
+  <FieldLabel required>Mobile number</FieldLabel>
+  <MobileNumberInput required />
+  <FieldDescription>
+    We'll send a one-time PIN (OTP) to this number.
+  </FieldDescription>
+  <FieldError match="valueMissing">Enter your mobile number.</FieldError>
+</Field>;
+```
+
++63 sits at the start of the field, so people only type the rest. The field accepts the number however people write it: 0917 123 4567, 917-123-4567 or +63 917 123 4567. It removes the 0 or +63 at the start, keeps only the digits, and groups them as people type: 917 123 4567. Letters are ignored.
+
+The field's value is the grouped number, like `"917 123 4567"`. To store or send it, use `parseMobileNumber`. It returns the number in E.164 format, like `"+639171234567"`, or `null` if it isn't a Philippine mobile number.
+
+```tsx
+import { parseMobileNumber } from "@/components/ui/mobile-number-input";
+
+parseMobileNumber("0917 123 4567"); // "+639171234567"
+parseMobileNumber("917 123"); // null
+```
+
+`parseMobileNumber` lives in a client component file, so a server can't call it. Check the number again on the server: a valid value has 10 digits, starting with 9.
+
+## Examples
+
+### Validation
+
+Check the number when people submit the form. Return a message from the field's `validate` function when `parseMobileNumber` returns `null`, and show it with `<FieldError match="customError">`.
+
+<ComponentPreview name="mobile-number-input-validation" />
+
+### Disabled
+
+Only disable a mobile number input when people can't change the number, and say why in the hint.
+
+<ComponentPreview name="mobile-number-input-disabled" />
 
 ## Content guidelines
 
-- **Show +63,** so people don't have to type the country code.
+- **Say why you need the number** in the hint, like "We'll send a one-time PIN (OTP) to this number."
 - **Use one field.** Don't split the number across several boxes.
-- **Errors say what to type:** "Enter a mobile number, like 917 123 4567."
-- **Don't make it the only way back into an account.** Many households share one phone.
+- **Errors say what to type:** "Enter a mobile number, like 917 123 4567." For an empty required field, use "Enter your mobile number."
+- **Don't make it the only way back into an account.** Many households share one phone, and people change SIMs.
+- **If you use a placeholder,** show the format, like "917 123 4567". It's not a replacement for the label or hint.
+
+## Props
+
+The label, hint and errors are [Field](/docs/components/field#props) parts. See their props there.
+
+`MobileNumberInput` accepts the props of Base UI's [Input](https://base-ui.com/react/components/input), like `onValueChange`, `required`, `placeholder` and `name`, except `type`, which is always `tel`.
+
+<PropsTable
+  rows={[
+    {
+      name: "value",
+      type: "string",
+      description:
+        "The number, when you control it. Written any way people write it, it's shown grouped, like 917 123 4567.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description:
+        'The number to start with, if you leave out `value`. Takes any format, like "+639171234567".',
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, eventDetails) => void",
+      description:
+        'Called with the grouped number, like "917 123 4567", as people type.',
+    },
+    {
+      name: "autoComplete",
+      type: "string",
+      default: '"tel-national"',
+      description:
+        "Lets browsers fill in a saved number. The field removes the 0 or +63 the browser adds.",
+    },
+  ]}
+/>
 
 ## Accessibility
 
-- **The label names the field,** and screen readers hear +63 with it.
-- **The prefix is part of the field,** not something people type or delete.
-- **On phones,** it opens the number keypad and can fill in a saved number.
-- **Errors** sit below the field, with an icon and text.
+### What Habi handles
+
+- **Labels, hints and errors** are linked to the field, so screen readers read them when it gets focus.
+- **Screen readers hear +63 with the label,** like "Mobile number +63". People can't type or delete it, and pressing it puts the caret in the field.
+- **On phones,** `type="tel"` opens the number keypad.
+- **Saved numbers:** browsers can fill in a saved number, and pasting works. Either way, the field removes the 0 or +63 at the start.
+- **The caret stays where people are typing** while the groups change, and deleting the space between groups deletes the digit next to it.
+- **Focus:** a 2px blue outline shows which field is active.
+
+### What you need to do
+
+- **Give every mobile number input a visible `FieldLabel`.** A placeholder isn't a label.
+- **Write a hint that says why you need the number.** People are more willing to share a number when they know what it's for.
+- **Show an error that says what to type,** not just that the number is wrong.
+- **Use Base UI's `Form`**, or your own submit handling, to move focus to the first field with an error after people submit.
 
 ## Related components
 
-- [Text input](/docs/components/text-input): the field it's built from.
+- [Field](/docs/components/field): gives the mobile number input its label, hint and errors.
+- [Text input](/docs/components/text-input): for numbers from other countries, and landlines.
 - [OTP input](/docs/components/otp-input): for the code you send to the number.
 
 ## Figma
-
-<FigmaExport
-  name="mobile-number-input"
-  alt="Mobile number input's Figma page: anatomy, states, usage and accessibility notes."
-/>
 
 [Open Mobile number input in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=31-36).
