@@ -17,6 +17,7 @@
     "link",
     "mobile-number-input",
     "modal",
+    "name-fields",
     "notification",
     "official-banner",
     "otp-input",
@@ -34,7 +35,6 @@
     "tooltip",
     "warning-text",
     "---Planned---",
-    "name-fields",
     "error-summary",
     "summary-list",
     "privacy-consent"
