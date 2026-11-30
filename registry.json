@@ -193,6 +193,23 @@
       ]
     },
     {
+      "name": "id-number-input",
+      "type": "registry:ui",
+      "title": "ID number input",
+      "description": "Lets people enter a government ID number, grouped the way it's printed on the card.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/text-input.json",
+        "https://habi.yiliya.studio/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/habi/ui/id-number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "inset-text",
       "type": "registry:ui",
       "title": "Inset text",

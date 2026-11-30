@@ -33,6 +33,9 @@ import DetailsDemo from "./details-demo";
 import FieldDemo from "./field-demo";
 import FileInputDemo from "./file-input-demo";
 import FileInputValidation from "./file-input-validation";
+import IdNumberInputDemo from "./id-number-input-demo";
+import IdNumberInputTypes from "./id-number-input-types";
+import IdNumberInputValidation from "./id-number-input-validation";
 import InsetTextDemo from "./inset-text-demo";
 import LinkDemo from "./link-demo";
 import LinkExternal from "./link-external";
@@ -116,6 +119,9 @@ export const examples: Record<string, ComponentType> = {
   "field-demo": FieldDemo,
   "file-input-demo": FileInputDemo,
   "file-input-validation": FileInputValidation,
+  "id-number-input-demo": IdNumberInputDemo,
+  "id-number-input-types": IdNumberInputTypes,
+  "id-number-input-validation": IdNumberInputValidation,
   "inset-text-demo": InsetTextDemo,
   "link-demo": LinkDemo,
   "link-external": LinkExternal,
