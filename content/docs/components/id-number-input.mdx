@@ -1,8 +1,9 @@
 ---
 title: ID number input
 description: Lets people enter a government ID number, grouped the way it's printed on the card.
-status: planned
 ---
+
+<ComponentPreview name="id-number-input-demo" />
 
 ## When to use
 
@@ -10,44 +11,188 @@ Use an ID number input when you ask for one of these numbers:
 
 - **PhilSys Card Number (PCN):** 0000-0000-0000-0000.
 - **TIN:** 000-000-000-000.
-- **SSS number.**
-- **PhilHealth number.**
-- **Pag-IBIG MID number.**
+- **SSS number:** 00-0000000-0.
+- **PhilHealth number (PIN):** 00-000000000-0.
+- **Pag-IBIG MID number:** 0000-0000-0000.
 
 Use something else when:
 
 - **The number isn't on this list.** Use a [Text input](/docs/components/text-input) with a hint that shows the format.
 
-## How it will look and work
+## Installation
 
-- **A Text input that groups the digits as people type,** with the grouping printed on each card. Dashes appear by themselves.
-- **People can type or paste the number** with or without dashes and spaces.
-- **The label gives the ID's full name and short name,** like "PhilSys Card Number (PCN)".
-- **A hint says where to find it,** like "The 16-digit number on the front of your PhilID."
-- **States:** Default, Hover, Focus and Error. Required adds the red asterisk.
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/id-number-input.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Field](/docs/components/field#installation) and [Text input](/docs/components/text-input#installation) first, then install the packages this component uses:
+
+```npm
+npm install @base-ui/react
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/id-number-input.tsx"
+  title="components/ui/id-number-input.tsx"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Put the ID number input in a [Field](/docs/components/field), so its label, hint and errors are linked to it. Set `idType` to the ID you're asking for.
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
+import { IdNumberInput } from "@/components/ui/id-number-input";
+
+<Field>
+  <FieldLabel required>PhilSys Card Number (PCN)</FieldLabel>
+  <IdNumberInput idType="philsys" required />
+  <FieldDescription>
+    The 16-digit number on the front of your PhilID.
+  </FieldDescription>
+  <FieldError match="valueMissing">
+    Enter your PhilSys Card Number (PCN).
+  </FieldError>
+</Field>;
+```
+
+People can type or paste the number with or without dashes and spaces. The field keeps only the digits and adds the dashes as people type, like 1234-5678-. Letters are ignored.
+
+The field's value is the grouped number, like `"1234-5678-9012-3456"`. Three helpers work with it:
+
+```tsx
+import {
+  checkIdNumber,
+  formatIdNumber,
+  parseIdNumber,
+} from "@/components/ui/id-number-input";
+
+checkIdNumber("1234-5678-9012", "philsys"); // "too-short"
+parseIdNumber("1234-5678-9012-3456", "philsys"); // "1234567890123456"
+formatIdNumber("1234567890123456", "philsys"); // "1234-5678-9012-3456"
+```
+
+- **`checkIdNumber`** checks only the number of digits. It returns `"too-short"`, `"too-long"` or `null`.
+- **`parseIdNumber`** returns the digits to store, without dashes, or `null` if the length is wrong.
+- **`formatIdNumber`** groups a number the way the field does, like on a summary page.
+
+The helpers live in a client component file, so a server can't call them. Check the number again on the server, against the agency's records.
+
+## Examples
+
+### ID types
+
+Each ID type groups its digits the way they're printed on the card.
+
+<ComponentPreview name="id-number-input-types" />
+
+### Validation
+
+Check the length when people submit the form. Return a message from the field's `validate` function based on `checkIdNumber`, and show it with `<FieldError match="customError">`.
+
+<ComponentPreview name="id-number-input-validation" />
 
 ## Content guidelines
 
-- **Group the digits the way they're printed on the card.**
-- **Don't make people type the dashes.**
-- **Say where to find the number,** like "Your Taxpayer Identification Number from the BIR."
+- **Label the ID with its full name and its short name,** like "PhilSys Card Number (PCN)", so people know which card to get.
+- **Say where to find the number,** like "The 16-digit number on the front of your PhilID."
+- **Don't make people type the dashes.** The field adds them.
 - **Only check the length here.** Let the agency's records check the rest, and say so if the number isn't found: "We couldn't find this number in our records."
+- **Errors say what to do:** "This number is too short. Check your ID again."
+- **If you use a placeholder,** show the format, like "0000-0000-0000-0000". It's not a replacement for the label or hint.
+
+## Props
+
+The label, hint and errors are [Field](/docs/components/field#props) parts. See their props there.
+
+`IdNumberInput` accepts the props of [Text input](/docs/components/text-input#props), like `onValueChange`, `required`, `placeholder` and `name`, except `type`.
+
+<PropsTable
+  rows={[
+    {
+      name: "idType",
+      type: '"philsys" | "tin" | "sss" | "philhealth" | "pag-ibig"',
+      required: true,
+      description:
+        "Which ID the number is from. Sets how its digits are grouped.",
+    },
+    {
+      name: "value",
+      type: "string",
+      description:
+        "The number, when you control it. With or without dashes and spaces, it's shown grouped.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "The number to start with, if you leave out `value`.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, eventDetails) => void",
+      description:
+        'Called with the grouped number, like "1234-5678-", as people type.',
+    },
+    {
+      name: "inputMode",
+      type: "string",
+      default: '"numeric"',
+      description: "Opens the number keypad on phones.",
+    },
+    {
+      name: "autoComplete",
+      type: "string",
+      default: '"off"',
+      description:
+        "Browsers have no autofill value for ID numbers, so this stops them suggesting other answers.",
+    },
+  ]}
+/>
 
 ## Accessibility
 
-- **The label says the ID's name in full,** so people know which card to get.
-- **On phones,** it opens the number keypad when the ID is all numbers.
-- **Errors** sit below the field, with an icon and text.
+### What Habi handles
+
+- **Labels, hints and errors** are linked to the field, so screen readers read them when it gets focus.
+- **On phones,** `inputMode="numeric"` opens the number keypad.
+- **Pasting works,** with or without dashes and spaces.
+- **The caret stays where people are typing** while the dashes move, and deleting a dash deletes the digit next to it.
+- **Spelling checks are off,** so the number isn't underlined as a mistake.
+- **Focus:** a 2px blue outline shows which field is active.
+
+### What you need to do
+
+- **Give every ID number input a visible `FieldLabel`** with the ID's full name. A placeholder isn't a label.
+- **Write a hint that says where to find the number.**
+- **Show an error that says what to do,** not just that the number is wrong.
+- **Use Base UI's `Form`**, or your own submit handling, to move focus to the first field with an error after people submit.
 
 ## Related components
 
-- [Text input](/docs/components/text-input): the field it's built from.
+- [Field](/docs/components/field): gives the ID number input its label, hint and errors.
+- [Text input](/docs/components/text-input): the field it's built from, and for ID numbers that aren't on the list.
+- [Mobile number input](/docs/components/mobile-number-input): for Philippine mobile numbers.
 
 ## Figma
-
-<FigmaExport
-  name="id-number-input"
-  alt="ID number input's Figma page: anatomy, ID types, states, usage and accessibility notes."
-/>
 
 [Open ID number input in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=32-78).
