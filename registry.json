@@ -409,6 +409,29 @@
       ]
     },
     {
+      "name": "privacy-consent",
+      "type": "registry:ui",
+      "title": "Privacy consent",
+      "description": "Tells people how their personal data is used, and asks them to agree when the law needs it.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/checkbox.json",
+        "https://habi.yiliya.studio/r/field.json",
+        "https://habi.yiliya.studio/r/link.json"
+      ],
+      "files": [
+        {
+          "path": "registry/habi/ui/privacy-consent.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/habi/ui/privacy-consent.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",

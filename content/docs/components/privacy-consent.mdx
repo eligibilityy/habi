@@ -1,35 +1,201 @@
 ---
 title: Privacy consent
 description: Tells people how their personal data is used, and asks them to agree when the law needs it.
-status: planned
 ---
+
+<ComponentPreview name="privacy-consent-demo" />
 
 ## When to use
 
-Use privacy consent when a service collects personal data and needs people's consent to use it, under the Data Privacy Act of 2012 (RA 10173).
+Use privacy consent when a service collects personal data and needs people's consent to use it, under the Data Privacy Act of 2012 (RA 10173). Put it just before the button that sends the form.
 
 When the agency uses the data under a law, not consent, show the notice and link without the checkbox.
 
-## How it will look and work
+## Installation
 
-- **A title:** "How we use your personal data".
-- **A short notice** in plain words: what you collect, why, how long you keep it and who sees it.
-- **A link to the full privacy notice.**
-- **A checkbox** that starts unchecked and covers only this purpose.
-- **States:** Default, Checked and Error.
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/privacy-consent.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Field](/docs/components/field#installation), [Checkbox](/docs/components/checkbox#installation) and [Link](/docs/components/link#installation) first, then install the packages this component uses:
+
+```npm
+npm install class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/privacy-consent.tsx"
+  title="components/ui/privacy-consent.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/privacy-consent.variants.ts"
+  title="components/ui/privacy-consent.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Write the short notice as the children, link to the full notice with `noticeHref`, and set the checkbox's label with `consent`.
+
+```tsx
+import { PrivacyConsent } from "@/components/ui/privacy-consent";
+
+<PrivacyConsent
+  noticeHref="/privacy"
+  consent="I agree to NBI using my personal data for this application"
+  errorMessage="Check the box to agree to how NBI uses your personal data."
+>
+  <p>
+    NBI uses your name, date of birth and ID photo only to process your
+    clearance. We keep them for 5 years and do not share them outside the
+    government.
+  </p>
+</PrivacyConsent>;
+```
+
+The checkbox starts unchecked, and is required by default. It's a [Field](/docs/components/field), so a form sends `privacyConsent` when it's checked. Set `name` to change it.
+
+The link opens the full notice in a new tab, so people don't lose what they've entered, and its text says so: "Read the privacy notice (opens in new tab)".
+
+## Examples
+
+### Validation
+
+Inside Base UI's `Form`, the form won't send until people check the box, and the error shows below it. To show the error after your own or your server's check, like with an [Error summary](/docs/components/error-summary), set `invalid`, and give the checkbox an `id` to link to.
+
+<ComponentPreview name="privacy-consent-validation" />
+
+### Notice only
+
+When the agency uses the data under a law, leave out `consent`. People can't refuse, so there's no checkbox. The notice just tells them what happens.
+
+<ComponentPreview name="privacy-consent-notice-only" />
 
 ## Content guidelines
 
 - **Say what data you collect, why, how long you keep it and who sees it,** like "NBI uses your name, date of birth and ID photo only to process your clearance. We keep them for 5 years and do not share them outside the government."
+- **Name the agency in the checkbox label,** like "I agree to NBI using my personal data for this application".
 - **Don't check the box for people.**
-- **Don't bundle other things into the same box,** like news and offers.
+- **Don't bundle other things into the same box,** like news and offers. Ask for them separately.
+- **Errors say what to do:** "Check the box to agree to how NBI uses your personal data."
+
+## Props
+
+`PrivacyConsent` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description:
+        "The short notice: what you collect, why, how long you keep it and who sees it.",
+    },
+    {
+      name: "noticeHref",
+      type: "string",
+      required: true,
+      description: "Where the full privacy notice is. It opens in a new tab.",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      default: '"How we use your personal data"',
+      description: "The heading, an h2.",
+    },
+    {
+      name: "noticeLinkText",
+      type: "ReactNode",
+      default: '"Read the privacy notice (opens in new tab)"',
+      description: "The link's text. Say that it opens a new tab.",
+    },
+    {
+      name: "consent",
+      type: "ReactNode",
+      description:
+        "The checkbox's label. Leave it out when the agency uses the data under a law: then there's no checkbox.",
+    },
+    {
+      name: "name",
+      type: "string",
+      default: '"privacyConsent"',
+      description: "The checkbox's name in the form.",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      default: "true",
+      description: "People have to check the box to send the form.",
+    },
+    {
+      name: "errorMessage",
+      type: "ReactNode",
+      default: '"Check the box to agree to how we use your personal data."',
+      description:
+        "Shown when the box is required and isn't checked. Name the agency in it.",
+    },
+    {
+      name: "invalid",
+      type: "boolean",
+      description:
+        "Shows the error, like after your own or your server's check.",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "The checkbox's id, for an Error summary link.",
+    },
+    {
+      name: "checked",
+      type: "boolean",
+      description: "Whether the box is checked, when you control it.",
+    },
+    {
+      name: "defaultChecked",
+      type: "boolean",
+      default: "false",
+      description: "Leave it false: consent has to be people's own choice.",
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean, eventDetails) => void",
+      description: "Called when people check or uncheck the box.",
+    },
+  ]}
+/>
 
 ## Accessibility
 
-- **The title is a heading,** so people can find it when they scan the form.
-- **The whole checkbox row can be tapped,** and it starts unchecked.
-- **The error says what to do,** with an icon and text, and is listed in the Error summary too.
-- **The link says where it goes:** the full privacy notice.
+### What Habi handles
+
+- **The title is an `h2`,** so people can find it when they scan the form.
+- **The whole checkbox row can be pressed,** not just the box. It's at least 48px tall.
+- **The error says what to do,** with an icon and text, and is linked to the checkbox.
+- **The link says where it goes,** and that it opens a new tab.
+
+### What you need to do
+
+- **Put it just before the button that sends the form,** so people read it before they agree.
+- **List its error in the [Error summary](/docs/components/error-summary)** when you use one.
+- **Write the notice in plain words.** Link to the full notice for the legal details.
 
 ## Related components
 
@@ -38,10 +204,5 @@ When the agency uses the data under a law, not consent, show the notice and link
 - [Error summary](/docs/components/error-summary): lists the error when people don't agree.
 
 ## Figma
-
-<FigmaExport
-  name="privacy-consent"
-  alt="Privacy consent's Figma page: anatomy, states, usage and accessibility notes."
-/>
 
 [Open Privacy consent in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=211-262).
