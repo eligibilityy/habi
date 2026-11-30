@@ -25,7 +25,7 @@ Which Habi components are built and which are planned. Built components have a d
 | [Link]                 | Built   |
 | [Mobile number input]  | Built   |
 | [Modal]                | Built   |
-| Name fields            | Planned |
+| [Name fields]          | Built   |
 | [Notification]         | Built   |
 | [Official banner]      | Built   |
 | [OTP input]            | Built   |
@@ -73,6 +73,7 @@ Which Habi components are built and which are planned. Built components have a d
 [Link]: https://habi.yiliya.studio/docs/components/link
 [Mobile number input]: https://habi.yiliya.studio/docs/components/mobile-number-input
 [Modal]: https://habi.yiliya.studio/docs/components/modal
+[Name fields]: https://habi.yiliya.studio/docs/components/name-fields
 [Notification]: https://habi.yiliya.studio/docs/components/notification
 [Official banner]: https://habi.yiliya.studio/docs/components/official-banner
 [OTP input]: https://habi.yiliya.studio/docs/components/otp-input
