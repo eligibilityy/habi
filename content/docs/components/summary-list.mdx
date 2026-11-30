@@ -1,8 +1,9 @@
 ---
 title: Summary list
 description: Shows people's answers before they submit or pay, with a way to change each one.
-status: planned
 ---
+
+<ComponentPreview name="summary-list-demo" />
 
 ## When to use
 
@@ -10,37 +11,177 @@ Use a summary list on a "Check your answers" page, before people submit or pay.
 
 Use something else when:
 
-- **People can't change the information.** Use a Table.
+- **People can't change the information.** Use a table.
 
-## How it will look and work
+## Installation
 
-- **A title,** like "Your details", and an optional action that changes the whole group, like "Change all".
-- **One row per answer:** the question, the answer and a "Change" link.
-- **Long answers wrap** onto more lines, like an appointment's date and place.
-- **Plain or Card style.** Use Card when one page has several groups.
-- **On phones,** the question, answer and link stack.
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/summary-list.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Link](/docs/components/link#installation) first, then install the packages this component uses:
+
+```npm
+npm install class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/summary-list.tsx"
+  title="components/ui/summary-list.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/summary-list.variants.ts"
+  title="components/ui/summary-list.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Give the list a short `title`, then add a `SummaryListRow` for each answer. Set the question as `term`, the answer as its children, and a `SummaryListAction` that goes back to the question as `action`.
+
+```tsx
+import {
+  SummaryList,
+  SummaryListAction,
+  SummaryListRow,
+} from "@/components/ui/summary-list";
+
+<SummaryList title="Your details">
+  <SummaryListRow
+    term="Given name"
+    action={<SummaryListAction href="/apply/name" label="given name" />}
+  >
+    Juan
+  </SummaryListRow>
+</SummaryList>;
+```
+
+`SummaryListAction` reads "Change". Its `label` names what it changes for screen readers, so they hear "Change given name". It's a standalone [Link](/docs/components/link), so it takes `render` for your router's link, like `render={<NextLink href="/apply/name" />}`.
+
+The list is a `dl`: each row is a `div` with a `dt` for the question, and a `dd` for the answer and another for the action. Key, answer and action sit in a row when the list is at least 512px wide, and stack when it's narrower, like on phones.
+
+## Examples
+
+### Cards
+
+Use `kind="card"` when one page has several groups. To change a whole group, pass a `SummaryListAction` to the list's `action`, like "Change all".
+
+<ComponentPreview name="summary-list-cards" />
 
 ## Content guidelines
 
 - **Show every answer** before people submit or pay, with a way to change each one.
 - **Keep the questions short:** "Given name", not "What is your given name, as it appears on your birth certificate?"
+- **Write answers the way people would read them,** like "15 March 1990", not "1990-03-15".
+- **Write the action as "Change",** and name what it changes in `label`.
+
+## Props
+
+`SummaryList` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "kind",
+      type: '"plain" | "card"',
+      default: '"plain"',
+      description:
+        "Plain sits on the page. Card adds a border and padding, for several groups on one page.",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      description: 'A short name for the group, like "Your details". An h2.',
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description:
+        'Changes the whole group, like a "Change all" SummaryListAction.',
+    },
+  ]}
+/>
+
+`SummaryListRow` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "term",
+      type: "ReactNode",
+      required: true,
+      description: 'The question, kept short: "Given name".',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "The answer. It wraps onto more lines when it's long.",
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description: "A SummaryListAction that goes back to the question.",
+    },
+  ]}
+/>
+
+`SummaryListAction` accepts the props of [Link](/docs/components/link#props), like `href` and `render`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "label",
+      type: "string",
+      required: true,
+      description:
+        'What it changes, for screen readers: "given name" makes "Change given name".',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: '"Change"',
+      description: 'The link text. Translate it here, like "Baguhin".',
+    },
+  ]}
+/>
 
 ## Accessibility
 
-- **Questions and answers are read as pairs,** so each answer is heard with its question.
-- **Each "Change" link names its question** for screen readers: "Change given name".
-- **On phones,** nothing gets squeezed.
+### What Habi handles
+
+- **Questions and answers are read as pairs,** because the list is a `dl` with a `dt` and `dd` for each.
+- **Each action names what it changes,** so screen readers hear "Change given name", not a row of "Change" links.
+- **The title is an `h2`,** so people can find each group by its heading.
+- **On narrow screens,** key, answer and action stack, so nothing gets squeezed.
+
+### What you need to do
+
+- **Set `label` on every action,** in the same words as the question.
+- **Give the page an `h1`,** like "Check your answers", so each group's `h2` sits below it.
 
 ## Related components
 
 - [Link](/docs/components/link): the "Change" links.
-- [Card](/docs/components/card): for several groups on one page.
+- [Card](/docs/components/card): for content that isn't a list of answers.
 
 ## Figma
-
-<FigmaExport
-  name="summary-list"
-  alt="Summary list's Figma page: anatomy, styles, usage and accessibility notes."
-/>
 
 [Open Summary list in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=191-228).

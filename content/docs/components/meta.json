@@ -30,13 +30,13 @@
     "skip-link",
     "spinner",
     "status-icon",
+    "summary-list",
     "tag",
     "text-input",
     "textarea",
     "tooltip",
     "warning-text",
     "---Planned---",
-    "summary-list",
     "privacy-consent"
   ]
 }
