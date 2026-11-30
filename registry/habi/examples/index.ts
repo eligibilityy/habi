@@ -63,6 +63,9 @@ import OtpInputValidation from "./otp-input-validation";
 import PasswordInputCreate from "./password-input-create";
 import PasswordInputDemo from "./password-input-demo";
 import PhaseBannerDemo from "./phase-banner-demo";
+import PrivacyConsentDemo from "./privacy-consent-demo";
+import PrivacyConsentNoticeOnly from "./privacy-consent-notice-only";
+import PrivacyConsentValidation from "./privacy-consent-validation";
 import RadioGroupDemo from "./radio-group-demo";
 import RadioGroupDisabled from "./radio-group-disabled";
 import RadioGroupHints from "./radio-group-hints";
@@ -156,6 +159,9 @@ export const examples: Record<string, ComponentType> = {
   "password-input-create": PasswordInputCreate,
   "password-input-demo": PasswordInputDemo,
   "phase-banner-demo": PhaseBannerDemo,
+  "privacy-consent-demo": PrivacyConsentDemo,
+  "privacy-consent-notice-only": PrivacyConsentNoticeOnly,
+  "privacy-consent-validation": PrivacyConsentValidation,
   "radio-group-demo": RadioGroupDemo,
   "radio-group-disabled": RadioGroupDisabled,
   "radio-group-hints": RadioGroupHints,

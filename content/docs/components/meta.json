@@ -24,6 +24,7 @@
     "otp-input",
     "password-input",
     "phase-banner",
+    "privacy-consent",
     "radio-group",
     "search",
     "select",
@@ -36,7 +37,6 @@
     "textarea",
     "tooltip",
     "warning-text",
-    "---Planned---",
-    "privacy-consent"
+    "---Planned---"
   ]
 }
