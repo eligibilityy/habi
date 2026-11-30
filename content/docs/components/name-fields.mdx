@@ -1,8 +1,9 @@
 ---
 title: Name fields
 description: "Asks for each part of a Filipino name: given name, middle name, surname and suffix."
-status: planned
 ---
+
+<ComponentPreview name="name-fields-demo" />
 
 ## When to use
 
@@ -12,37 +13,235 @@ Use something else when:
 
 - **You only need to know what to call someone.** Use one [Text input](/docs/components/text-input).
 
-## How it will look and work
+## Installation
 
-- **Given name:** a Text input. It can be more than one word.
-- **Middle name:** the mother's maiden surname. Optional, with a hint that says so.
-- **Surname:** accepts particles like dela and de los.
-- **Suffix:** a Select with None, Jr., Sr., II, III and IV.
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/name-fields.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Field](/docs/components/field#installation), [Text input](/docs/components/text-input#installation) and [Select](/docs/components/select#installation) first, then install the packages this component uses:
+
+```npm
+npm install class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/name-fields.tsx"
+  title="components/ui/name-fields.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/name-fields.variants.ts"
+  title="components/ui/name-fields.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Put the parts inside `NameFields`, in this order. Each part is a [Field](/docs/components/field) with its own label, hint, example and autofill already set.
+
+```tsx
+import {
+  GivenNameField,
+  MiddleNameField,
+  NameFields,
+  SuffixField,
+  SurnameField,
+} from "@/components/ui/name-fields";
+
+<NameFields>
+  <GivenNameField required />
+  <MiddleNameField />
+  <SurnameField required />
+  <SuffixField />
+</NameFields>;
+```
+
+Leave out `MiddleNameField` or `SuffixField` only if the service doesn't need them. The parts stack 24px apart on every screen size.
+
+Each part has a `name`, so a form sends `givenName`, `middleName`, `surname` and `suffix`. For None, the form sends an empty `suffix`, and `onValueChange` gets `null`. Set `name` on a part to change it.
+
+### Changing the text
+
+Every part takes `label`, `description` and `placeholder`, and the text parts take `requiredMessage`. Use them to translate the fields, or to match another document:
+
+```tsx
+<GivenNameField
+  required
+  label="Pangalan"
+  description="Isulat ito gaya ng nasa birth certificate mo."
+  placeholder="Halimbawa, Juan"
+  requiredMessage="Ilagay ang iyong pangalan."
+/>
+```
+
+Pass `description={null}` to leave a hint out.
+
+## Examples
+
+### Validation
+
+Set `required` on the parts people must fill in. Each one shows its own message when it's empty, like "Enter your given name.". Say near the top of the form that \* means required.
+
+<ComponentPreview name="name-fields-validation" />
+
+### Another person's name
+
+When you ask for someone else's name, put the parts in a `Fieldset` with a legend that says whose name it is. Give each part its own `name`, and change the hints and messages to match.
+
+<ComponentPreview name="name-fields-another-person" />
 
 ## Content guidelines
 
 - **Ask for each part separately, in this order.** Don't ask for one "Full name" when you need the parts.
 - **Make the middle name optional.** Not everyone has one.
 - **Say which document to match,** like "Write it as it appears on your birth certificate."
+- **Use examples, not instructions, as placeholders:** "For example, dela Cruz".
 - **Don't force capital letters on screen.** Convert the name later if a record needs it.
+- **Accept every character people use:** ñ, hyphens, spaces, and particles like dela and de los. Don't block them when you validate.
+
+## Props
+
+`NameFields` accepts the props of a `div`.
+
+`GivenNameField`, `MiddleNameField` and `SurnameField` accept the props of [Field](/docs/components/field#props), like `name`, `validate` and `disabled`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "required",
+      type: "boolean",
+      default: "false",
+      description: "Adds the red asterisk and makes the field required.",
+    },
+    {
+      name: "label",
+      type: "ReactNode",
+      default: '"Given name", "Middle name", "Surname"',
+      description: "The field's label.",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description:
+        "The hint below the field. Given name and Middle name have one by default. Pass null to leave it out.",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      default:
+        '"For example, Juan", "For example, Santos", "For example, dela Cruz"',
+      description: "An example name. Put instructions in the hint.",
+    },
+    {
+      name: "requiredMessage",
+      type: "ReactNode",
+      default:
+        '"Enter your given name.", "Enter your middle name.", "Enter your surname."',
+      description: "Shown when the field is required and empty.",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "The name, when you control it.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "The name to start with, if you leave out value.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "Called as people type.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description:
+        'More errors, shown after the required one, like <FieldError match="customError">.',
+    },
+  ]}
+/>
+
+`SuffixField` accepts the props of [Field](/docs/components/field#props), and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "label",
+      type: "ReactNode",
+      default: '"Suffix"',
+      description: "The field's label.",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description: "A hint below the field.",
+    },
+    {
+      name: "noneLabel",
+      type: "string",
+      default: '"None"',
+      description: "The first choice, for people without a suffix.",
+    },
+    {
+      name: "value",
+      type: '"Jr." | "Sr." | "II" | "III" | "IV" | null',
+      description: "The suffix, when you control it. null means None.",
+    },
+    {
+      name: "defaultValue",
+      type: '"Jr." | "Sr." | "II" | "III" | "IV" | null',
+      default: "null",
+      description: "The suffix to start with, if you leave out value.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: Suffix | null) => void",
+      description: "Called when people choose a suffix.",
+    },
+  ]}
+/>
 
 ## Accessibility
 
-- **Each part has its own label:** Given name, Middle name, Surname.
-- **The suffix is a Select,** with None as the first choice.
-- **Every character people use is accepted:** ñ, hyphens, spaces and particles like dela and de los.
-- **Autofill:** each field can fill in from details people have saved.
+### What Habi handles
+
+- **Each part has its own label,** hint and error, linked to its field.
+- **Autofill:** each part has its own `autoComplete` value (`given-name`, `additional-name`, `family-name` and `honorific-suffix`), so browsers can fill in details people have saved.
+- **Spelling checks and autocorrect are off,** so names aren't marked as mistakes or changed while people type.
+- **The suffix is a [Select](/docs/components/select),** with None as the first choice, so people without a suffix don't have to choose one.
+- **Every character is accepted:** the fields don't block ñ, hyphens, spaces or particles.
+
+### What you need to do
+
+- **Say near the top of the form that \* means required.**
+- **Put the parts in a `Fieldset` with a legend** when you ask for someone else's name, or for more than one name on a page.
+- **Use Base UI's `Form`**, or your own submit handling, to move focus to the first field with an error after people submit.
 
 ## Related components
 
 - [Text input](/docs/components/text-input): the given name, middle name and surname.
 - [Select](/docs/components/select): the suffix.
+- [Field](/docs/components/field): gives each part its label, hint and errors.
 
 ## Figma
-
-<FigmaExport
-  name="name-fields"
-  alt="Name fields' Figma page: anatomy, usage and accessibility notes."
-/>
 
 [Open Name fields in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=33-71).

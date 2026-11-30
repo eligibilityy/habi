@@ -274,6 +274,26 @@
       ]
     },
     {
+      "name": "name-fields",
+      "type": "registry:ui",
+      "title": "Name fields",
+      "description": "\"Asks for each part of a Filipino name: given name, middle name, surname and suffix.\"",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/field.json",
+        "https://habi.yiliya.studio/r/text-input.json",
+        "https://habi.yiliya.studio/r/select.json"
+      ],
+      "files": [
+        { "path": "registry/habi/ui/name-fields.tsx", "type": "registry:ui" },
+        {
+          "path": "registry/habi/ui/name-fields.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "notification",
       "type": "registry:ui",
       "title": "Notification",

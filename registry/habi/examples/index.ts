@@ -46,6 +46,9 @@ import MobileNumberInputDisabled from "./mobile-number-input-disabled";
 import MobileNumberInputValidation from "./mobile-number-input-validation";
 import ModalDemo from "./modal-demo";
 import ModalForm from "./modal-form";
+import NameFieldsAnotherPerson from "./name-fields-another-person";
+import NameFieldsDemo from "./name-fields-demo";
+import NameFieldsValidation from "./name-fields-validation";
 import NotificationDemo from "./notification-demo";
 import NotificationDismissible from "./notification-dismissible";
 import NotificationKinds from "./notification-kinds";
@@ -132,6 +135,9 @@ export const examples: Record<string, ComponentType> = {
   "mobile-number-input-validation": MobileNumberInputValidation,
   "modal-demo": ModalDemo,
   "modal-form": ModalForm,
+  "name-fields-another-person": NameFieldsAnotherPerson,
+  "name-fields-demo": NameFieldsDemo,
+  "name-fields-validation": NameFieldsValidation,
   "notification-demo": NotificationDemo,
   "notification-dismissible": NotificationDismissible,
   "notification-kinds": NotificationKinds,
