@@ -20,7 +20,7 @@ Which Habi components are built and which are planned. Built components have a d
 | Error summary          | Planned |
 | [Field]                | Built   |
 | [File input]           | Built   |
-| ID number input        | Planned |
+| [ID number input]      | Built   |
 | [Inset text]           | Built   |
 | [Link]                 | Built   |
 | [Mobile number input]  | Built   |
@@ -68,6 +68,7 @@ Which Habi components are built and which are planned. Built components have a d
 [Details]: https://habi.yiliya.studio/docs/components/details
 [Field]: https://habi.yiliya.studio/docs/components/field
 [File input]: https://habi.yiliya.studio/docs/components/file-input
+[ID number input]: https://habi.yiliya.studio/docs/components/id-number-input
 [Inset text]: https://habi.yiliya.studio/docs/components/inset-text
 [Link]: https://habi.yiliya.studio/docs/components/link
 [Mobile number input]: https://habi.yiliya.studio/docs/components/mobile-number-input
