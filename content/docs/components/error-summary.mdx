@@ -1,8 +1,9 @@
 ---
 title: Error summary
 description: Lists every problem on a form after people submit it, with a link to each field.
-status: planned
 ---
+
+<ComponentPreview name="error-summary-demo" />
 
 ## When to use
 
@@ -12,25 +13,164 @@ Use something else when:
 
 - **There's one problem that isn't about a field,** like the service being down. Use a [Notification](/docs/components/notification).
 
-## How it will look and work
+## Installation
 
-- **A 640px box** with a 2px error border and card corners.
-- **An error icon and a title:** "There is a problem".
-- **An optional line of help,** like "Fix these to continue."
-- **A link for each problem,** in the same order as the fields. Each link moves to its field.
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/error-summary.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Status icon](/docs/components/status-icon#installation) first, then install the packages this component uses:
+
+```npm
+npm install class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/error-summary.tsx"
+  title="components/ui/error-summary.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/error-summary.variants.ts"
+  title="components/ui/error-summary.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Show the summary only when there are problems, at the top of the main content. Add an `ErrorSummaryItem` for each one, in the same order as the fields. Link each item to its field's control with `href`, and use the same words as the field's error message.
+
+```tsx
+import { ErrorSummary, ErrorSummaryItem } from "@/components/ui/error-summary";
+
+{
+  problems.length > 0 && (
+    <ErrorSummary>
+      <ErrorSummaryItem href="#given-name">Enter your given name.</ErrorSummaryItem>
+      <ErrorSummaryItem href="#mobile-number">
+        Enter a mobile number, like 917 123 4567.
+      </ErrorSummaryItem>
+    </ErrorSummary>
+  );
+}
+```
+
+When the summary appears, it:
+
+- **Takes focus,** so screen readers read it out and keyboard users start from it. Set `focusOnMount={false}` to turn this off.
+- **Starts the page title with "Error: ",** and takes it off again when it goes. Set `pageTitlePrefix={null}` to leave the title alone, like when your server already sets it.
+
+To link an item to a field, give the field's control an `id`, like `<Input id="given-name" />`, and set the item's `href` to `#given-name`. If nothing has that id, the item looks for a control with that `name`. Pressing an item scrolls the field and its label into view, and moves focus to the field.
+
+## Examples
+
+### With a form
+
+Check the whole form when people submit it, like your server would. Show each problem on its field with `invalid` and `<FieldError match>`, and list them in the summary. Give the summary a new `key` after each submit, so it takes focus again if there are still problems.
+
+Use a plain `form` here, not Base UI's `Form`. `Form` moves focus to the first field with a problem, and blocks the next submit until people change that field, so the summary would lose focus and go out of date.
+
+<ComponentPreview name="error-summary-form" />
+
+### With a description
+
+Add one line of help below the title with `description`.
+
+```tsx
+<ErrorSummary description="Fix these to continue.">
+  <ErrorSummaryItem href="#valid-id">Upload a photo of your valid ID.</ErrorSummaryItem>
+</ErrorSummary>
+```
 
 ## Content guidelines
 
+- **Keep the title:** "There is a problem". Translate it with `title`, like "May problema".
 - **List every problem,** in the same order as the fields, with the same words as each field's message.
 - **Say what to fix:** "Enter your given name", not "Invalid input".
 - **Keep each field's own message too.** The summary doesn't replace them.
 
+## Props
+
+`ErrorSummary` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "title",
+      type: "ReactNode",
+      default: '"There is a problem"',
+      description: "The heading, an h2.",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description:
+        'One line of help below the title, like "Fix these to continue."',
+    },
+    {
+      name: "focusOnMount",
+      type: "boolean",
+      default: "true",
+      description:
+        "Moves focus to the summary when it appears, so it's read out.",
+    },
+    {
+      name: "pageTitlePrefix",
+      type: "string | null",
+      default: '"Error: "',
+      description:
+        "Added to the start of the page title while the summary shows. Pass null to leave the title alone.",
+    },
+  ]}
+/>
+
+`ErrorSummaryItem` accepts the props of an `a`:
+
+<PropsTable
+  rows={[
+    {
+      name: "href",
+      type: "string",
+      required: true,
+      description:
+        "# and the id of the field's control, like #given-name. A name works too, if nothing has that id.",
+    },
+  ]}
+/>
+
 ## Accessibility
 
-- **Focus moves to the summary** when the page loads with errors, so it's read out. The page title starts with "Error:".
-- **Each link jumps to its field,** so people can fix it straight away.
+### What Habi handles
+
+- **Focus moves to the summary** when it appears, so screen readers read it out. It shows a 2px blue outline while it has focus.
+- **The page title starts with "Error: ",** so people know there's a problem as soon as the page loads.
+- **The title is an `h2`,** and names the summary.
+- **The problems are a list,** so screen readers say how many there are.
+- **Each item moves focus to its field,** and scrolls its label into view.
 - **The icon is decorative.** The title carries the meaning.
-- **Both, always:** people see each problem again where they fix it.
+
+### What you need to do
+
+- **Show each field's own error too,** so people see the problem again where they fix it.
+- **Give each field's control an `id`** that its item links to.
+- **Put the summary at the top of the main content,** above the form.
+- **Don't use it with Base UI's `Form` validation,** which moves focus to the first field instead.
 
 ## Related components
 
@@ -38,10 +178,5 @@ Use something else when:
 - [Notification](/docs/components/notification): for problems that aren't about a field.
 
 ## Figma
-
-<FigmaExport
-  name="error-summary"
-  alt="Error summary's Figma page: anatomy, states, usage and accessibility notes."
-/>
 
 [Open Error summary in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=190-211).
