@@ -10,6 +10,7 @@
     "checkbox",
     "date-input",
     "details",
+    "error-summary",
     "field",
     "file-input",
     "id-number-input",
@@ -35,7 +36,6 @@
     "tooltip",
     "warning-text",
     "---Planned---",
-    "error-summary",
     "summary-list",
     "privacy-consent"
   ]

@@ -153,6 +153,24 @@
       ]
     },
     {
+      "name": "error-summary",
+      "type": "registry:ui",
+      "title": "Error summary",
+      "description": "Lists every problem on a form after people submit it, with a link to each field.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/status-icon.json"
+      ],
+      "files": [
+        { "path": "registry/habi/ui/error-summary.tsx", "type": "registry:ui" },
+        {
+          "path": "registry/habi/ui/error-summary.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
