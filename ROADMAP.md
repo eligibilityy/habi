@@ -17,7 +17,7 @@ Which Habi components are built and which are planned. Built components have a d
 | [Date input]           | Built   |
 | [Details]              | Built   |
 | Digital ID card        | Planned |
-| Error summary          | Planned |
+| [Error summary]        | Built   |
 | [Field]                | Built   |
 | [File input]           | Built   |
 | [ID number input]      | Built   |
@@ -66,6 +66,7 @@ Which Habi components are built and which are planned. Built components have a d
 [Checkbox]: https://habi.yiliya.studio/docs/components/checkbox
 [Date input]: https://habi.yiliya.studio/docs/components/date-input
 [Details]: https://habi.yiliya.studio/docs/components/details
+[Error summary]: https://habi.yiliya.studio/docs/components/error-summary
 [Field]: https://habi.yiliya.studio/docs/components/field
 [File input]: https://habi.yiliya.studio/docs/components/file-input
 [ID number input]: https://habi.yiliya.studio/docs/components/id-number-input
