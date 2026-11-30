@@ -78,6 +78,8 @@ import SpinnerButton from "./spinner-button";
 import SpinnerDemo from "./spinner-demo";
 import SpinnerLabel from "./spinner-label";
 import StatusIconDemo from "./status-icon-demo";
+import SummaryListCards from "./summary-list-cards";
+import SummaryListDemo from "./summary-list-demo";
 import TagControlled from "./tag-controlled";
 import TagDemo from "./tag-demo";
 import TagDisabled from "./tag-disabled";
@@ -169,6 +171,8 @@ export const examples: Record<string, ComponentType> = {
   "spinner-demo": SpinnerDemo,
   "spinner-label": SpinnerLabel,
   "status-icon-demo": StatusIconDemo,
+  "summary-list-cards": SummaryListCards,
+  "summary-list-demo": SummaryListDemo,
   "tag-controlled": TagControlled,
   "tag-demo": TagDemo,
   "tag-disabled": TagDisabled,

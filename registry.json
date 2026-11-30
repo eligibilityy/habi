@@ -504,6 +504,24 @@
       ]
     },
     {
+      "name": "summary-list",
+      "type": "registry:ui",
+      "title": "Summary list",
+      "description": "Shows people's answers before they submit or pay, with a way to change each one.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/link.json"
+      ],
+      "files": [
+        { "path": "registry/habi/ui/summary-list.tsx", "type": "registry:ui" },
+        {
+          "path": "registry/habi/ui/summary-list.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tag",
       "type": "registry:ui",
       "title": "Tag",
