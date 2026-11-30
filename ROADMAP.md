@@ -43,7 +43,7 @@ Which Habi components are built and which are planned. Built components have a d
 | [Status icon]          | Built   |
 | Status tracker         | Planned |
 | Step indicator         | Planned |
-| Summary list           | Planned |
+| [Summary list]         | Built   |
 | Table                  | Planned |
 | Tabs                   | Planned |
 | [Tag]                  | Built   |
@@ -86,6 +86,7 @@ Which Habi components are built and which are planned. Built components have a d
 [Skip link]: https://habi.yiliya.studio/docs/components/skip-link
 [Spinner]: https://habi.yiliya.studio/docs/components/spinner
 [Status icon]: https://habi.yiliya.studio/docs/components/status-icon
+[Summary list]: https://habi.yiliya.studio/docs/components/summary-list
 [Tag]: https://habi.yiliya.studio/docs/components/tag
 [Text input]: https://habi.yiliya.studio/docs/components/text-input
 [Textarea]: https://habi.yiliya.studio/docs/components/textarea
