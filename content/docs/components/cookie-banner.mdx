@@ -1,0 +1,200 @@
+---
+title: Cookie banner
+description: Asks people whether they accept analytics cookies, and confirms their choice.
+---
+
+<ComponentPreview name="cookie-banner-demo" />
+
+## When to use
+
+Use a cookie banner when your service sets cookies it doesn't need to work, like analytics cookies. Show it at the very top of every page, after the [Skip link](/docs/components/skip-link) and before the [Official banner](/docs/components/official-banner), until people choose.
+
+Don't use one when your service only sets essential cookies, like the ones that keep people signed in. List those on your cookies page instead.
+
+## Installation
+
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/cookie-banner.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Button](/docs/components/button#installation) and [Link](/docs/components/link#installation) first, then install the packages this component uses:
+
+```npm
+npm install class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/cookie-banner.tsx"
+  title="components/ui/cookie-banner.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/cookie-banner.variants.ts"
+  title="components/ui/cookie-banner.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Give the banner a `title` that names your service, and link to your cookies page with `cookiesHref`. Save people's choice in `onChoice`.
+
+```tsx
+import { CookieBanner } from "@/components/ui/cookie-banner";
+
+<CookieBanner
+  title="Cookies on NBI Clearance"
+  cookiesHref="/cookies"
+  onChoice={(choice) => {
+    document.cookie = `cookie-choice=${choice}; path=/; max-age=31536000; samesite=lax`;
+    if (choice === "accepted") startAnalytics();
+  }}
+/>;
+```
+
+`onChoice` is a function, so render the banner from a client component. The banner doesn't set any cookies itself. Set analytics cookies only after people accept, and don't show the banner again once they've chosen: read the saved choice and leave the banner out.
+
+After people choose, the banner says what they chose and lets them hide the message. To use your router's link for the cookies page, pass it as `cookiesLinkRender`, like `cookiesLinkRender={<NextLink href="/cookies" />}`.
+
+The banner fills the width of the page. On phones, the buttons stack and fill the width.
+
+## Content guidelines
+
+- **Name your service in the title,** like "Cookies on NBI Clearance".
+- **Say what the essential cookies do,** then what you'd like to add and why, in the banner's children. The default text does this for analytics cookies.
+- **Make rejecting as easy as accepting.** Keep both buttons the same, side by side, and don't make people go to another page to reject.
+- **Use the same words on your cookies page,** so people can change their choice there.
+
+## Props
+
+`CookieBanner` accepts the props of a `section`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "title",
+      type: "ReactNode",
+      required: true,
+      description:
+        'Names your service, like "Cookies on NBI Clearance". An h2.',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "Two paragraphs about essential and analytics cookies",
+      description:
+        "What the service needs to work, and what you'd like to add and why.",
+    },
+    {
+      name: "cookiesHref",
+      type: "string",
+      description: "Your cookies page, with the full list of cookies.",
+    },
+    {
+      name: "cookiesLinkRender",
+      type: "ReactElement",
+      description:
+        'A router link to the cookies page, like `<NextLink href="/cookies" />`.',
+    },
+    {
+      name: "onChoice",
+      type: '(choice: "accepted" | "rejected") => void',
+      description:
+        "Runs when people accept or reject. Save the choice, and set analytics cookies only once they accept.",
+    },
+    {
+      name: "onHide",
+      type: "() => void",
+      description: "Runs when people hide the message after choosing.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: '"Cookie banner"',
+      description: "Names the banner for screen readers.",
+    },
+    {
+      name: "acceptLabel",
+      type: "string",
+      default: '"Accept analytics cookies"',
+      description: "The accept button.",
+    },
+    {
+      name: "rejectLabel",
+      type: "string",
+      default: '"Reject analytics cookies"',
+      description: "The reject button.",
+    },
+    {
+      name: "viewCookiesLabel",
+      type: "string",
+      default: '"View cookies"',
+      description: "The link to the cookies page, before people choose.",
+    },
+    {
+      name: "acceptedMessage",
+      type: "ReactNode",
+      default:
+        '"You’ve accepted analytics cookies. You can change your cookie settings at any time."',
+      description: "Shown after people accept.",
+    },
+    {
+      name: "rejectedMessage",
+      type: "ReactNode",
+      default:
+        '"You’ve rejected analytics cookies. You can change your cookie settings at any time."',
+      description: "Shown after people reject.",
+    },
+    {
+      name: "hideLabel",
+      type: "string",
+      default: '"Hide cookie message"',
+      description: "The button that hides the message after people choose.",
+    },
+    {
+      name: "changeSettingsLabel",
+      type: "string",
+      default: '"Change cookie settings"',
+      description: "The link to the cookies page, after people choose.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+### What Habi handles
+
+- **The banner is a labelled region,** so screen reader users can find it, and its title is an `h2`.
+- **Accept and Reject are the same kind of button,** the same size and side by side, so rejecting is as easy as accepting.
+- **After people choose,** focus moves to the confirmation and screen readers read it out, since the button they pressed is gone.
+
+### What you need to do
+
+- **Put the banner first,** right after the Skip link, so keyboard users reach it before anything else.
+- **Translate every label** if your service isn't in English, including `label` for screen readers.
+- **Keep your cookies page up to date,** and let people change their choice there.
+
+## Related components
+
+- [Official banner](/docs/components/official-banner): goes right after the cookie banner.
+- [Phase banner](/docs/components/phase-banner): another full-width band, for new services.
+- [Privacy consent](/docs/components/privacy-consent): asks people to agree to how you use their personal data.
+
+## Figma
+
+[Open Cookie banner in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=211-499).
