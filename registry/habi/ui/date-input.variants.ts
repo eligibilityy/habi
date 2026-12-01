@@ -3,9 +3,7 @@ import { cva } from "class-variance-authority";
 
 export const dateInputVariants = cva("gap-2");
 
-export const dateInputDescriptionVariants = cva(
-  "text-helper text-text-helper in-data-disabled:text-text-disabled",
-);
+export const dateInputDescriptionVariants = cva("text-helper text-text-helper");
 
 export const dateInputPartsVariants = cva("flex flex-wrap gap-4");
 
