@@ -64,6 +64,7 @@ import OtpInputResend from "./otp-input-resend";
 import OtpInputValidation from "./otp-input-validation";
 import PasswordInputCreate from "./password-input-create";
 import PasswordInputDemo from "./password-input-demo";
+import PaymentMethodPickerDemo from "./payment-method-picker-demo";
 import PhaseBannerDemo from "./phase-banner-demo";
 import PrivacyConsentDemo from "./privacy-consent-demo";
 import PrivacyConsentNoticeOnly from "./privacy-consent-notice-only";
@@ -165,6 +166,7 @@ export const examples: Record<string, ComponentType> = {
   "otp-input-validation": OtpInputValidation,
   "password-input-create": PasswordInputCreate,
   "password-input-demo": PasswordInputDemo,
+  "payment-method-picker-demo": PaymentMethodPickerDemo,
   "phase-banner-demo": PhaseBannerDemo,
   "privacy-consent-demo": PrivacyConsentDemo,
   "privacy-consent-notice-only": PrivacyConsentNoticeOnly,

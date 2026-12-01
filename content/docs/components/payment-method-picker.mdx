@@ -1,0 +1,251 @@
+---
+title: Payment method picker
+description: Lets people choose how to pay, shows every fee, and repeats the total on the Pay button.
+---
+
+<ComponentPreview name="payment-method-picker-demo" />
+
+## When to use
+
+Use a payment method picker on the payment step of a service, like paying for an NBI clearance or a passport. It lists each channel with its own fee, so the total is never a surprise.
+
+Use something else when:
+
+- **There's only one way to pay.** Show the fee summary and the Pay button on their own.
+- **The choice isn't about payment.** Use a [Radio group](/docs/components/radio-group).
+
+## Installation
+
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/payment-method-picker.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Radio group](/docs/components/radio-group#installation) first, then install the packages this component uses:
+
+```npm
+npm install @base-ui/react class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/payment-method-picker.tsx"
+  title="components/ui/payment-method-picker.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/payment-method-picker.variants.ts"
+  title="components/ui/payment-method-picker.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+The picker has three parts, in this order: `PaymentMethodPicker` with a `PaymentOption` for each channel, a `FeeSummary` with a `FeeSummaryItem` for each fee, and a [Button](/docs/components/button) that repeats the total.
+
+```tsx
+import { BanknotesIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
+
+import { Button } from "@/components/ui/button";
+import {
+  FeeSummary,
+  FeeSummaryItem,
+  PaymentMethodPicker,
+  PaymentOption,
+} from "@/components/ui/payment-method-picker";
+
+<form>
+  <PaymentMethodPicker
+    title="How do you want to pay?"
+    description="Each channel sets its own convenience fee."
+    name="method"
+    value={method}
+    onValueChange={setMethod}
+  >
+    <PaymentOption
+      value="gcash"
+      name="GCash"
+      description="Pay in the app. Confirmed right away."
+      fee="+ ₱15.00"
+      icon={<DevicePhoneMobileIcon />}
+    />
+    <PaymentOption
+      value="over-the-counter"
+      name="Over the counter"
+      description="Pay at a partner outlet within 24 hours."
+      fee="+ ₱30.00"
+      icon={<BanknotesIcon />}
+    />
+  </PaymentMethodPicker>
+  <FeeSummary total="₱145.00">
+    <FeeSummaryItem label="NBI clearance fee">₱130.00</FeeSummaryItem>
+    <FeeSummaryItem label="Convenience fee (GCash)">₱15.00</FeeSummaryItem>
+  </FeeSummary>
+  <Button type="submit" className="w-full">
+    Pay ₱145.00
+  </Button>
+</form>;
+```
+
+`PaymentMethodPicker` takes the props of Base UI's [Radio Group](https://base-ui.com/react/components/radio-group), like `value`, `onValueChange` and `name`. When people choose another channel, update the channel's fee in the summary, the total and the button.
+
+Each option is a card people can press anywhere on. Give it an `icon` for the kind of channel, like a phone for e-wallets, from [Heroicons](https://heroicons.com)' 24px outline set.
+
+## Content guidelines
+
+- **Name channels in text,** like "GCash". Don't use payment brands' logos without their permission.
+- **Show each channel's own fee** on its option, like "+ ₱15.00".
+- **Say how long payment takes,** like "Confirmed right away" or "Pay at a partner outlet within 24 hours."
+- **List the government fee and the channel's fee separately** in the summary, then the total.
+- **Repeat the total on the button,** like "Pay ₱145.00", so people know what they're agreeing to.
+
+## Props
+
+`PaymentMethodPicker` accepts the props of Base UI's Radio Group, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "title",
+      type: "ReactNode",
+      required: true,
+      description: 'The question, like "How do you want to pay?". An h2.',
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description:
+        'A short hint, like "Each channel sets its own convenience fee."',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "PaymentOption items.",
+    },
+  ]}
+/>
+
+`PaymentOption` accepts the props of a `label`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "value",
+      type: "string",
+      required: true,
+      description: "Names the channel in the picker's value.",
+    },
+    {
+      name: "name",
+      type: "ReactNode",
+      required: true,
+      description: 'The name of the channel, like "GCash".',
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description: "How it works and how long it takes.",
+    },
+    {
+      name: "fee",
+      type: "ReactNode",
+      description: 'The fee the channel charges, like "+ ₱15.00".',
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description:
+        "An icon for the kind of channel. Hidden from screen readers.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      default: "false",
+      description:
+        "When a channel is down for now. Say why in its description.",
+    },
+  ]}
+/>
+
+`FeeSummary` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "total",
+      type: "ReactNode",
+      required: true,
+      description: 'The total, like "₱145.00".',
+    },
+    {
+      name: "totalLabel",
+      type: "ReactNode",
+      default: '"Total"',
+      description: "Names the total. Translate it here.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "FeeSummaryItem rows.",
+    },
+  ]}
+/>
+
+`FeeSummaryItem` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "label",
+      type: "ReactNode",
+      required: true,
+      description: 'What the fee is for, like "NBI clearance fee".',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: 'The amount, like "₱130.00".',
+    },
+  ]}
+/>
+
+## Accessibility
+
+### What Habi handles
+
+- **The options are a radio group,** named by the title and described by the hint. Arrow keys move between them.
+- **Each radio is named by its channel,** and its description and fee are read after it.
+- **The whole card is the radio's label,** so people can press anywhere on it.
+- **The fees are a list of terms and amounts,** and the summary is read again when it changes.
+
+### What you need to do
+
+- **Update the summary and the button** when people choose another channel.
+- **Tell people what happens next** after they press Pay, like being sent to the channel's site.
+
+## Related components
+
+- [Radio group](/docs/components/radio-group): for other choices of one option.
+- [Summary list](/docs/components/summary-list): to check answers before paying.
+- [Spinner](/docs/components/spinner): while the payment goes through.
+
+## Figma
+
+[Open Payment method picker in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=69-53).
