@@ -12,7 +12,7 @@ Which Habi components are built and which are planned. Built components have a d
 | [Button]                 | Built   |
 | [Card]                   | Built   |
 | [Checkbox]               | Built   |
-| Confirmation panel       | Planned |
+| [Confirmation panel]     | Built   |
 | [Cookie banner]          | Built   |
 | [Date input]             | Built   |
 | [Details]                | Built   |
@@ -65,6 +65,7 @@ Which Habi components are built and which are planned. Built components have a d
 [Button]: https://habi.yiliya.studio/docs/components/button
 [Card]: https://habi.yiliya.studio/docs/components/card
 [Checkbox]: https://habi.yiliya.studio/docs/components/checkbox
+[Confirmation panel]: https://habi.yiliya.studio/docs/components/confirmation-panel
 [Cookie banner]: https://habi.yiliya.studio/docs/components/cookie-banner
 [Date input]: https://habi.yiliya.studio/docs/components/date-input
 [Details]: https://habi.yiliya.studio/docs/components/details
