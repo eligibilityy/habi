@@ -1,75 +1,45 @@
-# Habi documentation quality checklist
+# Quality checklist
 
-Use this checklist when creating, reviewing, or updating a component page.
+Use this before finishing any new or edited page.
 
-## Editorial quality
+## 1. Run the checker
 
-- [ ] The description explains what the component helps people do.
-- [ ] The writing follows Habi's conversational, plain-language voice.
-- [ ] Headings use sentence case.
-- [ ] Terminology is consistent.
-- [ ] Recommendations are specific and actionable.
-- [ ] Examples use realistic government-service scenarios.
-- [ ] There is no unnecessary repetition.
-- [ ] Existing useful content has been preserved.
+```sh
+node skills/habi-documentation/scripts/check-page.mjs content/docs/components/<name>.mdx
+```
 
-## Design guidance
+With no file, it checks every component page. Add `--summary` for one line per page.
 
-- [ ] Appropriate use cases are explained.
-- [ ] Inappropriate use cases have alternatives where relevant.
-- [ ] Variants are accurately described.
-- [ ] Relevant states and interactions are explained.
-- [ ] Content guidelines are included where useful.
-- [ ] Responsive behavior is documented where relevant.
-- [ ] Related components are linked.
+It flags long descriptions, sentences, bullets, and example intros; sections over their word limit; filler words; terminology; and missing or out-of-order sections. Fix each finding, or leave it when breaking the rule is clearer, like a keyboard bullet listing every key.
 
-## Accessibility
+## 2. Read it as each audience
 
-- [ ] Keyboard behavior is documented where relevant.
-- [ ] Focus behavior is explained.
-- [ ] Accessible naming requirements are clear.
-- [ ] Screen reader behavior is described accurately.
-- [ ] Color contrast requirements are considered.
-- [ ] Error identification and recovery are addressed.
-- [ ] Developer responsibilities are distinguished from component-provided behavior.
-- [ ] Accessibility claims are supported by testing or evidence.
+**Someone choosing a component.** From When to use alone, can they tell whether this is the right one, and which one to use if not?
 
-## Developer documentation
+**A designer.** Does each example say when to use it? Do the content guidelines give real wording?
 
-- [ ] Installation instructions are accurate.
-- [ ] Imports match actual exports.
-- [ ] Code examples use supported APIs.
-- [ ] Public props are verified against TypeScript definitions.
-- [ ] Defaults and supported values are correct.
-- [ ] Composition is explained where applicable.
-- [ ] Controlled and uncontrolled behavior is documented where applicable.
-- [ ] Dependencies and shared setup are not unnecessarily duplicated.
+**A developer.** Could they build it from Usage, Props, and What you need to do without opening the source?
 
-## Philippine context
+## 3. Check what a script can't
 
-- [ ] Examples are relevant to Philippine government services.
-- [ ] Language is understandable.
-- [ ] Mobile usability is considered.
-- [ ] Low-connectivity scenarios are considered where relevant.
-- [ ] Sensitive information is handled appropriately in examples.
-- [ ] Localization and terminology are considered where relevant.
+- [ ] **Said once.** Nothing is explained in two sections (see [what goes where](component-documentation.md#what-goes-where)). Look hardest at examples and What you need to do.
+- [ ] **No narration.** Example intros don't describe what the preview already shows.
+- [ ] **Rule first.** Each bullet starts with the rule, not the background.
+- [ ] **Numbers.** No "short", "small", or "a few" where a number exists.
+- [ ] **Real words.** Labels and messages are quoted, Philippine, and realistic.
+- [ ] **Alternatives named and linked.**
+- [ ] **Tables** for three or more kinds, sizes, or states.
+- [ ] **Accessibility split** into what Habi handles and what developers do, with claims the code supports.
+- [ ] **Accurate.** Every prop, default, import, and behavior matches the source.
+- [ ] **Links work.**
 
-## Final validation
+## 4. Run the project checks
 
-- [ ] Documentation follows the repository's existing conventions.
-- [ ] Internal links work.
-- [ ] Code examples have been checked.
-- [ ] Relevant project checks have been run.
-- [ ] Unverified details are clearly identified.
-- [ ] No unrelated files or components were changed.
+`pnpm precommit` runs the registry, Prettier, ESLint, and the type check. Look at the page in the dev server if the layout changed.
 
-## Review outcome
+## Severity
 
-Classify outstanding issues as:
-
-- **Critical:** Incorrect implementation guidance, broken examples, or misleading accessibility claims.
-- **Important:** Missing usage guidance, unclear interactions, or inaccurate recommendations.
-- **Minor:** Wording, formatting, or consistency improvements.
-- **Unverified:** Claims that require implementation inspection or accessibility testing.
-
-Do not mark documentation complete while critical issues remain.
+- **Wrong:** incorrect code, props, or accessibility claims. Fix before publishing.
+- **Missing:** guidance people need to choose or use the component.
+- **Wordy:** breaks a writing rule. Fix when you're editing the section anyway.
+- **Unverified:** needs testing or a source check. Say so in the PR.

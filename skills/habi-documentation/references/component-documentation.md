@@ -1,246 +1,114 @@
 # Component documentation
 
-This guide explains what to document on Habi component pages.
+What goes on a Habi component page, in what order, and how to write each section.
 
 ## Contents
 
 - Page structure
-- Component descriptions
-- Usage guidance
-- Anatomy and variants
-- States and interaction
-- Content guidelines
-- Accessibility
-- Responsive behavior
-- Examples
-- Related components
+- What goes where
+- Section by section
+- Optional sections
 
 ## Page structure
 
-Every Habi component page uses these sections, in this order:
+Every component page uses these sections, in this order, so pages are easy to compare. Keep a section short when there's little to say rather than dropping it. Examples and Content guidelines can be left out when there's nothing to put in them.
 
-1. **Frontmatter** `title` and `description` (one sentence: what it helps people do).
+1. **Frontmatter:** `title` and `description`.
 2. **Preview:** `<ComponentPreview name="<name>-demo" />`, with no heading.
-3. **When to use:** "Use a … when:" with realistic cases, then "Use something else when:" with linked alternatives and the reason.
-4. **Installation:** link to [Set up Habi](/docs/installation) (and the shared parts, if the component uses them), an `npm` fence listing only the packages the component's own files import, then a `<ComponentSource>` for the component and one for its classes file (`<component>.variants.ts`). `pnpm registry` adds the classes file's block if it's missing.
-5. **Usage:** a minimal `tsx` example.
-6. **Examples:** `###` per example, a sentence or two on when to use it, then `<ComponentPreview>`.
-7. **Content guidelines:** labels, hints, error messages and other wording.
-8. **Props:** `<PropsTable>` (one `###` per part for compound components), then a line on which HTML or Base UI props it also accepts.
-9. **Accessibility:** two `###` sections, **What Habi handles** (built-in behavior) and **What you need to do** (developer duties).
-10. **Related components:** linked, with one line on how each relates.
-11. **Figma:** "[Open <Name> in the Habi Figma file](…?node-id=…)".
+3. **When to use**
+4. **Installation**
+5. **Usage**
+6. **Examples**
+7. **Content guidelines**
+8. **Props**
+9. **Accessibility**, with `### What Habi handles` and `### What you need to do`
+10. **Related components**
+11. **Figma:** "[Open <Name> in the Habi Figma file](…?node-id=…)."
 
-Keep every section on every page so pages are easy to compare. Keep a section short when there's little to say, rather than dropping it. Add extra sections only when the component needs them.
+## What goes where
 
-## Component description
+Each kind of fact has one home. Other sections can mention it in a few words, but only the home explains it.
 
-Explain what the component helps people accomplish.
+| Fact                                           | Home                |
+| ---------------------------------------------- | ------------------- |
+| Whether to use the component, and what instead | When to use         |
+| How the parts fit together                     | Usage               |
+| When and how to use an option, with its demo   | Examples            |
+| The words: labels, hints, errors, messages     | Content guidelines  |
+| What one prop does                             | Props               |
+| Behavior people get without extra work         | What Habi handles   |
+| What developers must add or avoid              | What you need to do |
+| Components that work with this one             | Related components  |
 
-Keep it short and avoid describing visual appearance unless appearance is central to its purpose.
+The most common repeat is an accessibility duty explained in an example and again in **What you need to do**. Keep the example to a clause ("needs an `aria-label`"), and the full rule in **What you need to do**.
 
-Good:
+## Section by section
 
-> A checkbox lets people select one or more options from a list.
+### Description
 
-Avoid:
+One sentence, 15 words or fewer, saying what the component helps people do. It's also the page's meta description.
 
-> A checkbox is a small square-shaped interface element that can display a checked or unchecked state.
+- **Pattern:** "Lets people [do something], like [real example]." Use a different verb when it reads better: "Takes people…", "Shows…", "Tells people…".
+- **Not appearance:** "Lets people select one or more options", not "A small square that can be checked".
 
-## When to use
+### When to use
 
-Explain the situations in which the component is appropriate.
+Open with "Use a [component] when…" or "Use [component] to…", then two to four bullets of real cases, or one sentence if there's only one case.
 
-Use concrete examples from government services.
+Then "Use something else when:" with one bullet per alternative:
 
-For example:
+> - **It goes to another page.** Use a [Link](/docs/components/link).
 
-**Use a checkbox when:**
+The bold part is the situation. The rest names the alternative and, only if it isn't obvious, gives the reason in one sentence. Don't impose fixed thresholds (like "more than five options") without saying what they depend on.
 
-- People can select multiple options.
-- People need to agree to a specific statement.
-- People need to enable or disable an optional setting.
+### Installation
 
-Explain distinctions between similar components when relevant.
+Generated. `pnpm registry` writes the shadcn command and the `npm install` line from the component's imports. Keep the `<InstallationTabs>` structure and don't edit the commands by hand. See [developer documentation](developer-documentation.md#installation).
 
-## When not to use
+### Usage
 
-Recommend an alternative when another component better supports the task.
+The smallest working example. For compound components, follow it with "The parts:" and one bullet per part, saying what it is in one sentence. Mention layout facts here (like "up to 640px wide") only when developers need them.
 
-Examples:
+### Examples
 
-- Use a link instead of a button for navigation.
-- Use a radio group when people must select only one option from a short list.
-- Use a checkbox when people can select multiple options.
-- Consider searchable selection for long lists.
+One `###` per option or situation, with a `<ComponentPreview>`. The intro says when to use it and what to watch for, in one to three sentences. Don't describe what the preview already shows.
 
-Explain the reasoning. Do not impose fixed option-count thresholds without considering the context.
+- Headings name the situation: "With an icon", "While it works", "Errors from your server".
+- Three or more kinds, sizes, or states go in a table (see [Writing style](writing-style.md#compare-in-tables)).
+- Validation examples link to [Field](/docs/components/field) for the shared error pattern rather than explaining it again.
 
-## Anatomy
+### Content guidelines
 
-Document the visible and functional parts of a component when understanding them helps designers or developers.
+Three to five bullets about the words people see. Each one is a rule in bold with a quoted example:
 
-Examples:
+> - **Start with a verb** and say what will happen: "Pay ₱145.00", not "Submit".
 
-- Label.
-- Leading icon.
-- Input area.
-- Hint text.
-- Error message.
-- Supporting action.
+Cover what's specific to this component. Shared rules, like how to write error messages, live on [Field](/docs/components/field). Link to them rather than repeating them.
 
-Use the actual implementation and design as the source of truth.
+### Props
 
-Anatomy is optional for simple components where the parts are self-explanatory.
+A `<PropsTable>` per part (`###` per part for compound components). Each description is one sentence or fragment saying what the prop does, not its type. Then one line on which HTML or Base UI props it also accepts. See [developer documentation](developer-documentation.md#props).
 
-## Variants
+### Accessibility
 
-Explain the purpose and appropriate use of each supported variant.
+Two lists, so developers can see at a glance what's left for them.
 
-Document only variants that exist in Habi.
+- **What Habi handles:** behavior that's built in. Lead each bullet with the topic (`**Keyboard:**`, `**Focus:**`, `**Size:**`), then what happens. Only list what a developer would otherwise have to build or check. Leave out attributes nobody would get wrong.
+- **What you need to do:** duties, each starting with a verb in bold (`**Name the field**`), then the reason. Order them by how badly things break if skipped.
 
-Do not treat every possible styling customization as an official variant.
+Describe keyboard behavior with `<kbd>` keys. For overlays, cover where focus goes on open, whether it's trapped, how to close it, and where focus returns. Name WCAG 2.2 criteria when a rule comes from one. Don't claim more than the code does.
 
-## States
+### Related components
 
-Document relevant states, such as:
+One line each: a link, then 10 words or fewer on the relationship. "[Tooltip](/docs/components/tooltip): names an icon-only button." Don't restate the reasons already given in When to use.
 
-- Default.
-- Hover.
-- Focus.
-- Active.
-- Selected.
-- Checked.
-- Disabled.
-- Loading.
-- Error.
-- Success.
-- Expanded.
-- Collapsed.
+### Figma
 
-For each important state, explain what causes it and how it affects the component.
+"[Open <Name> in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6?node-id=…)."
 
-Do not list every possible state for every component.
+## Optional sections
 
-## Behavior and interaction
+Add these only when the component needs them. Keep them in the order above.
 
-Explain what happens when people interact with the component.
-
-Cover relevant input methods:
-
-- Pointer.
-- Keyboard.
-- Touch.
-- Assistive technology.
-
-For interactive components, document keyboard behavior explicitly when it isn't obvious.
-
-For example, a radio group should explain arrow-key navigation and selection behavior.
-
-For dialogs and other complex components, explain focus entry, focus containment where applicable, dismissal, and focus restoration.
-
-## Content guidelines
-
-Explain how to write content inside or alongside the component.
-
-Relevant content may include:
-
-- Labels.
-- Button text.
-- Placeholder text.
-- Hint text.
-- Error messages.
-- Status messages.
-- Accessible names.
-
-Prefer specific, action-oriented wording.
-
-Avoid placeholder text as the only field label.
-
-For error messages, explain what went wrong and how someone can correct it.
-
-## Accessibility
-
-Document accessibility requirements relevant to the component.
-
-Consider:
-
-- Semantic HTML.
-- Accessible names and descriptions.
-- Keyboard interaction.
-- Focus visibility.
-- Focus management.
-- Screen reader announcements.
-- Color contrast.
-- Target size.
-- Motion.
-- Error identification and recovery.
-
-Distinguish between behavior provided by the component and requirements developers must implement.
-
-Reference WCAG success criteria when relevant. Use WCAG 2.2 AA as Habi's recommended evaluation baseline unless project requirements specify otherwise.
-
-Do not claim conformance without supporting evidence.
-
-## Responsive behavior
-
-Explain relevant changes across screen sizes and input methods.
-
-Consider:
-
-- Small mobile screens.
-- Narrow viewports.
-- Browser zoom.
-- Touch interaction.
-- Content wrapping.
-- Overflow.
-- Long labels.
-
-Avoid describing a component as responsive without explaining what changes.
-
-## Examples
-
-Use examples that demonstrate meaningful use cases.
-
-Prefer realistic government-service content over meaningless placeholder text.
-
-Keep examples focused on the component being documented.
-
-Explain why an example is recommended when the reasoning is not obvious.
-
-## Do and don't
-
-Use comparisons to communicate important design decisions.
-
-Each recommendation should be specific and explain its reasoning.
-
-Avoid generic advice such as "Don't make the component too complicated."
-
-## Related components
-
-Link to components that are commonly used together or serve similar purposes.
-
-Explain the relationship when it helps people choose between components.
-
-Examples:
-
-- Button and Link.
-- Checkbox and Radio group.
-- Badge and Tag.
-- Text input and Form field.
-- Notification and Alert.
-
-## Philippine service considerations
-
-Where relevant, document:
-
-- Mobile usability.
-- Low-bandwidth behavior.
-- Clear language.
-- Localization.
-- Long or unfamiliar government terminology.
-- Privacy-sensitive content.
-- Error recovery.
-- Protection against accidental repeated submissions.
-
-Only include considerations that apply to the component or its use case.
+- **Known issues:** a limitation people should know about, like a screen reader that announces something wrongly. Say what happens, who's affected, and the workaround. Put it after Accessibility.
+- **Anatomy:** for components whose parts aren't obvious from the preview. A lettered list of parts, after Usage.
