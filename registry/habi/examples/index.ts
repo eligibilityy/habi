@@ -33,6 +33,7 @@ import DateInputDemo from "./date-input-demo";
 import DateInputDisabled from "./date-input-disabled";
 import DateInputValidation from "./date-input-validation";
 import DetailsDemo from "./details-demo";
+import DigitalIdCardDemo from "./digital-id-card-demo";
 import ErrorSummaryDemo from "./error-summary-demo";
 import ErrorSummaryForm from "./error-summary-form";
 import FieldDemo from "./field-demo";
@@ -138,6 +139,7 @@ export const examples: Record<string, ComponentType> = {
   "date-input-disabled": DateInputDisabled,
   "date-input-validation": DateInputValidation,
   "details-demo": DetailsDemo,
+  "digital-id-card-demo": DigitalIdCardDemo,
   "error-summary-demo": ErrorSummaryDemo,
   "error-summary-form": ErrorSummaryForm,
   "field-demo": FieldDemo,

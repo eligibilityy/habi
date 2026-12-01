@@ -215,6 +215,24 @@
       ]
     },
     {
+      "name": "digital-id-card",
+      "type": "registry:ui",
+      "title": "Digital ID card",
+      "description": "Shows a person's digital ID on their phone, with a QR code others can scan to check it.",
+      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
+      "files": [
+        {
+          "path": "registry/habi/ui/digital-id-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/habi/ui/digital-id-card.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "error-summary",
       "type": "registry:ui",
       "title": "Error summary",
