@@ -432,6 +432,27 @@
       ]
     },
     {
+      "name": "payment-method-picker",
+      "type": "registry:ui",
+      "title": "Payment method picker",
+      "description": "Lets people choose how to pay, shows every fee, and repeats the total on the Pay button.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/radio-group.json"
+      ],
+      "files": [
+        {
+          "path": "registry/habi/ui/payment-method-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/habi/ui/payment-method-picker.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "phase-banner",
       "type": "registry:ui",
       "title": "Phase banner",
