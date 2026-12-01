@@ -21,6 +21,8 @@ const COMPONENT_DOCS_DIR = "content/docs/components";
 const descriptions = {
   utils:
     "The cn helper, which merges Tailwind classes with Habi's text styles and radius roles.",
+  icons:
+    "Habi's icons: Solar by 480 Design (CC BY 4.0), in the Bold and Linear styles Habi uses.",
 };
 
 const siteUrl = (await readFile("lib/shared.ts", "utf8")).match(
