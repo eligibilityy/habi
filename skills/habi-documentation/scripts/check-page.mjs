@@ -28,7 +28,7 @@ const BUDGET = {
   "When to use": 120,
   Examples: 260,
   "Content guidelines": 120,
-  Accessibility: 260,
+  Accessibility: 320,
   "Related components": 70,
 };
 const PAGE_BUDGET = 800;

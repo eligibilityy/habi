@@ -21,7 +21,7 @@ Every component page uses these sections, in this order, so pages are easy to co
 6. **Examples**
 7. **Content guidelines**
 8. **Props**
-9. **Accessibility**, with `### What Habi handles` and `### What you need to do`
+9. **Accessibility**, with `### What Habi handles`, `### What you need to do` and `### Check by hand`
 10. **Related components**
 11. **Figma:** "[Open <Name> in the Habi Figma file](…?node-id=…)."
 
@@ -38,6 +38,7 @@ Each kind of fact has one home. Other sections can mention it in a few words, bu
 | What one prop does                             | Props               |
 | Behavior people get without extra work         | What Habi handles   |
 | What developers must add or avoid              | What you need to do |
+| What to try by hand in the finished service    | Check by hand       |
 | Components that work with this one             | Related components  |
 
 The most common repeat is an accessibility duty explained in an example and again in **What you need to do**. Keep the example to a clause ("needs an `aria-label`"), and the full rule in **What you need to do**.
@@ -91,10 +92,11 @@ A `<PropsTable>` per part (`###` per part for compound components). Each descrip
 
 ### Accessibility
 
-Two lists, so developers can see at a glance what's left for them.
+Three lists, so developers can see at a glance what's left for them.
 
 - **What Habi handles:** behavior that's built in. Lead each bullet with the topic (`**Keyboard:**`, `**Focus:**`, `**Size:**`), then what happens. Only list what a developer would otherwise have to build or check. Leave out attributes nobody would get wrong.
 - **What you need to do:** duties, each starting with a verb in bold (`**Name the field**`), then the reason. Order them by how badly things break if skipped.
+- **Check by hand:** one or two checks only this component needs, that a machine can't judge. Each starts with what to do in bold (`**Listen to the group.**`), then what should happen. Checks for every page (keyboard, zoom, screen reader, errors) live on the [Accessibility page](/docs/accessibility), so don't repeat them. If the component needs nothing more, write "Nothing beyond the [checks for every page](/docs/accessibility#check-every-page-by-hand)."
 
 Describe keyboard behavior with `<kbd>` keys. For overlays, cover where focus goes on open, whether it's trapped, how to close it, and where focus returns. Name WCAG 2.2 criteria when a rule comes from one. Don't claim more than the code does.
 

@@ -29,7 +29,7 @@ It flags long descriptions, sentences, bullets, and example intros; sections ove
 - [ ] **Real words.** Labels and messages are quoted, Philippine, and realistic.
 - [ ] **Alternatives named and linked.**
 - [ ] **Tables** for three or more kinds, sizes, or states.
-- [ ] **Accessibility split** into what Habi handles and what developers do, with claims the code supports.
+- [ ] **Accessibility split** into what Habi handles, what developers do, and what to check by hand, with claims the code supports.
 - [ ] **Accurate.** Every prop, default, import, and behavior matches the source.
 - [ ] **Links work.**
 

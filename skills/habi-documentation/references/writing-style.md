@@ -93,7 +93,7 @@ These are limits, not targets. A page that needs less should use less. `scripts/
 | An example's intro                    | Three sentences                                 |
 | When to use                           | 120 words                                       |
 | Content guidelines                    | 120 words, usually three to five bullets        |
-| Accessibility (both parts together)   | 260 words                                       |
+| Accessibility (all three parts)       | 320 words                                       |
 | Related components                    | One line each, 10 words or fewer after the link |
 | Whole page (prose, not code or props) | 800 words                                       |
 
