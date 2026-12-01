@@ -16,7 +16,7 @@ Which Habi components are built and which are planned. Built components have a d
 | [Cookie banner]          | Built   |
 | [Date input]             | Built   |
 | [Details]                | Built   |
-| Digital ID card          | Planned |
+| [Digital ID card]        | Built   |
 | [Error summary]          | Built   |
 | [Field]                  | Built   |
 | [File input]             | Built   |
@@ -69,6 +69,7 @@ Which Habi components are built and which are planned. Built components have a d
 [Cookie banner]: https://habi.yiliya.studio/docs/components/cookie-banner
 [Date input]: https://habi.yiliya.studio/docs/components/date-input
 [Details]: https://habi.yiliya.studio/docs/components/details
+[Digital ID card]: https://habi.yiliya.studio/docs/components/digital-id-card
 [Error summary]: https://habi.yiliya.studio/docs/components/error-summary
 [Field]: https://habi.yiliya.studio/docs/components/field
 [File input]: https://habi.yiliya.studio/docs/components/file-input
