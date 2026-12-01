@@ -13,7 +13,7 @@ export const textareaVariants = cva([
 export const textareaCharacterCountVariants = cva("flex flex-col");
 
 export const textareaCountTextVariants = cva(
-  "flex items-start gap-2 text-helper in-data-disabled:text-text-disabled",
+  "flex items-start gap-2 text-helper",
   {
     variants: {
       invalid: {

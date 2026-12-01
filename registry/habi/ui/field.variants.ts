@@ -11,9 +11,7 @@ export const fieldRequiredVariants = cva(
   "ms-1 text-text-error in-data-disabled:text-text-disabled",
 );
 
-export const fieldDescriptionVariants = cva(
-  "text-helper text-text-helper data-disabled:text-text-disabled",
-);
+export const fieldDescriptionVariants = cva("text-helper text-text-helper");
 
 export const fieldErrorVariants = cva(
   "flex items-start gap-2 text-helper text-text-error",
