@@ -23,6 +23,28 @@
       ]
     },
     {
+      "name": "appointment-picker",
+      "type": "registry:ui",
+      "title": "Appointment picker",
+      "description": "Lets people book an appointment by choosing an office, then a date, then a time.",
+      "dependencies": [
+        "@base-ui/react",
+        "@heroicons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
+      "files": [
+        {
+          "path": "registry/habi/ui/appointment-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/habi/ui/appointment-picker.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "back-link",
       "type": "registry:ui",
       "title": "Back link",

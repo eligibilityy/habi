@@ -1,0 +1,253 @@
+---
+title: Appointment picker
+description: Lets people book an appointment by choosing an office, then a date, then a time.
+---
+
+<ComponentPreview name="appointment-picker-demo" />
+
+## When to use
+
+Use an appointment picker when people book a visit to an office, like an NBI clearance or a passport appointment. Each choice narrows the next: the office sets which dates are open, and the date sets which times are free.
+
+Use something else when:
+
+- **People need to enter a date they already know,** like their date of birth. Use a [Date input](/docs/components/date-input).
+
+## Installation
+
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/appointment-picker.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Install the packages this component uses:
+
+```npm
+npm install @base-ui/react @heroicons/react class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/appointment-picker.tsx"
+  title="components/ui/appointment-picker.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/appointment-picker.variants.ts"
+  title="components/ui/appointment-picker.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Put three parts inside `AppointmentPicker`, in this order: a [Select](/docs/components/select) for the office, an `AppointmentCalendar` for the date, and `AppointmentTimes` with an `AppointmentTimeSlot` for each time.
+
+```tsx
+import {
+  AppointmentCalendar,
+  AppointmentPicker,
+  AppointmentTimeSlot,
+  AppointmentTimes,
+} from "@/components/ui/appointment-picker";
+
+<AppointmentPicker>
+  {/* A Field with a Select for the office */}
+  <AppointmentCalendar
+    value={date}
+    onValueChange={setDate}
+    minDate="2026-12-01"
+    closedDays={[0, 6]}
+    unavailableDates={["2026-12-08", "2026-12-25"]}
+    note="Closed on weekends and holidays (8 and 25 December)."
+  />
+  <AppointmentTimes label="Times on Tuesday, 15 December" name="time">
+    <AppointmentTimeSlot value="08:00" full>
+      8:00 AM
+    </AppointmentTimeSlot>
+    <AppointmentTimeSlot value="09:00" places="12 left">
+      9:00 AM
+    </AppointmentTimeSlot>
+  </AppointmentTimes>
+</AppointmentPicker>;
+```
+
+Dates are strings like `"2026-12-15"`. Close dates with `closedDays` (0 for Sunday to 6 for Saturday), `unavailableDates`, `minDate` and `maxDate`. Closed dates are struck through and can't be chosen, so say why in `note`.
+
+When people choose a date, load the times for that day and show them in `AppointmentTimes`. Set its `label` to the day, so people know which day the times are for. Mark fully booked times as `full`: they stay visible, but can't be chosen.
+
+The picker is sized for a phone. When it's at least 672px wide, the calendar and the times sit side by side under the office. The preview above sets `className="max-w-95"`, so it shows the phone layout.
+
+To send the choices with a form, give the calendar and the times a `name`.
+
+## Content guidelines
+
+- **Say why dates are closed,** like "Closed on weekends and holidays (8, 24, 25, 30, 31 December)."
+- **Show how many places are left,** like "12 left", so people can choose a quieter time.
+- **Write times the way people say them,** like "9:00 AM", not "09:00".
+- **Name the day above the times,** like "Times on Tuesday, 15 December".
+
+## Props
+
+`AppointmentPicker` accepts the props of a `div`. Its children are the office, calendar and times.
+
+`AppointmentCalendar` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "value",
+      type: "string | null",
+      description:
+        'The chosen date, like "2026-12-15", when you control it. Use with onValueChange.',
+    },
+    {
+      name: "defaultValue",
+      type: "string | null",
+      default: "null",
+      description:
+        "The date chosen at first, when the calendar keeps track itself.",
+    },
+    {
+      name: "onValueChange",
+      type: "(date: string) => void",
+      description: "Runs when people choose a date.",
+    },
+    {
+      name: "defaultMonth",
+      type: "string",
+      description:
+        'The month shown at first, like "2026-12". Defaults to the month of the chosen date, then of minDate, then this month.',
+    },
+    {
+      name: "minDate",
+      type: "string",
+      description:
+        "The first date people can book. Earlier dates and months are closed.",
+    },
+    {
+      name: "maxDate",
+      type: "string",
+      description:
+        "The last date people can book. Later dates and months are closed.",
+    },
+    {
+      name: "closedDays",
+      type: "number[]",
+      default: "[]",
+      description:
+        "Days of the week the office is closed, 0 for Sunday to 6 for Saturday.",
+    },
+    {
+      name: "unavailableDates",
+      type: "string[]",
+      default: "[]",
+      description: "Other dates people can't book, like holidays.",
+    },
+    {
+      name: "note",
+      type: "ReactNode",
+      description: "Says why dates are closed. Read after the calendar's name.",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "Sends the chosen date with a form.",
+    },
+    {
+      name: "previousMonthLabel",
+      type: "string",
+      default: '"Previous month"',
+      description: "Names the previous month button for screen readers.",
+    },
+    {
+      name: "nextMonthLabel",
+      type: "string",
+      default: '"Next month"',
+      description: "Names the next month button for screen readers.",
+    },
+  ]}
+/>
+
+`AppointmentTimes` accepts the props of Base UI's [Radio Group](https://base-ui.com/react/components/radio-group), like `value`, `defaultValue`, `onValueChange` and `name`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "label",
+      type: "ReactNode",
+      required: true,
+      description:
+        'Which day the times are for, like "Times on Tuesday, 15 December".',
+    },
+  ]}
+/>
+
+`AppointmentTimeSlot` accepts the props of Base UI's Radio, like `value`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: 'The time, like "9:00 AM".',
+    },
+    {
+      name: "places",
+      type: "ReactNode",
+      description: 'How many places are left, like "12 left".',
+    },
+    {
+      name: "full",
+      type: "boolean",
+      default: "false",
+      description: "Fully booked. People can see the time but can't choose it.",
+    },
+    {
+      name: "fullLabel",
+      type: "ReactNode",
+      default: '"Full"',
+      description: "Shown instead of places when the time is full.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+### What Habi handles
+
+- **The calendar is a grid,** named by its month, with the note read after it. Each date is read in full, like "Tuesday, 15 December 2026", and the chosen one is marked as selected.
+- **One date takes Tab.** Arrow keys move by day and week, Home and End go to the start and end of the week, and Page Up and Page Down change the month. Closed dates are skipped.
+- **The month is read out when it changes,** and the month buttons have names for screen readers.
+- **Times are a radio group** named by their label. Arrow keys move between them, and full times are skipped.
+- **Every date and time is at least 44px,** so it's easy to tap.
+
+### What you need to do
+
+- **Say why dates are closed** in `note`, since the strike-through alone doesn't explain it.
+- **Update the times' `label`** when people choose another date.
+- **Translate the month buttons' labels** if your service isn't in English. Month and day names are in English for now.
+
+## Related components
+
+- [Select](/docs/components/select): for choosing the office.
+- [Date input](/docs/components/date-input): for dates people already know.
+- [Radio group](/docs/components/radio-group): for other choices of one option.
+
+## Figma
+
+[Open Appointment picker in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=68-63).
