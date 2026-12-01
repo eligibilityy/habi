@@ -31,7 +31,7 @@ Which Habi components are built and which are planned. Built components have a d
 | [OTP input]              | Built   |
 | Pagination               | Planned |
 | [Password input]         | Built   |
-| Payment method picker    | Planned |
+| [Payment method picker]  | Built   |
 | [Phase banner]           | Built   |
 | [Privacy consent]        | Built   |
 | [Radio group]            | Built   |
@@ -81,6 +81,7 @@ Which Habi components are built and which are planned. Built components have a d
 [Official banner]: https://habi.yiliya.studio/docs/components/official-banner
 [OTP input]: https://habi.yiliya.studio/docs/components/otp-input
 [Password input]: https://habi.yiliya.studio/docs/components/password-input
+[Payment method picker]: https://habi.yiliya.studio/docs/components/payment-method-picker
 [Phase banner]: https://habi.yiliya.studio/docs/components/phase-banner
 [Privacy consent]: https://habi.yiliya.studio/docs/components/privacy-consent
 [Radio group]: https://habi.yiliya.studio/docs/components/radio-group
