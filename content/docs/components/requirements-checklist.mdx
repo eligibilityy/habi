@@ -1,0 +1,218 @@
+---
+title: Requirements checklist
+description: Lists what people need to bring or prepare, and lets them check off what they have ready.
+---
+
+<ComponentPreview name="requirements-checklist-demo" />
+
+## When to use
+
+Use a requirements checklist before people start an application or go to an appointment, so they can gather every document first. Like before booking an NBI clearance or going to a passport appointment.
+
+Use something else when:
+
+- **People need to tell you what they have.** The checks aren't sent anywhere. Use a [Checkbox](/docs/components/checkbox) group in a form.
+- **The steps have to be done in order, or each is a task in the service.** Use a task list.
+
+## Installation
+
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/requirements-checklist.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Checkbox](/docs/components/checkbox#installation) and [Link](/docs/components/link#installation) first, then install the packages this component uses:
+
+```npm
+npm install @heroicons/react class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/requirements-checklist.tsx"
+  title="components/ui/requirements-checklist.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/requirements-checklist.variants.ts"
+  title="components/ui/requirements-checklist.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Give the checklist a `title`, then add a `Requirement` for each document or condition, in the order people will need them. Give each one a `value`, a `title` and a short `description`.
+
+```tsx
+import {
+  Requirement,
+  RequirementsChecklist,
+} from "@/components/ui/requirements-checklist";
+
+<RequirementsChecklist title="What to prepare">
+  <Requirement
+    value="ids"
+    title="Two valid IDs"
+    description="Originals, not photocopies. Your PhilID counts as one."
+  />
+  <Requirement
+    value="marriage-certificate"
+    title="Marriage certificate"
+    description="Only if you use your married name. Bring a PSA copy."
+    note="Needs: if the certificate has errors, request an annotated copy from the PSA first."
+    href="/where-to-get/marriage-certificate"
+  />
+</RequirementsChecklist>;
+```
+
+People press anywhere on a requirement to check it, and the count next to the title goes up. Put each `Requirement` straight inside the checklist, since the count goes by how many there are.
+
+Add a `note` when a document depends on another, and an `href` to "Where to get it" for documents people may not have yet. To use your router's link, pass it as `linkRender`.
+
+The checklist keeps track of the checks itself. To start with some checked, pass their values in `defaultValue`.
+
+## Examples
+
+### Keep checks between visits
+
+Checks aren't saved anywhere, so they're gone when people leave. To keep them on the person's device, control the list with `value` and `onValueChange`, and save it in `localStorage`. Try checking a requirement, then reloading the page.
+
+<ComponentPreview name="requirements-checklist-saved" />
+
+## Content guidelines
+
+- **List only what people must bring or prepare,** in the order they'll need it.
+- **Name each requirement the way the issuing agency does,** like "PSA birth certificate".
+- **Say what counts in the description,** like "Originals, not photocopies".
+- **Use the note for documents that depend on another,** and say how long that takes, like "That can take a few weeks."
+
+## Props
+
+`RequirementsChecklist` accepts the props of a `section`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "title",
+      type: "ReactNode",
+      required: true,
+      description: 'What the list is for, like "What to prepare". An h2.',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "Requirement items, in the order people will need them.",
+    },
+    {
+      name: "defaultValue",
+      type: "string[]",
+      default: "[]",
+      description:
+        "The values of the requirements checked at first, when the checklist keeps track itself.",
+    },
+    {
+      name: "value",
+      type: "string[]",
+      description:
+        "The values of the checked requirements, when you keep track. Use with onValueChange.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string[]) => void",
+      description: "Runs when people check or uncheck a requirement.",
+    },
+    {
+      name: "countLabel",
+      type: "string",
+      default: '"{ready} of {total} ready"',
+      description:
+        "The count next to the title. Translate it here, keeping {ready} and {total}.",
+    },
+  ]}
+/>
+
+`Requirement` accepts the props of a `label`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "value",
+      type: "string",
+      required: true,
+      description: "Names the requirement in the checklist's value.",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      required: true,
+      description: 'The document or condition, like "Two valid IDs".',
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description: "What counts, in a sentence or two.",
+    },
+    {
+      name: "note",
+      type: "ReactNode",
+      description:
+        "When it depends on another document. Shown in a grey box with an icon.",
+    },
+    {
+      name: "href",
+      type: "string",
+      description: "Where people can get it. Adds a Where to get it link.",
+    },
+    {
+      name: "linkRender",
+      type: "ReactElement",
+      description:
+        'A router link for Where to get it, like `<NextLink href="/psa" />`.',
+    },
+    {
+      name: "linkLabel",
+      type: "ReactNode",
+      default: '"Where to get it"',
+      description: "The link text. Translate it here.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+### What Habi handles
+
+- **Each requirement is a checkbox named by its title,** and its description and note are read after it.
+- **The whole row is the checkbox's label,** so people can press anywhere on it, which helps on small screens.
+- **The checkboxes are a group named by the title,** and the count is read out when it changes.
+- **Every "Where to get it" link names its requirement for screen readers,** like "Where to get it (Marriage certificate)", so the links can be told apart.
+
+### What you need to do
+
+- **List requirements in the order people need them,** since that's the order they're read in.
+- **Tell people their checks aren't sent,** if they might think checking a box submits something.
+- **Say where the link goes** in `linkLabel` when it leaves your service, like "Request a copy from PSA".
+
+## Related components
+
+- [Checkbox](/docs/components/checkbox): for answers people send in a form.
+- [Summary list](/docs/components/summary-list): shows people's answers before they submit.
+
+## Figma
+
+[Open Requirements checklist in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=67-51).
