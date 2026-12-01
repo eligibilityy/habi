@@ -1,6 +1,6 @@
 ---
 title: Step indicator
-description: Shows people where they are in an application with several steps, and how much is left.
+description: Shows people where they are in an application with several steps, and what's left.
 ---
 
 <ComponentPreview name="step-indicator-demo" />
@@ -74,7 +74,7 @@ import { StepIndicator } from "@/components/ui/step-indicator";
 
 Give a completed step an `href` so people can go back and review their answers. To use your router's link, pass it as `render`, like `render: <NextLink href="/apply/details" />`. Steps people haven't reached never link.
 
-When the step indicator is at least 768px wide, it names every step, joined by lines. When it's narrower, like on phones, it shows "Step 3 of 5" and the current step's name, with a bar below. It goes by the space it has, not the screen width, so in a narrow column it uses the short layout. The preview above is narrower than 768px, so it shows the short layout.
+At 768px wide or more, it names every step, joined by lines. Narrower, like on phones, it shows "Step 3 of 5" and the current step's name, with a bar below. It goes by the width of its container, not the screen.
 
 ## Content guidelines
 

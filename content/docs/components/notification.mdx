@@ -15,7 +15,7 @@ Use a notification to tell people something they need to know:
 
 Use something else when:
 
-- **One answer in a form is wrong.** Show the error next to the field, with `FieldError` (see [Text input](/docs/components/text-input#validation)), so people see it where they fix it.
+- **Answers in a form are wrong.** Show each error on its field with a [`FieldError`](/docs/components/field#errors), and list them in an [Error summary](/docs/components/error-summary).
 - **It's a short status**, like "Open" or "Closed". Use a [Badge](/docs/components/badge).
 
 ## Installation
@@ -71,7 +71,12 @@ import { Notification } from "@/components/ui/notification";
 
 ### Kinds
 
-Use info for news, success when something worked, warning for something people should act on soon, and error when something went wrong.
+| Kind    | Use it for                          |
+| ------- | ----------------------------------- |
+| Info    | News                                |
+| Success | Something worked                    |
+| Warning | Something people should act on soon |
+| Error   | Something went wrong                |
 
 <ComponentPreview name="notification-kinds" />
 
@@ -142,7 +147,7 @@ Pass `onDismiss` to show a close button. Only make notifications dismissible whe
 ## Related components
 
 - [Badge](/docs/components/badge): a short status label.
-- [Text input](/docs/components/text-input): field errors sit next to the field instead.
+- [Error summary](/docs/components/error-summary): for problems with a form's answers.
 
 ## Figma
 

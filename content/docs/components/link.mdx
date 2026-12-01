@@ -15,7 +15,7 @@ Use a link when it takes people somewhere:
 
 Use something else when:
 
-- **Pressing it does something**, like submitting a form. Use a [Button](/docs/components/button). Screen readers announce links and buttons differently, so people know whether they're going somewhere or doing something.
+- **Pressing it does something**, like submitting a form. Use a [Button](/docs/components/button), so screen readers tell people it does something rather than goes somewhere.
 
 ## Installation
 
@@ -68,7 +68,7 @@ import { Link } from "@/components/ui/link";
 
 ### Standalone
 
-Use a standalone link with a chevron for a "go to" link on its own line, one that takes people to the next step. Standalone links are underlined on hover only, because their position already shows they're links. Don't put a chevron link inside a sentence: the chevron breaks up the text.
+Use a standalone link with a chevron for a "go to" link on its own line, like the next step. It's underlined on hover only, since its position shows it's a link. Don't put one inside a sentence, where the chevron breaks up the text.
 
 <ComponentPreview name="link-standalone" />
 
@@ -80,15 +80,14 @@ Pass your framework's link component to `render`. Habi's styles and props are me
 
 ### External links
 
-Open external links in the same tab. Only open a new tab when people would lose their place otherwise, like in the middle of a form, and say so in the link text: "Read the guidance (opens in new tab)".
+Open external links in the same tab. Open a new tab only when people would lose their place, like in the middle of a form, and say so: "Read the guidance (opens in new tab)".
 
 <ComponentPreview name="link-external" />
 
 ## Content guidelines
 
-- **Say where the link goes:** "Check what to bring", not "Click here". Screen reader users often move from link to link, so the text has to make sense on its own.
+- **Say where the link goes:** "Check what to bring", not "Click here".
 - **Don't reuse link text** for links that go to different places, like two "Learn more" links. People can't tell them apart in a list of links.
-- **Say when it opens a new tab**, in the link text itself.
 
 ## Props
 
@@ -129,8 +128,8 @@ Link also accepts every prop of the HTML `<a>` element, like `href`, `target` an
 
 ### What you need to do
 
-- **Write link text that makes sense on its own**, without the sentence around it.
-- **Use a Button for actions.** If a link must look like a button, use [`buttonVariants`](/docs/components/button#as-a-link).
+- **Write link text that makes sense on its own**, since screen reader users often move from link to link.
+- **Style a link [as a button](/docs/components/button#as-a-link)** with `buttonVariants` when it must look like one, rather than using a Button.
 
 ## Related components
 

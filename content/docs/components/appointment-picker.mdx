@@ -54,7 +54,11 @@ Add its classes, in a file next to it:
 
 ## Usage
 
-Put three parts inside `AppointmentPicker`, in this order: a [Select](/docs/components/select) for the office, an `AppointmentCalendar` for the date, and `AppointmentTimes` with an `AppointmentTimeSlot` for each time.
+Put three parts inside `AppointmentPicker`, in this order:
+
+- A [Select](/docs/components/select) for the office.
+- `AppointmentCalendar` for the date.
+- `AppointmentTimes`, with an `AppointmentTimeSlot` for each time.
 
 ```tsx
 import {
@@ -89,13 +93,13 @@ Dates are strings like `"2026-12-15"`. Close dates with `closedDays` (0 for Sund
 
 When people choose a date, load the times for that day and show them in `AppointmentTimes`. Set its `label` to the day, so people know which day the times are for. Mark fully booked times as `full`: they stay visible, but can't be chosen.
 
-The picker is sized for a phone. When it's at least 672px wide, the calendar and the times sit side by side under the office. The preview above sets `className="max-w-95"`, so it shows the phone layout.
+The picker is sized for a phone. At 672px wide or more, the calendar and the times sit side by side under the office.
 
 To send the choices with a form, give the calendar and the times a `name`.
 
 ## Content guidelines
 
-- **Say why dates are closed,** like "Closed on weekends and holidays (8, 24, 25, 30, 31 December)."
+- **List the closed dates in the note:** "Closed on weekends and holidays (8, 24, 25, 30, 31 December)."
 - **Show how many places are left,** like "12 left", so people can choose a quieter time.
 - **Write times the way people say them,** like "9:00 AM", not "09:00".
 - **Name the day above the times,** like "Times on Tuesday, 15 December".
@@ -231,14 +235,14 @@ To send the choices with a form, give the calendar and the times a `name`.
 ### What Habi handles
 
 - **The calendar is a grid,** named by its month, with the note read after it. Each date is read in full, like "Tuesday, 15 December 2026", and the chosen one is marked as selected.
-- **One date takes Tab.** Arrow keys move by day and week, Home and End go to the start and end of the week, and Page Up and Page Down change the month. Closed dates are skipped.
+- **Keyboard:** one date takes <kbd>Tab</kbd>. Arrow keys move by day and week, <kbd>Home</kbd> and <kbd>End</kbd> to the ends of the week, and <kbd>Page Up</kbd> and <kbd>Page Down</kbd> by month. Closed dates are skipped.
 - **The month is read out when it changes,** and the month buttons have names for screen readers.
 - **Times are a radio group** named by their label. Arrow keys move between them, and full times are skipped.
 - **Every date and time is at least 44px,** so it's easy to tap.
 
 ### What you need to do
 
-- **Say why dates are closed** in `note`, since the strike-through alone doesn't explain it.
+- **Fill in `note`**, since the strike-through alone doesn't say why a date is closed.
 - **Update the times' `label`** when people choose another date.
 - **Translate the month buttons' labels** if your service isn't in English. Month and day names are in English for now.
 

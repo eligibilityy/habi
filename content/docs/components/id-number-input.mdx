@@ -116,10 +116,9 @@ Check the length when people submit the form. Return a message from the field's 
 
 - **Label the ID with its full name and its short name,** like "PhilSys Card Number (PCN)", so people know which card to get.
 - **Say where to find the number,** like "The 16-digit number on the front of your PhilID."
-- **Don't make people type the dashes.** The field adds them.
-- **Only check the length here.** Let the agency's records check the rest, and say so if the number isn't found: "We couldn't find this number in our records."
+- **Check only the length in the form,** and the rest against the agency's records: "We couldn't find this number in our records."
 - **Errors say what to do:** "This number is too short. Check your ID again."
-- **If you use a placeholder,** show the format, like "0000-0000-0000-0000". It's not a replacement for the label or hint.
+- **If you use a placeholder,** show the format: "0000-0000-0000-0000".
 
 ## Props
 
@@ -183,8 +182,6 @@ The label, hint and errors are [Field](/docs/components/field#props) parts. See 
 ### What you need to do
 
 - **Give every ID number input a visible `FieldLabel`** with the ID's full name. A placeholder isn't a label.
-- **Write a hint that says where to find the number.**
-- **Show an error that says what to do,** not just that the number is wrong.
 - **Use Base UI's `Form`**, or your own submit handling, to move focus to the first field with an error after people submit.
 
 ## Related components

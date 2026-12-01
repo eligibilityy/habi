@@ -1,15 +1,15 @@
 ---
 title: Privacy consent
-description: Tells people how their personal data is used, and asks them to agree when the law needs it.
+description: Explains how a service uses personal data, and asks for consent where the law requires.
 ---
 
 <ComponentPreview name="privacy-consent-demo" />
 
 ## When to use
 
-Use privacy consent when a service collects personal data and needs people's consent to use it, under the Data Privacy Act of 2012 (RA 10173). Put it just before the button that sends the form.
+Use privacy consent when a service collects personal data and needs people's consent under the Data Privacy Act of 2012 (RA 10173).
 
-When the agency uses the data under a law, not consent, show the notice and link without the checkbox.
+When the agency uses the data under a law, not consent, show the [notice only](#notice-only).
 
 ## Installation
 
@@ -78,13 +78,13 @@ The link opens the full notice in a new tab, so people don't lose what they've e
 
 ### Validation
 
-Inside Base UI's `Form`, the form won't send until people check the box, and the error shows below it. To show the error after your own or your server's check, like with an [Error summary](/docs/components/error-summary), set `invalid`, and give the checkbox an `id` to link to.
+Inside Base UI's `Form`, the form won't send until people check the box, and the error shows below it. After your own check, like with an [Error summary](/docs/components/error-summary), set `invalid` and give the checkbox an `id` to link to.
 
 <ComponentPreview name="privacy-consent-validation" />
 
 ### Notice only
 
-When the agency uses the data under a law, leave out `consent`. People can't refuse, so there's no checkbox. The notice just tells them what happens.
+When the agency uses the data under a law, people can't refuse. Leave out `consent`, and the notice shows without a checkbox.
 
 <ComponentPreview name="privacy-consent-notice-only" />
 

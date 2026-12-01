@@ -61,7 +61,7 @@ import { Spinner } from "@/components/ui/spinner";
 <Spinner size="medium" label="Checking your payment…" />;
 ```
 
-Always set `label` to say what's loading. It's hidden next to the ring, but screen readers read it out. It turns once a second.
+`label` is hidden next to the ring, but screen readers read it out. The ring turns once a second.
 
 ## Examples
 
@@ -73,7 +73,7 @@ Show the label with `showLabel` when people would otherwise wonder what they're 
 
 ### In a button
 
-Inside a Primary [Button](/docs/components/button), use a Small Inverse spinner in place of the icon, and change the button's words to say what's happening. Ignore more presses until it's done, so people aren't charged twice.
+Inside a Primary [Button](/docs/components/button), use a Small Inverse spinner and say what's happening, as in Button's [While it works](/docs/components/button#while-it-works).
 
 <ComponentPreview name="spinner-button" />
 

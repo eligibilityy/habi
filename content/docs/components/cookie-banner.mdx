@@ -7,7 +7,7 @@ description: Asks people whether they accept analytics cookies, and confirms the
 
 ## When to use
 
-Use a cookie banner when your service sets cookies it doesn't need to work, like analytics cookies. Show it at the very top of every page, after the [Skip link](/docs/components/skip-link) and before the [Official banner](/docs/components/official-banner), until people choose.
+Use a cookie banner when your service sets cookies it doesn't need to work, like analytics cookies. Show it at the top of every page, after the [Skip link](/docs/components/skip-link) and before the [Official banner](/docs/components/official-banner), until people choose.
 
 Don't use one when your service only sets essential cookies, like the ones that keep people signed in. List those on your cookies page instead.
 
@@ -67,7 +67,7 @@ import { CookieBanner } from "@/components/ui/cookie-banner";
 />;
 ```
 
-`onChoice` is a function, so render the banner from a client component. The banner doesn't set any cookies itself. Set analytics cookies only after people accept, and don't show the banner again once they've chosen: read the saved choice and leave the banner out.
+`onChoice` is a function, so render the banner from a client component. The banner doesn't set cookies: set analytics cookies only after people accept, and leave the banner out once they've chosen.
 
 After people choose, the banner says what they chose and lets them hide the message. To use your router's link for the cookies page, pass it as `cookiesLinkRender`, like `cookiesLinkRender={<NextLink href="/cookies" />}`.
 
@@ -77,7 +77,7 @@ The banner fills the width of the page. On phones, the buttons stack and fill th
 
 - **Name your service in the title,** like "Cookies on NBI Clearance".
 - **Say what the essential cookies do,** then what you'd like to add and why, in the banner's children. The default text does this for analytics cookies.
-- **Make rejecting as easy as accepting.** Keep both buttons the same, side by side, and don't make people go to another page to reject.
+- **Name the choice on both buttons,** like the defaults: "Accept analytics cookies" and "Reject analytics cookies".
 - **Use the same words on your cookies page,** so people can change their choice there.
 
 ## Props

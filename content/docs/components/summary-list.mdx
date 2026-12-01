@@ -75,7 +75,7 @@ import {
 
 `SummaryListAction` reads "Change". Its `label` names what it changes for screen readers, so they hear "Change given name". It's a standalone [Link](/docs/components/link), so it takes `render` for your router's link, like `render={<NextLink href="/apply/name" />}`.
 
-The list is a `dl`: each row is a `div` with a `dt` for the question, and a `dd` for the answer and another for the action. Key, answer and action sit in a row when the list is at least 512px wide, and stack when it's narrower, like on phones.
+Key, answer and action sit in a row when the list is at least 512px wide, and stack when it's narrower, like on phones.
 
 ## Examples
 
@@ -87,10 +87,8 @@ Use `kind="card"` when one page has several groups. To change a whole group, pas
 
 ## Content guidelines
 
-- **Show every answer** before people submit or pay, with a way to change each one.
 - **Keep the questions short:** "Given name", not "What is your given name, as it appears on your birth certificate?"
 - **Write answers the way people would read them,** like "15 March 1990", not "1990-03-15".
-- **Write the action as "Change",** and name what it changes in `label`.
 
 ## Props
 
@@ -170,7 +168,6 @@ Use `kind="card"` when one page has several groups. To change a whole group, pas
 - **Questions and answers are read as pairs,** because the list is a `dl` with a `dt` and `dd` for each.
 - **Each action names what it changes,** so screen readers hear "Change given name", not a row of "Change" links.
 - **The title is an `h2`,** so people can find each group by its heading.
-- **On narrow screens,** key, answer and action stack, so nothing gets squeezed.
 
 ### What you need to do
 

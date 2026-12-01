@@ -14,7 +14,7 @@ Use an accordion when people only need some of the sections on a page, and can t
 
 Use something else when:
 
-- **Everyone needs the content,** like fees and deadlines. Show it on the page. People miss what's hidden.
+- **Everyone needs the content,** like fees and deadlines. Show it on the page, because people miss what's hidden.
 - **There's only one section.** Show the content.
 - **The sections are steps people go through in order.** Ask one thing per page instead.
 
@@ -91,8 +91,7 @@ By default, opening an item closes the one that was open. Add `multiple` when pe
 
 - **Write headings people can scan:** a question they'd ask ("Can someone else pick it up?") or a short label ("If you're renewing your passport").
 - **Answer in the first sentence** of each panel, then add the details.
-- **Keep panels short.** Text, a short list or a link to a full page.
-- **Don't hide what everyone needs,** like fees, deadlines or the main requirements.
+- **Keep panels short:** text, a short list or a link to a full page.
 
 ## Props
 
@@ -174,10 +173,10 @@ Accordion also accepts the other props of Base UI's [Accordion Root](https://bas
 
 ### What Habi handles
 
-- **One button per heading:** the whole heading row is a button inside a heading, so people can open an item with a click, a tap, <kbd>Enter</kbd> or <kbd>Space</kbd>.
+- **One button per heading:** the whole heading row is a button inside a heading. A click, a tap, <kbd>Enter</kbd> or <kbd>Space</kbd> opens it.
 - **Open or closed is read out:** the button has `aria-expanded`, and its panel is labelled by the heading. The chevron is hidden from screen readers.
 - **Keyboard:** <kbd>Tab</kbd> moves from one heading to the next, and into an open panel's links.
-- **Find in page:** closed panels stay on the page, so the browser's find in page (<kbd>Ctrl</kbd> + <kbd>F</kbd>) can find text in them and opens the item. Older browsers skip closed panels.
+- **Find in page:** the browser's find in page (<kbd>Ctrl</kbd> + <kbd>F</kbd>) finds text in closed panels and opens them. Older browsers skip closed panels.
 - **Reduced motion:** items open and close without animating when people ask their device for less motion.
 
 ### What you need to do
@@ -187,7 +186,8 @@ Accordion also accepts the other props of Base UI's [Accordion Root](https://bas
 
 ## Related components
 
-- [Modal](/docs/components/modal): for something people must deal with before they go on, rather than extra detail they can choose to open.
+- [Details](/docs/components/details): for one piece of help only some people need.
+- [Modal](/docs/components/modal): for something people must deal with before they go on.
 
 ## Figma
 

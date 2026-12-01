@@ -1,6 +1,6 @@
 ---
 title: OTP input
-description: Lets people enter a one-time code from an SMS, or a short PIN like an MPIN.
+description: Lets people enter a one-time code from an SMS, or a PIN like an MPIN.
 ---
 
 <ComponentPreview name="otp-input-demo" />
@@ -15,7 +15,7 @@ Use an OTP input for short codes people enter digit by digit:
 Use something else when:
 
 - **The code is long**, like a reference or tracking number. Use a [Text input](/docs/components/text-input), which shows the whole code at once and is easier to check and edit.
-- **It's a password.** Use a text input with `type="password"`, so password managers can fill it in.
+- **It's a password.** Use a [Password input](/docs/components/password-input), so password managers can fill it in.
 
 ## Installation
 
@@ -69,7 +69,7 @@ import { OtpInput } from "@/components/ui/otp-input";
 </Field>;
 ```
 
-Typing moves to the next box, <kbd>Backspace</kbd> goes back, and pasting a whole code fills every box. The first box uses `autocomplete="one-time-code"`, so phones that support it can fill in the code from the SMS.
+Pasting a whole code fills every box. The first box uses `autocomplete="one-time-code"`, so phones that support it can fill in the code from the SMS.
 
 ## Examples
 
@@ -81,7 +81,7 @@ Say when people can ask for a new code, so they don't leave the page to wait. Sh
 
 ### Validation
 
-Check the code when people press Continue, not as soon as the last box is filled. Submitting on its own catches people off guard before they've checked what they typed (WCAG 3.2.2). Set `invalid` on the `Field` and show a `FieldError` with `match`. Clear the error when the code changes: Base UI's `Form` won't submit while the field is marked invalid.
+Check the code when people press Continue, not when the last box is filled, which would catch them off guard (WCAG 3.2.2). Set `invalid` on the `Field` and show a `FieldError` with `match`. Clear the error when the code changes, or Base UI's `Form` blocks the next submit.
 
 <ComponentPreview name="otp-input-validation" />
 
@@ -180,7 +180,7 @@ OtpInput also accepts the other props of Base UI's [OTP Field](https://base-ui.c
 ### What you need to do
 
 - **Give it a `FieldLabel`** that says how many digits to enter.
-- **Don't submit automatically** when the last box is filled. Let people check the code and press Continue.
+- **Don't submit automatically** when the last box is filled. See [Validation](#validation).
 - **Give people enough time.** Don't expire the code before people can reasonably find the SMS and type it, and let them ask for a new one (WCAG 2.2.1).
 - **Move focus back to the first box** after a wrong code, as the validation example does, so people can type it again.
 - **Translate `slotLabel`** when the page isn't in English.
@@ -189,6 +189,8 @@ OtpInput also accepts the other props of Base UI's [OTP Field](https://base-ui.c
 
 - [Text input](/docs/components/text-input): for longer codes and reference numbers.
 - [Button](/docs/components/button): for Continue and Resend code.
+- [Mobile number input](/docs/components/mobile-number-input): for the number you send the code to.
+- [Password input](/docs/components/password-input): for passwords.
 
 ## Figma
 
