@@ -15,7 +15,9 @@ When writing, editing or reviewing a docs page, follow the Habi documentation sk
 
 # Design sync
 
-The Figma file is designed by a separate agent (Claude desktop with the Figma connector). Before building a component, read the Figma file's Changelog page and any comments on the component. When code has to differ from Figma, say what and why in the PR description. When a PR merges, mark the component Built in `ROADMAP.md`.
+The same agent edits the Figma file (through the Figma connector) and the code. Design changes go to Figma first, and only after the maintainer approves them from screenshots. Log each one on the Figma file's Changelog page, newest first.
+
+Before building a component, read the Changelog page and any comments on the component. When code has to differ from Figma, say what and why in the PR description. When a PR merges, mark the component Built in `ROADMAP.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

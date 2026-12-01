@@ -88,7 +88,7 @@ Each component page has the command that adds it. For Button:
 npx shadcn@latest add https://habi.yiliya.studio/r/button.json
 ```
 
-The CLI also adds the `cn` helper, and changes each component's imports to match your `aliases`.
+The CLI also adds the `cn` helper and Habi's icons when a component needs them, and changes each component's imports to match your `aliases`.
 
 </InstallationTab>
 <InstallationTab value="manual">
@@ -104,6 +104,15 @@ npm install clsx tailwind-merge
 Add the helper:
 
 <ComponentSource src="registry/habi/lib/utils.ts" title="lib/utils.ts" />
+
+Add Habi's icons. Most components import them, and the examples use them too:
+
+<ComponentSource
+  src="registry/habi/ui/icons.tsx"
+  title="components/ui/icons.tsx"
+/>
+
+The icons are [Solar](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep the credit at the top of the file.
 
 Components import each other with the `@/` alias, like `@/components/ui/field` and `@/lib/utils`. New Next.js projects set this up for you. If yours uses another alias or folder, update the imports after you copy a component.
 

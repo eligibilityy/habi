@@ -62,9 +62,8 @@ The picker has three parts, in this order:
 - A [Button](/docs/components/button) that repeats the total.
 
 ```tsx
-import { BanknotesIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
-
 import { Button } from "@/components/ui/button";
+import { Banknote2BoldIcon, Smartphone2BoldIcon } from "@/components/ui/icons";
 import {
   FeeSummary,
   FeeSummaryItem,
@@ -85,14 +84,14 @@ import {
       name="GCash"
       description="Pay in the app. Confirmed right away."
       fee="+ ₱15.00"
-      icon={<DevicePhoneMobileIcon />}
+      icon={<Smartphone2BoldIcon />}
     />
     <PaymentOption
       value="over-the-counter"
       name="Over the counter"
       description="Pay at a partner outlet within 24 hours."
       fee="+ ₱30.00"
-      icon={<BanknotesIcon />}
+      icon={<Banknote2BoldIcon />}
     />
   </PaymentMethodPicker>
   <FeeSummary total="₱145.00">
@@ -107,7 +106,7 @@ import {
 
 `PaymentMethodPicker` takes the props of Base UI's [Radio Group](https://base-ui.com/react/components/radio-group), like `value`, `onValueChange` and `name`. When people choose another channel, update the channel's fee in the summary, the total and the button.
 
-Give each option an `icon` for the kind of channel, like a phone for e-wallets, from [Heroicons](https://heroicons.com)' 24px outline set.
+Give each option an `icon` for the kind of channel, like a phone for e-wallets, from the Bold set in [Habi's icons](/docs/installation#3-choose-how-to-add-components).
 
 ## Content guidelines
 
