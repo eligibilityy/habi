@@ -139,6 +139,27 @@
       ]
     },
     {
+      "name": "confirmation-panel",
+      "type": "registry:ui",
+      "title": "Confirmation panel",
+      "description": "Tells people their booking or application went through, with everything they need on one phone screen.",
+      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "registry/habi/ui/confirmation-panel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/habi/ui/confirmation-panel.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cookie-banner",
       "type": "registry:ui",
       "title": "Cookie banner",

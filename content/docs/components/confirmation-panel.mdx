@@ -1,0 +1,218 @@
+---
+title: Confirmation panel
+description: Tells people their booking or application went through, with everything they need on one phone screen.
+---
+
+<ComponentPreview name="confirmation-panel-demo" />
+
+## When to use
+
+Use a confirmation panel on the last page of a booking or application, like after booking an NBI clearance appointment. It shows the reference number, a QR code, and the date, time, place and amount paid, all on one phone screen, so a screenshot works as proof.
+
+Use something else when:
+
+- **Something went wrong.** Use a [Notification](/docs/components/notification) with the error, and say what people can do.
+- **People need to track progress over days or weeks.** Use a status tracker.
+
+## Installation
+
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/confirmation-panel.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Status icon](/docs/components/status-icon#installation) first, then install the packages this component uses:
+
+```npm
+npm install @heroicons/react class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/confirmation-panel.tsx"
+  title="components/ui/confirmation-panel.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/confirmation-panel.variants.ts"
+  title="components/ui/confirmation-panel.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Give the panel a `title` that says what happened, then add the parts people need, in this order: the reference number, a QR code if they show one at the office, the details, and buttons for what to do next.
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  ConfirmationActions,
+  ConfirmationDetail,
+  ConfirmationDetails,
+  ConfirmationPanel,
+  ConfirmationQrCode,
+  ConfirmationReference,
+} from "@/components/ui/confirmation-panel";
+
+<ConfirmationPanel
+  title="Your appointment is booked"
+  description="We also sent these details to your email and phone."
+>
+  <ConfirmationReference>NBI-2026-1215-0417</ConfirmationReference>
+  <ConfirmationQrCode note="Show this at the clearance center. It works without internet.">
+    <img src={qrCodeUrl} alt="QR code for appointment NBI-2026-1215-0417" />
+  </ConfirmationQrCode>
+  <ConfirmationDetails>
+    <ConfirmationDetail term="Date">Tuesday, 15 December 2026</ConfirmationDetail>
+    <ConfirmationDetail term="Paid">₱145.00 via GCash</ConfirmationDetail>
+  </ConfirmationDetails>
+  <ConfirmationActions>
+    <Button kind="secondary">Download PDF</Button>
+    <Button kind="tertiary">Add to calendar</Button>
+  </ConfirmationActions>
+</ConfirmationPanel>;
+```
+
+The title is the page's `h1`, so don't add another one. The reference number is in a mono font, so characters like 0 and O can't be mixed up, and its Copy button copies it. The panel doesn't make QR codes: make one on your server and pass it as an image, 176px square.
+
+## Content guidelines
+
+- **Say what happened in the title,** like "Your appointment is booked" or "Your application is sent".
+- **Say where else people can find the details,** like their email or phone.
+- **Keep the details short,** so everything fits on one phone screen. Add what to do on the day, like "arrive 15 minutes early".
+- **Write the date in full,** like "Tuesday, 15 December 2026".
+
+## Props
+
+`ConfirmationPanel` accepts the props of a `section`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "title",
+      type: "ReactNode",
+      required: true,
+      description:
+        'What happened, like "Your appointment is booked". The h1 of the page.',
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description: "Where else people can find the details.",
+    },
+  ]}
+/>
+
+`ConfirmationReference` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "children",
+      type: "string",
+      required: true,
+      description: 'The reference number, like "NBI-2026-1215-0417".',
+    },
+    {
+      name: "label",
+      type: "ReactNode",
+      default: '"Reference number"',
+      description: "Names the number.",
+    },
+    {
+      name: "copyLabel",
+      type: "ReactNode",
+      default: '"Copy"',
+      description: "The button's text.",
+    },
+    {
+      name: "copiedLabel",
+      type: "ReactNode",
+      default: '"Copied"',
+      description: "The button's text for 3 seconds after copying.",
+    },
+    {
+      name: "copiedMessage",
+      type: "string",
+      default: '"Reference number copied"',
+      description: "Read out by screen readers after copying.",
+    },
+  ]}
+/>
+
+`ConfirmationQrCode` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "Your QR code, as an img or svg with alt text.",
+    },
+    {
+      name: "note",
+      type: "ReactNode",
+      description: "What to do with it, like showing it at the office.",
+    },
+  ]}
+/>
+
+`ConfirmationDetails` accepts the props of a `dl`. `ConfirmationDetail` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "term",
+      type: "ReactNode",
+      required: true,
+      description: 'What it is, in a word or two, like "Date".',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: 'The detail, like "Tuesday, 15 December 2026".',
+    },
+  ]}
+/>
+
+`ConfirmationActions` accepts the props of a `div`. Each button in it fills the width.
+
+## Accessibility
+
+### What Habi handles
+
+- **The title is an `h1`,** so it's the first thing screen readers find on the page.
+- **The success icon is hidden from screen readers,** since the title says the same.
+- **The details are a list of terms and values,** read in pairs.
+- **After copying,** the button says "Copied" and screen readers hear "Reference number copied".
+
+### What you need to do
+
+- **Give the QR code alt text** that names what it's for, like "QR code for appointment NBI-2026-1215-0417".
+- **Move focus to the top of the page** when it loads after a form, so screen readers start at the title.
+- **Send the same details by email or text,** for people who can't take a screenshot.
+
+## Related components
+
+- [Summary list](/docs/components/summary-list): to check answers before submitting.
+- [Notification](/docs/components/notification): when something goes wrong.
+
+## Figma
+
+[Open Confirmation panel in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=70-314).
