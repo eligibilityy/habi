@@ -1,0 +1,77 @@
+name: Accessibility
+
+# Builds the site, then runs the axe-core and keyboard checks in tests/ against
+# every example on the example route. Posts the results on the PR, grouped by
+# component.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Build
+        run: pnpm build
+
+      - name: Start the site
+        run: |
+          pnpm start -p 3000 &
+          for second in $(seq 60); do
+            curl -sf http://localhost:3000/examples/button-demo > /dev/null && exit 0
+            sleep 1
+          done
+          echo "The site didn't start in 60 seconds." && exit 1
+
+      - name: Run the checks
+        id: checks
+        env:
+          BASE_URL: http://localhost:3000
+          PLAYWRIGHT_CHANNEL: ""
+        run: pnpm test:a11y
+
+      - name: Write the report
+        if: always() && hashFiles('test-results/results.json') != ''
+        run: |
+          node scripts/a11y-report.mjs > a11y-report.md
+          cat a11y-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment on the PR
+        if: always() && github.event_name == 'pull_request' && hashFiles('a11y-report.md') != ''
+        # A PR from a fork gets a read-only token, so it can't comment. The job
+        # summary still has the report.
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const body = require("fs").readFileSync("a11y-report.md", "utf8");
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find((c) => c.user.type === "Bot" && c.body.startsWith("<!-- habi-a11y -->"));
+            if (mine) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
