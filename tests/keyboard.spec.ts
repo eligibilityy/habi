@@ -169,11 +169,12 @@ test("modal › focus moves in, stays in, Esc closes and returns focus", async (
   await expect(dialog).toHaveAccessibleName("Cancel this appointment?");
   for (let step = 0; step < 6; step++) {
     await page.keyboard.press("Tab");
-    expect(
-      await page.evaluate(
-        () => !!document.activeElement?.closest("[role=dialog]"),
-      ),
-    ).toBe(true);
+    // Base UI's focus guards hand focus back a moment later, so wait for it.
+    await expect
+      .poll(() =>
+        page.evaluate(() => !!document.activeElement?.closest("[role=dialog]")),
+      )
+      .toBe(true);
   }
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
