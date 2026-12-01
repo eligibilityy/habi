@@ -2,56 +2,56 @@
 
 Which Habi components are built and which are planned. Built components have a docs page on [the website](https://habi.yiliya.studio).
 
-| Component              | Status  |
-| ---------------------- | ------- |
-| [Accordion]            | Built   |
-| Appointment picker     | Planned |
-| [Back link]            | Built   |
-| [Badge]                | Built   |
-| [Breadcrumb]           | Built   |
-| [Button]               | Built   |
-| [Card]                 | Built   |
-| [Checkbox]             | Built   |
-| Confirmation panel     | Planned |
-| [Cookie banner]        | Built   |
-| [Date input]           | Built   |
-| [Details]              | Built   |
-| Digital ID card        | Planned |
-| [Error summary]        | Built   |
-| [Field]                | Built   |
-| [File input]           | Built   |
-| [ID number input]      | Built   |
-| [Inset text]           | Built   |
-| [Link]                 | Built   |
-| [Mobile number input]  | Built   |
-| [Modal]                | Built   |
-| [Name fields]          | Built   |
-| [Notification]         | Built   |
-| [Official banner]      | Built   |
-| [OTP input]            | Built   |
-| Pagination             | Planned |
-| [Password input]       | Built   |
-| Payment method picker  | Planned |
-| [Phase banner]         | Built   |
-| [Privacy consent]      | Built   |
-| [Radio group]          | Built   |
-| Requirements checklist | Planned |
-| [Search]               | Built   |
-| [Select]               | Built   |
-| [Skip link]            | Built   |
-| [Spinner]              | Built   |
-| [Status icon]          | Built   |
-| Status tracker         | Planned |
-| [Step indicator]       | Built   |
-| [Summary list]         | Built   |
-| Table                  | Planned |
-| Tabs                   | Planned |
-| [Tag]                  | Built   |
-| Task list              | Planned |
-| [Text input]           | Built   |
-| [Textarea]             | Built   |
-| [Tooltip]              | Built   |
-| [Warning text]         | Built   |
+| Component                | Status  |
+| ------------------------ | ------- |
+| [Accordion]              | Built   |
+| Appointment picker       | Planned |
+| [Back link]              | Built   |
+| [Badge]                  | Built   |
+| [Breadcrumb]             | Built   |
+| [Button]                 | Built   |
+| [Card]                   | Built   |
+| [Checkbox]               | Built   |
+| Confirmation panel       | Planned |
+| [Cookie banner]          | Built   |
+| [Date input]             | Built   |
+| [Details]                | Built   |
+| Digital ID card          | Planned |
+| [Error summary]          | Built   |
+| [Field]                  | Built   |
+| [File input]             | Built   |
+| [ID number input]        | Built   |
+| [Inset text]             | Built   |
+| [Link]                   | Built   |
+| [Mobile number input]    | Built   |
+| [Modal]                  | Built   |
+| [Name fields]            | Built   |
+| [Notification]           | Built   |
+| [Official banner]        | Built   |
+| [OTP input]              | Built   |
+| Pagination               | Planned |
+| [Password input]         | Built   |
+| Payment method picker    | Planned |
+| [Phase banner]           | Built   |
+| [Privacy consent]        | Built   |
+| [Radio group]            | Built   |
+| [Requirements checklist] | Built   |
+| [Search]                 | Built   |
+| [Select]                 | Built   |
+| [Skip link]              | Built   |
+| [Spinner]                | Built   |
+| [Status icon]            | Built   |
+| Status tracker           | Planned |
+| [Step indicator]         | Built   |
+| [Summary list]           | Built   |
+| Table                    | Planned |
+| Tabs                     | Planned |
+| [Tag]                    | Built   |
+| Task list                | Planned |
+| [Text input]             | Built   |
+| [Textarea]               | Built   |
+| [Tooltip]                | Built   |
+| [Warning text]           | Built   |
 
 ## Icons
 
@@ -83,6 +83,7 @@ Which Habi components are built and which are planned. Built components have a d
 [Phase banner]: https://habi.yiliya.studio/docs/components/phase-banner
 [Privacy consent]: https://habi.yiliya.studio/docs/components/privacy-consent
 [Radio group]: https://habi.yiliya.studio/docs/components/radio-group
+[Requirements checklist]: https://habi.yiliya.studio/docs/components/requirements-checklist
 [Search]: https://habi.yiliya.studio/docs/components/search
 [Select]: https://habi.yiliya.studio/docs/components/select
 [Skip link]: https://habi.yiliya.studio/docs/components/skip-link
