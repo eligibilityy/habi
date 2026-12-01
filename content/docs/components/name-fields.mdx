@@ -97,7 +97,7 @@ Pass `description={null}` to leave a hint out.
 
 ### Validation
 
-Set `required` on the parts people must fill in. Each one shows its own message when it's empty, like "Enter your given name.". Say near the top of the form that \* means required.
+Set `required` on the parts people must fill in. Each one shows its own message when it's empty, like "Enter your given name.".
 
 <ComponentPreview name="name-fields-validation" />
 
@@ -114,7 +114,7 @@ When you ask for someone else's name, put the parts in a `Fieldset` with a legen
 - **Say which document to match,** like "Write it as it appears on your birth certificate."
 - **Use examples, not instructions, as placeholders:** "For example, dela Cruz".
 - **Don't force capital letters on screen.** Convert the name later if a record needs it.
-- **Accept every character people use:** ñ, hyphens, spaces, and particles like dela and de los. Don't block them when you validate.
+- **Accept every character people use:** ñ, hyphens, spaces, and particles like dela and de los. The fields allow them, so don't block them in your own checks.
 
 ## Props
 
@@ -228,12 +228,11 @@ When you ask for someone else's name, put the parts in a `Fieldset` with a legen
 - **Autofill:** each part has its own `autoComplete` value (`given-name`, `additional-name`, `family-name` and `honorific-suffix`), so browsers can fill in details people have saved.
 - **Spelling checks and autocorrect are off,** so names aren't marked as mistakes or changed while people type.
 - **The suffix is a [Select](/docs/components/select),** with None as the first choice, so people without a suffix don't have to choose one.
-- **Every character is accepted:** the fields don't block ñ, hyphens, spaces or particles.
 
 ### What you need to do
 
 - **Say near the top of the form that \* means required.**
-- **Put the parts in a `Fieldset` with a legend** when you ask for someone else's name, or for more than one name on a page.
+- **Put the parts in a `Fieldset` with a legend** for [another person's name](#another-persons-name), or more than one name on a page.
 - **Use Base UI's `Form`**, or your own submit handling, to move focus to the first field with an error after people submit.
 
 ## Related components

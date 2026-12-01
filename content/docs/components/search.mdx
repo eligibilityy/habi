@@ -114,15 +114,15 @@ The parts:
 
 ### Search form
 
-Put Search in a `<form role="search">` with a Search button, so people can see every result, not just the suggestions. Choosing a suggestion should take people straight to that service: handle it with the item's `onClick`, which also runs when people press <kbd>Enter</kbd> on a suggestion. Pressing <kbd>Enter</kbd> anywhere else submits the form.
+Put Search in a `<form role="search">` with a Search button, so people can see every result, not just the suggestions. Use each item's `onClick` to take people straight to that service; it also runs on <kbd>Enter</kbd>. Pressing <kbd>Enter</kbd> anywhere else submits the form.
 
 <ComponentPreview name="search-form" />
 
 ### Keyboard shortcut
 
-Add `shortcut` to `SearchInput` to let people jump to the search with <kbd>⌘</kbd> <kbd>K</kbd> on a Mac or iPhone, or <kbd>Ctrl</kbd> <kbd>K</kbd> elsewhere. The field shows the shortcut on devices with a mouse or trackpad, and hides it once people type. Try it in the first example on this page.
+Add `shortcut` to the site search's `SearchInput` so people can jump to it with <kbd>⌘</kbd> <kbd>K</kbd> on a Mac or iPhone, or <kbd>Ctrl</kbd> <kbd>K</kbd> elsewhere. The hint shows on devices with a mouse or trackpad, until people type. Try it in the first example on this page.
 
-Use it for one search per page, usually the site search in the header. If another script on the page already handles the shortcut and marks the key press as handled, Search leaves it alone.
+If another script on the page already handles the shortcut, Search leaves it alone.
 
 ## Content guidelines
 
@@ -250,10 +250,10 @@ Search also accepts the other props of Base UI's [Autocomplete](https://base-ui.
 
 ### What Habi handles
 
-- **Roles:** the field is a combobox that controls a list of suggestions, so screen readers say that suggestions are available and announce the one that's highlighted.
+- **Roles:** the field is a combobox with a list of suggestions, so screen readers say suggestions are available and read the highlighted one.
 - **Keyboard:** <kbd>↓</kbd> and <kbd>↑</kbd> move through the suggestions while focus stays in the field. <kbd>Enter</kbd> chooses the highlighted suggestion. <kbd>Esc</kbd> closes the menu, and pressing it again clears the field.
 - **No matches:** the `SearchEmpty` message is announced when it appears.
-- **Clear button:** it's named "Clear search" and appears once people type. Pressing it clears the field and keeps focus there. It's skipped by <kbd>Tab</kbd>, because keyboard users can press <kbd>Esc</kbd> instead.
+- **Clear button:** named "Clear search", it appears once people type and keeps focus in the field. <kbd>Tab</kbd> skips it, since <kbd>Esc</kbd> does the same.
 - **Shortcut:** with `shortcut`, the field has `aria-keyshortcuts`, so screen readers can announce the shortcut. The visible hint is hidden from them, to avoid saying it twice.
 - **Phones:** the field uses `type="search"`, so phones show a Search key on the keyboard.
 
@@ -261,7 +261,6 @@ Search also accepts the other props of Base UI's [Autocomplete](https://base-ui.
 
 - **Name the field** with `aria-label`, or a `FieldLabel` if the label is shown. A placeholder isn't a name.
 - **Use `<form role="search">`** around the site search, so screen reader users can jump to it as a landmark.
-- **Give people a way to see every result,** with a Search button, not only the suggestions.
 - **Use `shortcut` once per page,** so the shortcut always goes to the same place.
 - **Translate `clearLabel`** when the page isn't in English.
 

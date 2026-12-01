@@ -78,7 +78,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Shows where a page sits in a site, with links back to the pages above it.",
+      "description": "Shows where a page sits in a site, with links to the pages above it.",
       "dependencies": ["@heroicons/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -142,7 +142,7 @@
       "name": "confirmation-panel",
       "type": "registry:ui",
       "title": "Confirmation panel",
-      "description": "Tells people their booking or application went through, with everything they need on one phone screen.",
+      "description": "Tells people their booking or application went through, with the details on one phone screen.",
       "dependencies": ["@heroicons/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -182,7 +182,7 @@
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",
-      "description": "Lets people enter a date they already know, like their date of birth or an ID's issue date.",
+      "description": "Lets people enter a date they already know, like their date of birth.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -218,7 +218,7 @@
       "name": "digital-id-card",
       "type": "registry:ui",
       "title": "Digital ID card",
-      "description": "Shows a person's digital ID on their phone, with a QR code others can scan to check it.",
+      "description": "Shows a person's digital ID on their phone, with a QR code to check it.",
       "dependencies": ["@heroicons/react", "class-variance-authority"],
       "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [
@@ -236,7 +236,7 @@
       "name": "error-summary",
       "type": "registry:ui",
       "title": "Error summary",
-      "description": "Lists every problem on a form after people submit it, with a link to each field.",
+      "description": "Lists every problem on a form after people submit it, linking to each field.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -254,7 +254,7 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "Gives a form control its label, hint and error message, and groups related controls under one question.",
+      "description": "Gives a form control its label, hint and error, and groups controls under one question.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -435,7 +435,7 @@
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OTP input",
-      "description": "Lets people enter a one-time code from an SMS, or a short PIN like an MPIN.",
+      "description": "Lets people enter a one-time code from an SMS, or a PIN like an MPIN.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -474,7 +474,7 @@
       "name": "payment-method-picker",
       "type": "registry:ui",
       "title": "Payment method picker",
-      "description": "Lets people choose how to pay, shows every fee, and repeats the total on the Pay button.",
+      "description": "Lets people choose how to pay, and shows every fee before they pay.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -513,7 +513,7 @@
       "name": "privacy-consent",
       "type": "registry:ui",
       "title": "Privacy consent",
-      "description": "Tells people how their personal data is used, and asks them to agree when the law needs it.",
+      "description": "Explains how a service uses personal data, and asks for consent where the law requires.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -551,7 +551,7 @@
       "name": "requirements-checklist",
       "type": "registry:ui",
       "title": "Requirements checklist",
-      "description": "Lists what people need to bring or prepare, and lets them check off what they have ready.",
+      "description": "Lists what people need to bring or prepare, and lets them check off what's ready.",
       "dependencies": ["@heroicons/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -638,7 +638,7 @@
       "name": "status-icon",
       "type": "registry:ui",
       "title": "Status icon",
-      "description": "Shows at a glance whether a message is information, a success, a warning or an error.",
+      "description": "Shows whether a message is info, a success, a warning or an error.",
       "dependencies": ["@heroicons/react", "class-variance-authority"],
       "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [
@@ -674,7 +674,7 @@
       "name": "step-indicator",
       "type": "registry:ui",
       "title": "Step indicator",
-      "description": "Shows people where they are in an application with several steps, and how much is left.",
+      "description": "Shows people where they are in an application with several steps, and what's left.",
       "dependencies": ["@heroicons/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
@@ -764,7 +764,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Shows a short label when people point at or focus a control, like the name of an icon-only button.",
+      "description": "Names a control when people point at or focus it, like an icon-only button.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [
@@ -789,7 +789,7 @@
       "name": "warning-text",
       "type": "registry:ui",
       "title": "Warning text",
-      "description": "Tells people about something serious that could happen if they don't act, like a fine or a missed deadline.",
+      "description": "Tells people about something serious that could happen if they don't act, like a fine.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [

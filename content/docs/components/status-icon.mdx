@@ -1,6 +1,6 @@
 ---
 title: Status icon
-description: Shows at a glance whether a message is information, a success, a warning or an error.
+description: Shows whether a message is info, a success, a warning or an error.
 ---
 
 <ComponentPreview name="status-icon-demo" />
@@ -68,8 +68,7 @@ Put the icon before text that says the same thing. Align it to the start of the 
 
 ## Content guidelines
 
-- **Pick the kind by meaning,** not by color: info for news, success when something worked, warning for something people should act on soon, and error when something went wrong.
-- **The text carries the message.** Write it so it makes sense without the icon.
+- **Pick the kind by meaning,** not by color, as for a [Notification](/docs/components/notification#kinds).
 
 ## Props
 
@@ -90,8 +89,8 @@ StatusIcon also accepts the props of the HTML `<span>` element, like `className`
 
 ### What Habi handles
 
-- **Hidden from screen readers:** the icon has `aria-hidden`, so the message isn't read twice. The text next to it carries the meaning.
-- **Not just color:** each kind has its own shape (an i, a check, a triangle or an exclamation mark), so people can tell them apart without color.
+- **Hidden from screen readers:** the icon has `aria-hidden`, so the message isn't read twice.
+- **Not just color:** each kind has its own shape: an i, a check, a triangle or an exclamation mark.
 - **Readable on tinted backgrounds:** a backing behind each mark keeps it clear on a colored Notification.
 
 ### What you need to do

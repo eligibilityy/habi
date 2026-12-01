@@ -1,15 +1,15 @@
 ---
 title: Digital ID card
-description: Shows a person's digital ID on their phone, with a QR code others can scan to check it.
+description: Shows a person's digital ID on their phone, with a QR code to check it.
 ---
 
 <ComponentPreview name="digital-id-card-demo" />
 
 ## When to use
 
-Use a digital ID card in a wallet-style screen, where people keep an ID issued by your agency on their phone. The front shows their name, photo, ID number and date of birth. Tapping the card turns it over to a QR code that others can scan to check it, even without a connection.
+Use a digital ID card on a wallet-style screen, where people keep an ID your agency issued on their phone. Tapping the card turns it over to a QR code others can scan, even offline.
 
-Don't copy the layout, seals or security features of a real government ID. Show the SAMPLE badge in designs, mockups and docs, so a picture of the card can't pass for a real ID.
+Don't copy the layout, seals or security features of a real government ID. Turn on `sample` in designs, mockups and docs, so a picture of the card can't pass for a real ID.
 
 ## Installation
 
@@ -69,16 +69,15 @@ import { DigitalIdCard } from "@/components/ui/digital-id-card";
 />;
 ```
 
-Tapping anywhere on the card turns it over, and tapping again turns it back. The card keeps track of its side itself. To control it, use `side` and `onSideChange`.
+The card keeps track of which side is showing. To control it, use `side` and `onSideChange`.
 
-The QR code has to work without a connection, so make it on your server, save it on the phone, and say when it was made in `updated`. The card is 343 × 216px, the width of a phone screen less its margins.
+Make the QR code on your server and save it on the phone, so it works offline. Pass the date it was made in `updated`. The card is 343 × 216px: a phone's width less its margins.
 
 ## Content guidelines
 
 - **Write the surname in capitals,** like "DELA CRUZ", and the given names as people write them.
 - **Write the date of birth in full,** like "Born 15 March 1990".
 - **Say when the QR code was made,** so the person checking knows it's current.
-- **Use `sample`** whenever the card isn't a real person's ID.
 
 ## Props
 
@@ -159,20 +158,29 @@ The QR code has to work without a connection, so make it on your server, save it
   ]}
 />
 
-To translate the card, set `idNumberLabel` ("ID number"), `sampleLabel` ("SAMPLE"), `showQrCodeLabel` ("Tap to show the QR code"), `showDetailsLabel` ("Show the details", for screen readers on the QR side), `verifyTitle` ("Scan to verify") and `verifyDescription`.
+To translate the card, set these props:
+
+| Prop                | Default                                                     |
+| ------------------- | ----------------------------------------------------------- |
+| `idNumberLabel`     | "ID number"                                                 |
+| `sampleLabel`       | "SAMPLE"                                                    |
+| `showQrCodeLabel`   | "Tap to show the QR code"                                   |
+| `showDetailsLabel`  | "Show the details" (read by screen readers on the QR side)  |
+| `verifyTitle`       | "Scan to verify"                                            |
+| `verifyDescription` | "Works offline. Shows the name and ID number when scanned." |
 
 ## Accessibility
 
 ### What Habi handles
 
 - **The card is a region named by its title,** so screen reader users can find it.
-- **One button turns the card over.** It covers the whole card, so people can tap anywhere, and the focus ring goes around the card. Its name says what it does: "Tap to show the QR code", or "Show the details" on the QR side.
+- **One button covers the whole card** and turns it over. Its name says what it does: "Tap to show the QR code", or "Show the details" on the QR side.
 - **Focus stays on the button** when the card turns over.
 - **The ID number is in a mono font,** so characters like 0 and O can't be mixed up.
 
 ### What you need to do
 
-- **Give the photo and the QR code alt text.**
+- **Give the photo and the QR code alt text,** like "QR code to verify this ID".
 - **Let people make the QR code bigger,** like on its own screen, for scanners that need a larger code.
 
 ## Related components

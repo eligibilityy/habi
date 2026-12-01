@@ -15,7 +15,7 @@ Use a button when pressing it does something:
 
 Use something else when:
 
-- **It goes to another page.** Use a [Link](/docs/components/link). If it has to look like a button, style the link with [`buttonVariants`](#as-a-link). Screen readers then announce it as a link, which tells people what will happen.
+- **It goes to another page.** Use a [Link](/docs/components/link), so screen readers announce it as a link. If it has to look like a button, style it [as a button](#as-a-link).
 
 ## Installation
 
@@ -68,7 +68,13 @@ import { Button } from "@/components/ui/button";
 
 ### Kinds
 
-Use **one primary button** per screen, for the main action, so people can see what to do next. Use secondary and tertiary for other actions, subtle for low-emphasis ones, and danger only for actions that delete something or can't be undone.
+| Kind      | Use it for                                                                                             | Like                             |
+| --------- | ------------------------------------------------------------------------------------------------------ | -------------------------------- |
+| Primary   | The main action. Limit this button to once per screen.                                                 | "Continue", "Pay ₱145.00"        |
+| Secondary | An action nearly as important as the main one, or the main action of a section with no primary button. | "Save draft", "Download receipt" |
+| Tertiary  | An action that does not need as much emphasis as primary or secondary actions.                         | "Cancel", "Back", "View details" |
+| Subtle    | Repeated or low-emphasis actions.                                                                      | "Dismiss", "Skip", "More"        |
+| Danger    | Actions that can't be undone or are risky.                                                             | "Cancel appointment"             |
 
 <ComponentPreview name="button-kinds" />
 
@@ -80,19 +86,19 @@ Put the icon **before** the label for actions, like Download or Add. Put it **af
 
 ### Icon only
 
-Use these only where the icon is widely understood, like search or delete. Every icon-only button needs an `aria-label` that says what it does, and a [Tooltip](/docs/components/tooltip) with the same words for people who can see the screen.
+Use these only where the icon is widely understood, like search or delete. Each one needs an [`aria-label` and a Tooltip](#what-you-need-to-do).
 
 <ComponentPreview name="button-icon-only" />
 
 ### Disabled
 
-Avoid disabled buttons where you can. People can't tell why a button doesn't work. It's usually better to let them press it and explain what's missing.
+Avoid disabled buttons where you can, because people can't tell why they don't work. Let people press the button, then explain what's missing.
 
 <ComponentPreview name="button-disabled" />
 
 ### While it works
 
-When pressing the button starts something that takes a while, like a payment, put a Small Inverse [Spinner](/docs/components/spinner) in place of the icon and say what's happening: "Paying…". Ignore more presses until it's done, rather than disabling the button, so the white spinner stays visible.
+For something that takes a while, like a payment, show a Small Inverse [Spinner](/docs/components/spinner) and say what's happening: "Paying…". Ignore more presses until it's done, rather than disabling the button, so the white spinner stays visible.
 
 <ComponentPreview name="spinner-button" />
 
@@ -162,7 +168,7 @@ Button also accepts the other props of Base UI's [Button](https://base-ui.com/re
 - **Set `type="submit"`** on the button that sends a form. Buttons default to `type="button"`, so they don't submit forms by accident.
 - **Give icon-only buttons an `aria-label`**, like "Search", so screen readers can name them, and a [Tooltip](/docs/components/tooltip) with the same words.
 - **Use a link for navigation**, styled with `buttonVariants` if needed, not a Button.
-- **Prevent double submissions.** On slow connections people often press again when nothing seems to happen. After the first press, set `disabled` with `focusableWhenDisabled`, so focus stays on the button, and change the label to say what's happening, like "Paying…".
+- **Prevent double submissions.** On slow connections people press again when nothing seems to happen, so ignore presses [while it works](#while-it-works).
 
 ## Related components
 

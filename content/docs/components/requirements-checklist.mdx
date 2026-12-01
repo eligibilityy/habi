@@ -1,17 +1,17 @@
 ---
 title: Requirements checklist
-description: Lists what people need to bring or prepare, and lets them check off what they have ready.
+description: Lists what people need to bring or prepare, and lets them check off what's ready.
 ---
 
 <ComponentPreview name="requirements-checklist-demo" />
 
 ## When to use
 
-Use a requirements checklist before people start an application or go to an appointment, so they can gather every document first. Like before booking an NBI clearance or going to a passport appointment.
+Use a requirements checklist before an application or appointment, like for an NBI clearance, so people can gather every document first.
 
 Use something else when:
 
-- **People need to tell you what they have.** The checks aren't sent anywhere. Use a [Checkbox](/docs/components/checkbox) group in a form.
+- **People need to tell you what they have.** Use a [Checkbox](/docs/components/checkbox) group in a form, since the checklist's checks aren't sent anywhere.
 - **The steps have to be done in order, or each is a task in the service.** Use a task list.
 
 ## Installation
@@ -79,7 +79,7 @@ import {
 </RequirementsChecklist>;
 ```
 
-People press anywhere on a requirement to check it, and the count next to the title goes up. Put each `Requirement` straight inside the checklist, since the count goes by how many there are.
+Put each `Requirement` straight inside the checklist, since the count next to the title goes by how many there are.
 
 Add a `note` when a document depends on another, and an `href` to "Where to get it" for documents people may not have yet. To use your router's link, pass it as `linkRender`.
 

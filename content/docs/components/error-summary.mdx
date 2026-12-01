@@ -1,6 +1,6 @@
 ---
 title: Error summary
-description: Lists every problem on a form after people submit it, with a link to each field.
+description: Lists every problem on a form after people submit it, linking to each field.
 ---
 
 <ComponentPreview name="error-summary-demo" />
@@ -71,20 +71,17 @@ import { ErrorSummary, ErrorSummaryItem } from "@/components/ui/error-summary";
 }
 ```
 
-When the summary appears, it:
+When the summary appears, it takes focus and starts the page title with "Error: " (see [Accessibility](#what-habi-handles)). To turn these off, set `focusOnMount={false}`, or `pageTitlePrefix={null}` when your server already sets the title.
 
-- **Takes focus,** so screen readers read it out and keyboard users start from it. Set `focusOnMount={false}` to turn this off.
-- **Starts the page title with "Error: ",** and takes it off again when it goes. Set `pageTitlePrefix={null}` to leave the title alone, like when your server already sets it.
-
-To link an item to a field, give the field's control an `id`, like `<Input id="given-name" />`, and set the item's `href` to `#given-name`. If nothing has that id, the item looks for a control with that `name`. Pressing an item scrolls the field and its label into view, and moves focus to the field.
+To link an item to a field, give the field's control an `id`, like `<Input id="given-name" />`, and set the item's `href` to `#given-name`. If nothing has that id, the item looks for a control with that `name`.
 
 ## Examples
 
 ### With a form
 
-Check the whole form when people submit it, like your server would. Show each problem on its field with `invalid` and `<FieldError match>`, and list them in the summary. Give the summary a new `key` after each submit, so it takes focus again if there are still problems.
+Check the whole form on submit, show each problem on its field with `invalid` and `<FieldError match>`, and list them in the summary. Give the summary a new `key` after each submit, so it takes focus again.
 
-Use a plain `form` here, not Base UI's `Form`. `Form` moves focus to the first field with a problem, and blocks the next submit until people change that field, so the summary would lose focus and go out of date.
+Use a plain `form`, not Base UI's `Form`, which moves focus to the first field and blocks the next submit until that field changes.
 
 <ComponentPreview name="error-summary-form" />
 
@@ -103,7 +100,6 @@ Add one line of help below the title with `description`.
 - **Keep the title:** "There is a problem". Translate it with `title`, like "May problema".
 - **List every problem,** in the same order as the fields, with the same words as each field's message.
 - **Say what to fix:** "Enter your given name", not "Invalid input".
-- **Keep each field's own message too.** The summary doesn't replace them.
 
 ## Props
 
@@ -170,7 +166,7 @@ Add one line of help below the title with `description`.
 - **Show each field's own error too,** so people see the problem again where they fix it.
 - **Give each field's control an `id`** that its item links to.
 - **Put the summary at the top of the main content,** above the form.
-- **Don't use it with Base UI's `Form` validation,** which moves focus to the first field instead.
+- **Use a plain `form`,** not Base UI's `Form` validation. See [With a form](#with-a-form).
 
 ## Related components
 

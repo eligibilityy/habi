@@ -128,7 +128,7 @@ The limit doesn't stop people typing. Over the limit, the count goes negative an
 
 ### Validation
 
-Check the answer when people submit the form. The count doesn't block submission, so check the limit too: return a message from the field's `validate` function, and show it with `<FieldError match="customError">`. Name the field in the message, like "Your reason is too long". The count below already says how much to remove, so the message doesn't need to. While the error shows, the count drops its icon, so only the error message has one.
+The count doesn't block submission, so check the limit when people submit: return a message from the field's `validate` function, and show it with `<FieldError match="customError">`. While the error shows, the count drops its icon, so only the error has one.
 
 <ComponentPreview name="textarea-validation" />
 
@@ -144,7 +144,7 @@ Only disable a textarea when people can't change the answer, and say why in the 
 - **Hints say what makes a useful answer:** give a length or content suggestion, and mention information people should leave out.
 - **Don't put instructions in the placeholder.** They disappear when people start typing.
 - **Set a useful limit.** Don't make people write more than the service needs.
-- **Over-limit messages name the field:** "Your reason is too long", not "Too many characters".
+- **Over-limit messages name the field:** "Your reason is too long", not "Too many characters". The count already says how much to remove.
 
 ## Props
 
@@ -213,7 +213,7 @@ Use it inside a `Field`.
 ### What you need to do
 
 - **Give every textarea a visible `FieldLabel`.** A placeholder isn't a label.
-- **Check the limit when people submit,** and on your server. The tooltip only shows on hover, so it's extra help, not the error message.
+- **Check the limit on your server too.** The count's tooltip only shows on hover, so it can't be the error message.
 - **Use Base UI's `Form`**, or your own submit handling, to move focus to the first field with an error after people submit.
 
 ## Related components

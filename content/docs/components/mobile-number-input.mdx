@@ -11,8 +11,7 @@ Use a mobile number input when you need a Philippine mobile number, like to send
 
 Use something else when:
 
-- **The number can be from another country.** Use a [Text input](/docs/components/text-input) with `type="tel"`.
-- **You need a landline.** Landline numbers have area codes and different lengths. Use a [Text input](/docs/components/text-input) with `type="tel"`.
+- **The number can be from another country, or a landline.** Use a [Text input](/docs/components/text-input) with `type="tel"`.
 
 ## Installation
 
@@ -76,7 +75,7 @@ import { MobileNumberInput } from "@/components/ui/mobile-number-input";
 </Field>;
 ```
 
-+63 sits at the start of the field, so people only type the rest. The field accepts the number however people write it: 0917 123 4567, 917-123-4567 or +63 917 123 4567. It removes the 0 or +63 at the start, keeps only the digits, and groups them as people type: 917 123 4567. Letters are ignored.
++63 sits at the start of the field, so people only type the rest. They can write the number any way, like 0917 123 4567 or +63 917-123-4567. The field drops the 0 or +63, ignores anything but digits, and groups them as people type: 917 123 4567.
 
 The field's value is the grouped number, like `"917 123 4567"`. To store or send it, use `parseMobileNumber`. It returns the number in E.164 format, like `"+639171234567"`, or `null` if it isn't a Philippine mobile number.
 
@@ -105,11 +104,10 @@ Only disable a mobile number input when people can't change the number, and say 
 
 ## Content guidelines
 
-- **Say why you need the number** in the hint, like "We'll send a one-time PIN (OTP) to this number."
-- **Use one field.** Don't split the number across several boxes.
+- **Say why you need the number** in the hint, so people are more willing to share it: "We'll send a one-time PIN (OTP) to this number."
 - **Errors say what to type:** "Enter a mobile number, like 917 123 4567." For an empty required field, use "Enter your mobile number."
 - **Don't make it the only way back into an account.** Many households share one phone, and people change SIMs.
-- **If you use a placeholder,** show the format, like "917 123 4567". It's not a replacement for the label or hint.
+- **If you use a placeholder,** show the format: "917 123 4567".
 
 ## Props
 
@@ -154,15 +152,13 @@ The label, hint and errors are [Field](/docs/components/field#props) parts. See 
 - **Labels, hints and errors** are linked to the field, so screen readers read them when it gets focus.
 - **Screen readers hear +63 with the label,** like "Mobile number +63". People can't type or delete it, and pressing it puts the caret in the field.
 - **On phones,** `type="tel"` opens the number keypad.
-- **Saved numbers:** browsers can fill in a saved number, and pasting works. Either way, the field removes the 0 or +63 at the start.
+- **Saved numbers:** browser autofill and pasting work, however the number is written.
 - **The caret stays where people are typing** while the groups change, and deleting the space between groups deletes the digit next to it.
 - **Focus:** a 2px blue outline shows which field is active.
 
 ### What you need to do
 
 - **Give every mobile number input a visible `FieldLabel`.** A placeholder isn't a label.
-- **Write a hint that says why you need the number.** People are more willing to share a number when they know what it's for.
-- **Show an error that says what to type,** not just that the number is wrong.
 - **Use Base UI's `Form`**, or your own submit handling, to move focus to the first field with an error after people submit.
 
 ## Related components

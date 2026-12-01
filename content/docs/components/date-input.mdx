@@ -1,6 +1,6 @@
 ---
 title: Date input
-description: Lets people enter a date they already know, like their date of birth or an ID's issue date.
+description: Lets people enter a date they already know, like their date of birth.
 ---
 
 <ComponentPreview name="date-input-demo" />
@@ -14,8 +14,9 @@ Use a date input for dates people know or can copy from a document:
 
 Use something else when:
 
-- **People are choosing a date**, like an appointment. Show the dates they can book instead, so they don't pick one that isn't available.
-  Don't use a calendar picker for dates of birth. Scrolling back decades is slow, and typing the year is quicker.
+- **People are choosing a date to book.** Use an [Appointment picker](/docs/components/appointment-picker), which shows only the dates they can book.
+
+Don't use a calendar for dates of birth: scrolling back decades is slower than typing the year.
 
 ## Installation
 
@@ -79,9 +80,7 @@ With `name="dob"`, the form submits `dob-day`, `dob-month` and `dob-year`.
 
 ### Validation
 
-Date input doesn't check the date itself, because one message has to cover all three boxes. Check the value when people submit and pass the message to `error`. By default, `error` marks all three boxes. Pass `invalid` to mark only the boxes that are wrong.
-
-Clear the error in `onValueChange`. Base UI's `Form` won't submit while any box is marked invalid, so an error that stays after people fix the date blocks the next submit.
+Date input doesn't check the date, since one message has to cover all three boxes. Check it when people submit and pass the message to `error`, which marks all three boxes, or add `invalid` to mark only the wrong ones. Clear both in `onValueChange`, or Base UI's `Form` blocks the next submit.
 
 <ComponentPreview name="date-input-validation" />
 
@@ -188,13 +187,13 @@ Replace "date of birth" with the field's own name, like "issue date".
 
 ### What you need to do
 
-- **Check the date on submit** and pass the message to `error`, marking only the wrong boxes with `invalid`.
+- **Check the date on submit, and clear the error on change.** See [Validation](#validation).
 - **Move focus to the first invalid box** after a failed submit, as the validation example does.
-- **Clear the error when people change the date**, so the next submit isn't blocked.
 
 ## Related components
 
 - [Text input](/docs/components/text-input) and [Select](/docs/components/select): the parts Date input is built from.
+- [Appointment picker](/docs/components/appointment-picker): for choosing a date to book.
 
 ## Figma
 

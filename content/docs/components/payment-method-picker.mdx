@@ -1,6 +1,6 @@
 ---
 title: Payment method picker
-description: Lets people choose how to pay, shows every fee, and repeats the total on the Pay button.
+description: Lets people choose how to pay, and shows every fee before they pay.
 ---
 
 <ComponentPreview name="payment-method-picker-demo" />
@@ -55,7 +55,11 @@ Add its classes, in a file next to it:
 
 ## Usage
 
-The picker has three parts, in this order: `PaymentMethodPicker` with a `PaymentOption` for each channel, a `FeeSummary` with a `FeeSummaryItem` for each fee, and a [Button](/docs/components/button) that repeats the total.
+The picker has three parts, in this order:
+
+- `PaymentMethodPicker`, with a `PaymentOption` for each channel.
+- `FeeSummary`, with a `FeeSummaryItem` for each fee.
+- A [Button](/docs/components/button) that repeats the total.
 
 ```tsx
 import { BanknotesIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
@@ -103,7 +107,7 @@ import {
 
 `PaymentMethodPicker` takes the props of Base UI's [Radio Group](https://base-ui.com/react/components/radio-group), like `value`, `onValueChange` and `name`. When people choose another channel, update the channel's fee in the summary, the total and the button.
 
-Each option is a card people can press anywhere on. Give it an `icon` for the kind of channel, like a phone for e-wallets, from [Heroicons](https://heroicons.com)' 24px outline set.
+Give each option an `icon` for the kind of channel, like a phone for e-wallets, from [Heroicons](https://heroicons.com)' 24px outline set.
 
 ## Content guidelines
 
@@ -237,7 +241,6 @@ Each option is a card people can press anywhere on. Give it an `icon` for the ki
 
 ### What you need to do
 
-- **Update the summary and the button** when people choose another channel.
 - **Tell people what happens next** after they press Pay, like being sent to the channel's site.
 
 ## Related components
