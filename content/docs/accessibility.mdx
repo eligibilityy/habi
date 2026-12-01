@@ -1,0 +1,31 @@
+---
+title: Accessibility
+description: What Habi checks for you, and what you still check by hand.
+---
+
+Habi's components aim to meet WCAG 2.2 AA. Your service meets it only if its pages do too: the content, the order of the page and the way you combine components decide that, not Habi alone.
+
+## What Habi checks automatically
+
+Every change to Habi runs these checks on every example on this site:
+
+| Check           | What it catches                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| axe-core        | The WCAG 2.0, 2.1 and 2.2 A and AA rules a machine can test, like contrast, names and ARIA     |
+| Focus indicator | A Tab stop that doesn't show where focus is (WCAG 2.4.7)                                       |
+| Keyboard        | Behavior that doesn't match a component's **What Habi handles** list, like Esc closing a Modal |
+
+Passing means no automated failures, not that the examples conform to WCAG 2.2. Many criteria need a person to judge them, like whether an error message says how to fix the problem.
+
+## Check every page by hand
+
+Run these on your own service, on a real phone as well as a computer:
+
+- **Use only the keyboard.** Reach and use everything with <kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd> and the arrow keys, in an order that follows the page (WCAG 2.1.1, 2.4.3).
+- **Zoom to 400%,** or narrow the window to 320px. Nothing should be cut off or need sideways scrolling (WCAG 1.4.10).
+- **Listen with a screen reader:** NVDA on Windows, VoiceOver on iPhone and Mac, TalkBack on Android. Headings, labels, hints and errors should be read where people need them.
+- **Make every mistake you can.** Each error message should say what went wrong and how to fix it (WCAG 3.3.1, 3.3.3).
+- **Read the page title.** It should say what the page is for, and start with "Error:" while the page shows errors (WCAG 2.4.2).
+- **Wait.** If a session can time out, people should be warned and able to ask for more time (WCAG 2.2.1).
+
+Each component page adds the checks only that component needs, under **Check by hand**.

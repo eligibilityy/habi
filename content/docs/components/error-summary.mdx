@@ -168,6 +168,11 @@ Add one line of help below the title with `description`.
 - **Put the summary at the top of the main content,** above the form.
 - **Use a plain `form`,** not Base UI's `Form` validation. See [With a form](#with-a-form).
 
+### Check by hand
+
+- **Submit the form empty.** The summary should be read first, and each link should move focus to its field.
+- **Compare the messages.** Each one should match its field's own error, word for word.
+
 ## Related components
 
 - [Field](/docs/components/field): shows each field's own error.
