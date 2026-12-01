@@ -466,6 +466,28 @@
       ]
     },
     {
+      "name": "requirements-checklist",
+      "type": "registry:ui",
+      "title": "Requirements checklist",
+      "description": "Lists what people need to bring or prepare, and lets them check off what they have ready.",
+      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/checkbox.json",
+        "https://habi.yiliya.studio/r/link.json"
+      ],
+      "files": [
+        {
+          "path": "registry/habi/ui/requirements-checklist.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/habi/ui/requirements-checklist.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "search",
       "type": "registry:ui",
       "title": "Search",

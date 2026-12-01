@@ -71,6 +71,8 @@ import RadioGroupDemo from "./radio-group-demo";
 import RadioGroupDisabled from "./radio-group-disabled";
 import RadioGroupHints from "./radio-group-hints";
 import RadioGroupValidation from "./radio-group-validation";
+import RequirementsChecklistDemo from "./requirements-checklist-demo";
+import RequirementsChecklistSaved from "./requirements-checklist-saved";
 import SearchDemo from "./search-demo";
 import SearchForm from "./search-form";
 import SelectDemo from "./select-demo";
@@ -169,6 +171,8 @@ export const examples: Record<string, ComponentType> = {
   "radio-group-disabled": RadioGroupDisabled,
   "radio-group-hints": RadioGroupHints,
   "radio-group-validation": RadioGroupValidation,
+  "requirements-checklist-demo": RequirementsChecklistDemo,
+  "requirements-checklist-saved": RequirementsChecklistSaved,
   "search-demo": SearchDemo,
   "search-form": SearchForm,
   "select-demo": SelectDemo,
