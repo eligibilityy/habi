@@ -87,6 +87,8 @@ import SpinnerButton from "./spinner-button";
 import SpinnerDemo from "./spinner-demo";
 import SpinnerLabel from "./spinner-label";
 import StatusIconDemo from "./status-icon-demo";
+import StatusTrackerDemo from "./status-tracker-demo";
+import StatusTrackerProblem from "./status-tracker-problem";
 import StepIndicatorDemo from "./step-indicator-demo";
 import SummaryListCards from "./summary-list-cards";
 import SummaryListDemo from "./summary-list-demo";
@@ -190,6 +192,8 @@ export const examples: Record<string, ComponentType> = {
   "spinner-demo": SpinnerDemo,
   "spinner-label": SpinnerLabel,
   "status-icon-demo": StatusIconDemo,
+  "status-tracker-demo": StatusTrackerDemo,
+  "status-tracker-problem": StatusTrackerProblem,
   "step-indicator-demo": StepIndicatorDemo,
   "summary-list-cards": SummaryListCards,
   "summary-list-demo": SummaryListDemo,
