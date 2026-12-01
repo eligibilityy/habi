@@ -2,6 +2,7 @@
   "title": "Components",
   "pages": [
     "accordion",
+    "appointment-picker",
     "back-link",
     "badge",
     "breadcrumb",

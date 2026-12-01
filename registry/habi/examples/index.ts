@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 
 import AccordionDemo from "./accordion-demo";
 import AccordionMultiple from "./accordion-multiple";
+import AppointmentPickerDemo from "./appointment-picker-demo";
 import BackLinkDemo from "./back-link-demo";
 import BadgeDemo from "./badge-demo";
 import BadgeInContext from "./badge-in-context";
@@ -104,6 +105,7 @@ import WarningTextDemo from "./warning-text-demo";
 export const examples: Record<string, ComponentType> = {
   "accordion-demo": AccordionDemo,
   "accordion-multiple": AccordionMultiple,
+  "appointment-picker-demo": AppointmentPickerDemo,
   "back-link-demo": BackLinkDemo,
   "badge-demo": BadgeDemo,
   "badge-in-context": BadgeInContext,
