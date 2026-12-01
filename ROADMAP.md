@@ -5,7 +5,7 @@ Which Habi components are built and which are planned. Built components have a d
 | Component                | Status  |
 | ------------------------ | ------- |
 | [Accordion]              | Built   |
-| Appointment picker       | Planned |
+| [Appointment picker]     | Built   |
 | [Back link]              | Built   |
 | [Badge]                  | Built   |
 | [Breadcrumb]             | Built   |
@@ -58,6 +58,7 @@ Which Habi components are built and which are planned. Built components have a d
 [Heroicons](https://heroicons.com) for now. A move to a larger icon set like [Hugeicons](https://hugeicons.com/) is planned, along with some symbols drawn for Habi.
 
 [Accordion]: https://habi.yiliya.studio/docs/components/accordion
+[Appointment picker]: https://habi.yiliya.studio/docs/components/appointment-picker
 [Back link]: https://habi.yiliya.studio/docs/components/back-link
 [Badge]: https://habi.yiliya.studio/docs/components/badge
 [Breadcrumb]: https://habi.yiliya.studio/docs/components/breadcrumb
