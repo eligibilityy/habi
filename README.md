@@ -57,6 +57,6 @@ Found a problem or have an idea? [Open an issue](https://github.com/eligibilityy
 
 Habi's code is licensed under the [MIT License](./LICENSE).
 
-It uses the [Allo typeface](https://allo.joshpuckett.me) (SIL Open Font License 1.1) and [Heroicons](https://heroicons.com) (MIT).
+It uses the [Allo typeface](https://allo.joshpuckett.me) (SIL Open Font License 1.1) and [Solar icons](https://www.figma.com/community/file/1166831539721848736) by 480 Design (CC BY 4.0).
 
 Habi does not include government seals, logos, or trademarks. If you use it for a real government service, use the relevant agency's official branding. Only use the Official banner on a real `.gov.ph` website.
