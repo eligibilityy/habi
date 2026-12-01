@@ -1,158 +1,146 @@
 # Habi writing style
 
-This guide defines the editorial voice and conventions for Habi component documentation.
+Habi sounds like a helpful colleague: plain, direct, and specific. It writes for designers, developers, and service teams with different levels of experience, many reading in their second language.
 
-## Voice and tone
+## Contents
 
-Habi should sound:
+- The rules
+- Length limits
+- Terminology
+- Words to cut
+- Examples and Philippine context
+- Editing existing pages
 
-- Clear and conversational.
-- Professional without being overly formal.
-- Friendly without being overly casual.
-- Practical and instructional.
-- Inclusive and respectful.
+## The rules
 
-Write for designers, developers, and service teams with different levels of experience.
+### Lead with the rule, then give the reason
 
-Use plain English. Prefer familiar words over technical jargon. Explain technical terms when they are necessary.
+Say what to do first. Add the reason in the same sentence or the next one, so people know when the rule can bend.
 
-## Sentence construction
-
-Prefer short, direct sentences.
-
-Use active voice and address readers directly when giving instructions.
-
-Prefer:
-
-> Use a radio group when people need to compare a small number of options.
+> Use one primary button per screen, so people can see what to do next.
 
 Avoid:
 
-> A radio group should be utilized in situations where users are required to select from a limited set of available options.
+> Since people need to be able to see what to do next on each screen, it's a good idea to limit the number of primary buttons.
 
-Keep component descriptions to one sentence where possible.
+### One idea per bullet
 
-A useful pattern is:
+A bullet is a bold rule plus at most one sentence. If it needs more, it's two rules, or the extra detail belongs in another section.
 
-> [Component] lets people [accomplish something].
+> - **Start with a verb** and say what will happen: "Pay ₱145.00", not "Submit".
 
-Examples:
+Avoid:
 
-- Button: Lets people take an action, like submitting a form or starting a task.
-- Link: Takes people to another page, or to another part of the same page.
-- Text input: Lets people enter a single line of text, like a name or email address.
+> - **Write clear labels.** Labels should start with a verb. They should say what happens. Use the amount for payments. Avoid generic words like "Submit".
 
-Do not force this pattern when another sentence sounds more natural.
+Bold lead-ins are the rule itself ("Start with a verb"), not a topic label ("Labels").
+
+### Say it once
+
+Every fact has one home on the page. [What goes where](component-documentation.md#what-goes-where) lists them. If another section needs the fact, mention it in a few words and let the home section explain it.
+
+For example, Button's "Icon only" example says icon-only buttons need an `aria-label`. The reason and the details live in **What you need to do**, not in both places.
+
+### Numbers, not adjectives
+
+"Short", "small", and "a few" mean different things to different people. Give the number.
+
+| Instead of         | Write              |
+| ------------------ | ------------------ |
+| Keep it short      | One to three words |
+| A large target     | 48px tall          |
+| Don't use too many | Up to five options |
+
+Numbers describe Habi itself: sizes, spacing, and limits set in its code. Don't set numbers for things that depend on the service, like file sizes, option counts, or time limits. Teams use Habi for jobs you can't predict, so give the reason instead: "Keep file limits generous. Phone photos are often 3 to 5 MB."
+
+### Show real words
+
+Quote real labels, hints, and messages from Philippine government services. A "not" contrast teaches faster than a description.
+
+> "NBI clearance", not "Application for NBI Clearance Certificate".
+
+### Name the alternative
+
+When saying not to use a component, say what to use instead, linked, and why.
+
+> **It goes to another page.** Use a [Link](/docs/components/link).
+
+### Compare in tables
+
+When a component has three or more kinds, sizes, or states, compare them in a table. Keep cells to fragments.
+
+| Kind      | Use it for                                           |
+| --------- | ---------------------------------------------------- |
+| Primary   | The main action on the screen. One per screen.       |
+| Secondary | Other actions people may need.                       |
+| Danger    | Deleting something, or actions that can't be undone. |
+
+Two options read fine in a sentence.
+
+### Scope every claim
+
+Say what Habi does, and name the standard: "Buttons are 48px tall, above the 24 × 24px minimum target size in WCAG 2.2." Don't write "fully accessible", "accessible to everyone", or "WCAG compliant" unless it was tested, and then say how.
+
+## Length limits
+
+These are limits, not targets. A page that needs less should use less. `scripts/check-page.mjs` flags anything over them.
+
+| What                                  | Limit                                           |
+| ------------------------------------- | ----------------------------------------------- |
+| Description (frontmatter)             | One sentence, 15 words or fewer                 |
+| Any sentence                          | 25 words. Most should be 10 to 18.              |
+| A bullet                              | A bold rule plus one sentence                   |
+| An example's intro                    | Three sentences                                 |
+| When to use                           | 120 words                                       |
+| Content guidelines                    | 120 words, usually three to five bullets        |
+| Accessibility (both parts together)   | 260 words                                       |
+| Related components                    | One line each, 10 words or fewer after the link |
+| Whole page (prose, not code or props) | 800 words                                       |
+
+Going over a limit is sometimes right, for example a complex form pattern. If so, check that every sentence earns its place.
 
 ## Terminology
 
-Use consistent terms throughout Habi.
+| Prefer     | Not                                                |
+| ---------- | -------------------------------------------------- |
+| People     | Users, visitors, customers                         |
+| Component  | Element, control, widget                           |
+| Text input | Input box, text field                              |
+| Select     | Dropdown, dropdown menu                            |
+| Focus      | Active state (for keyboard focus)                  |
+| Disabled   | Inactive, unavailable                              |
+| Kind       | Variant, type (Habi's style prop is `kind`)        |
+| Hint       | Helper text, help text (the prop is `description`) |
+| Required   | Mandatory, compulsory                              |
+| Check      | Tick ("check", "checked", "uncheck")               |
+| Color      | Colour (Habi uses American spelling)               |
 
-| Prefer     | Avoid mixing with                                               |
-| ---------- | --------------------------------------------------------------- |
-| People     | Users, visitors, customers (unless context requires them)       |
-| Component  | Element, control, widget                                        |
-| Text input | Input box, text field                                           |
-| Select     | Dropdown, dropdown menu                                         |
-| Focus      | Active state (when referring to keyboard focus)                 |
-| Disabled   | Inactive, unavailable (unless describing a different condition) |
-| Kind       | Variant, type (Habi's style prop is `kind`)                     |
-| Hint       | Helper text, help text (the prop is still `description`)        |
-| Required   | Mandatory, compulsory                                           |
-| Check      | Tick (for checkboxes: "check", "checked", "uncheck")            |
-| Color      | Colour (Habi uses American spelling)                            |
+- "Screen reader users" and "keyboard users" are fine. They're the standard accessibility terms.
+- Say "developers" and "designers" for the people building services.
+- Write sizes with a multiplication sign: "24 × 24px".
+- Use Habi's component names, even when other systems use different ones.
+- Use sentence case for headings, and English for the docs.
 
-Write sizes with a multiplication sign: "24 × 24px", not "24 x 24px".
+## Words to cut
 
-Follow the actual component name used by Habi, even when other design systems use different terminology.
+| Cut                                           | Why                                                               |
+| --------------------------------------------- | ----------------------------------------------------------------- |
+| very, really, simply, easily, just, basically | Add length, not meaning. ("Not just" meaning "not only" is fine.) |
+| please, note that, in order to                | Say the thing.                                                    |
+| important, crucial, essential                 | Say the consequence: what goes wrong.                             |
+| utilize, leverage, robust, seamless           | Jargon. Use "use", or say what it does.                           |
+| should be able to                             | "Can", or a direct instruction.                                   |
+| it is recommended that                        | An imperative: "Use…", "Don't…".                                  |
+| Exclamation marks                             | Habi doesn't shout.                                               |
 
-Use "people" when discussing the people accessing government services. Use "developers" and "designers" when referring to implementation audiences.
+## Examples and Philippine context
 
-## Headings and formatting
+Use realistic, fictional details from Philippine government services: an NBI clearance, a passport appointment, a PhilSys ID, paying a fee in pesos (₱), checking an application's status, a barangay certificate.
 
-Use sentence case.
+Consider mobile phones, slow or metered data, and people reading in their second language. Mention these only where they change what someone should do.
 
-Good:
+Don't invent translations of legal or official terms. Include Filipino examples only when they explain a content decision.
 
-- When to use
-- Content guidelines
-- Keyboard interaction
-- Accessibility
+## Editing existing pages
 
-Avoid:
-
-- When To Use
-- Content Guidelines
-- Keyboard Interaction
-- Accessibility Considerations
-
-Use short paragraphs, descriptive lists, and tables when they make information easier to scan.
-
-Follow the repository's existing MDX formatting and heading hierarchy.
-
-## Recommendations
-
-Explain why a recommendation matters.
-
-Prefer:
-
-> Use a link when someone needs to navigate to another page. Use a button when they need to perform an action.
-
-Avoid:
-
-> Always use buttons for interactions.
-
-Do not turn contextual recommendations into universal rules.
-
-For example, the appropriate selection component depends on more than the number of options. Consider label length, screen space, whether people need to compare options, and the task itself.
-
-## Examples
-
-Use realistic examples from Philippine government services:
-
-- Applying for an NBI clearance.
-- Booking a passport appointment.
-- Registering for a government service.
-- Updating personal information.
-- Checking an application status.
-- Paying a government fee.
-- Applying for benefits.
-- Requesting official documents.
-
-Use fictional names and information.
-
-Avoid generic placeholder examples when a realistic example would explain the component better.
-
-## Philippine language considerations
-
-Use English as the default documentation language.
-
-Include Filipino examples when they help explain content decisions or demonstrate localized usage.
-
-Consider:
-
-- Familiar Filipino terms.
-- Common administrative terminology.
-- Clear instructions.
-- Consistent translations.
-- Regional language needs.
-
-Do not invent translations of legal, administrative, or official government terminology. Verify accepted terminology before recommending it.
-
-## Avoid
-
-- Marketing language and exaggerated claims.
-- Unnecessary introductions.
-- Repeating the same explanation in multiple sections.
-- Unexplained technical jargon.
-- Arbitrary numerical rules.
-- Absolute accessibility claims without testing.
-- Overly formal or academic phrasing.
-
-## Editing existing content
-
-Do not rewrite content simply to make it sound different.
-
-Preserve sentences that are already clear and accurate. Make changes when they improve clarity, precision, consistency, or usefulness.
-
-Habi's writing should remain recognizable across all component pages.
+Don't rewrite text just to make it sound different. Keep sentences that are clear and accurate. Change what breaks a rule above, and leave the rest alone.

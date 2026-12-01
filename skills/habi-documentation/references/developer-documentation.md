@@ -1,167 +1,68 @@
 # Developer documentation
 
-Use this guide when documenting Habi's React components and their implementation.
+How to document Habi's React components: installation, usage code, props, and composition.
 
 ## Source of truth
 
-Use the following sources, in order:
-
-1. Actual component implementation.
-2. Public TypeScript definitions and exports.
-3. Existing working usage examples.
-4. Project documentation and configuration.
-5. External technical references.
-
-External libraries can inform documentation, but they do not prove that Habi implements the same behavior.
+In order: the component's implementation, its exported TypeScript types, its demos in `registry/habi/examples/`, then project docs and config. Base UI and shadcn/ui inform the docs, but they don't prove Habi behaves the same. Check them against the installed version.
 
 ## Installation
 
-Document the dependencies and import instructions required by the component.
+Shared setup lives on [Set up Habi](/docs/installation): the Allo font, Habi's stylesheets, the `cn` helper, and import paths. Link to it, don't repeat it.
 
-Use the actual package manager, package name, and import path from the repository.
+`pnpm registry` (`scripts/build-registry.mjs`) writes each page's Installation section from the component's imports:
 
-Avoid repeating shared setup instructions. Shared setup lives on the Installation page (`content/docs/installation.mdx`): the Allo font, Habi's stylesheets, the `cn` helper, import paths, and the shared parts (status icon and field parts). Link to it, or to `/docs/installation#shared-parts` for form components.
+- The **Command** tab's `npx shadcn@latest add https://habi.yiliya.studio/r/<name>.json` line.
+- The **Manual** tab's `npm install` line, listing only the packages the component and its `.variants.ts` file import.
+- The "Add its classes, in a file next to it:" `<ComponentSource>` block, if it's missing.
 
-On the component page, the `npm install` line lists only the packages the component's own files import: the component and its classes file. `pnpm registry` keeps it up to date from their import statements, so don't copy it from another page.
+Don't copy these from another page or edit them by hand.
 
-## Basic usage
+## Usage
 
-Provide a minimal working example.
+The smallest example that works:
 
-Requirements:
+- Import the real exports, from `@/components/ui/<name>`.
+- Use valid props and realistic content.
+- Leave out unrelated app logic, like fetching or routing.
+- Never present pseudocode as working code.
 
-- Use actual exported components.
-- Use valid prop names and values.
-- Follow Habi's coding conventions.
-- Use realistic content.
-- Avoid unrelated application logic.
-- Include required imports when appropriate.
+For compound components, list the parts after the code: which are required, how they nest, and what each one is for, in one sentence each.
 
-Do not present pseudocode as working implementation code.
+## Props
 
-## Component composition
+```mdx
+<PropsTable
+  rows={[
+    {
+      name: "kind",
+      type: '"primary" | "secondary"',
+      default: '"primary"',
+      description: "How much emphasis the button has.",
+    },
+  ]}
+/>
+```
 
-For compound components, explain how their subcomponents fit together.
+- Copy the type from the TypeScript definition. List union values in full.
+- Give the default only when the code sets one.
+- Set `required: true` when the type doesn't mark the prop optional.
+- The description says what the prop does, in one sentence or fragment. Add an accessibility consequence if there is one ("Needs an `aria-label`").
+- For callbacks, say when they run and what they receive: "Called when people type, clear the field or pick a suggestion."
+- Don't document internal props.
 
-Document:
+After the table, one line on what else it accepts: "Button also accepts the other props of Base UI's [Button](…) and of the HTML `<button>` element, like `onClick`."
 
-- Required subcomponents.
-- Optional subcomponents.
-- Expected nesting.
-- Composition restrictions.
-- Available customization points.
+Components that are only a styled element can say so instead of a table: "`InsetText` is a `<div>` and accepts its props."
 
-Use the actual composition API.
+## State
 
-Do not assume that Habi uses the same component structure as Base UI or shadcn/ui.
+When a component can be controlled, name the pair (`value` and `onValueChange`, `defaultValue` for uncontrolled) in the props table. Add an example only when the controlled case changes how people use it, like validating from a server.
 
-## API reference
+## Styling
 
-Document public properties using a consistent table.
+Habi's classes live in `<component>.variants.ts`, one `cva()` export per part. Point developers to props (`kind`, `size`) and `className` for layout like width. Don't recommend overriding Habi's colors, spacing, or focus styles.
 
-| Property | Type        | Default        | Description          |
-| -------- | ----------- | -------------- | -------------------- |
-| kind     | Actual type | Actual default | Explains its effect. |
+## Verify
 
-In Habi's MDX, use `<PropsTable rows={[{ name, type, default?, required?, description }]} />`. Set `required: true` for props the TypeScript type doesn't mark optional.
-
-For every property:
-
-- Verify its name.
-- Use its actual TypeScript type.
-- Document its default when defined.
-- Identify whether it is required.
-- Explain its behavior.
-- List supported values for unions or enums.
-- Include relevant accessibility implications.
-
-Do not invent defaults or document internal properties as public API.
-
-Document callback parameters and return types when they are relevant to component usage.
-
-## State management
-
-When applicable, explain controlled and uncontrolled usage.
-
-Document:
-
-- State properties.
-- Default state properties.
-- Change callbacks.
-- Whether the component manages state internally.
-- How external state affects its behavior.
-
-Include examples only when the component actually supports these patterns.
-
-## Events and callbacks
-
-Explain when each callback runs and what information it receives.
-
-Do not merely list callback names.
-
-For example, explain whether `onValueChange` runs when an option changes, whether it receives the new value, and whether it can be controlled externally.
-
-Verify event behavior against the actual implementation.
-
-## Accessibility implementation
-
-Separate automatic component behavior from developer responsibilities.
-
-**Component-provided behavior** may include:
-
-- Semantic roles.
-- Keyboard interaction.
-- Focus management.
-- Accessible state attributes.
-- Screen reader relationships.
-
-**Developer responsibilities** may include:
-
-- Providing labels.
-- Supplying accessible names.
-- Connecting descriptions.
-- Handling validation.
-- Communicating asynchronous updates.
-
-Document the actual behavior. Do not assume a component primitive automatically provides every accessibility requirement.
-
-## Styling and customization
-
-Document supported styling methods, such as:
-
-- Design tokens.
-- CSS variables.
-- Variants.
-- Class names.
-- Slots.
-- Data attributes.
-
-Explain how to customize the component without breaking its design consistency or accessibility.
-
-Do not recommend arbitrary CSS overrides when an established customization mechanism exists.
-
-## Technical references
-
-Use these references for implementation guidance:
-
-- Base UI: https://base-ui.com/react
-- shadcn/ui: https://ui.shadcn.com/docs
-
-Use Base UI for interaction behavior, state management, composition, and accessibility implementation.
-
-Use shadcn/ui for installation examples, component usage, API presentation, and practical code examples.
-
-Verify external API documentation against the version actually installed in Habi.
-
-## Code verification
-
-Before publishing:
-
-- Check imports and exports.
-- Verify prop names and types.
-- Confirm dependencies.
-- Validate JSX and TypeScript.
-- Run relevant project checks when available.
-- Confirm examples reflect actual component behavior.
-
-Never say code was tested if it was only inspected.
+Before publishing, check imports, prop names, types, defaults, and dependencies against the source. Run `pnpm precommit`. Say "checked against the source" for things you read, and "tested" only for things you ran.
