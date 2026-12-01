@@ -632,6 +632,27 @@
       ]
     },
     {
+      "name": "status-tracker",
+      "type": "registry:ui",
+      "title": "Status tracker",
+      "description": "Shows where an application is, what's happening now, and what comes next.",
+      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/status-icon.json"
+      ],
+      "files": [
+        {
+          "path": "registry/habi/ui/status-tracker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/habi/ui/status-tracker.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "step-indicator",
       "type": "registry:ui",
       "title": "Step indicator",

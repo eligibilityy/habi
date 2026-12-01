@@ -1,0 +1,179 @@
+---
+title: Status tracker
+description: Shows where an application is, what's happening now, and what comes next.
+---
+
+<ComponentPreview name="status-tracker-demo" />
+
+## When to use
+
+Use a status tracker when an application takes days or weeks, like an NBI clearance with a name check, or a passport renewal. People can see which stages are done, what's happening now and how long it usually takes, so they don't need to call or visit to ask.
+
+Send a text message or email too, whenever the status changes.
+
+Use something else when:
+
+- **People are still filling in the application.** Use a step indicator.
+- **The booking or application just went through.** Use a confirmation panel.
+
+## Installation
+
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/status-tracker.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Status icon](/docs/components/status-icon#installation) first, then install the packages this component uses:
+
+```npm
+npm install @heroicons/react class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/status-tracker.tsx"
+  title="components/ui/status-tracker.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/status-tracker.variants.ts"
+  title="components/ui/status-tracker.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Give the tracker a `title` and the application's `reference`, then add a `StatusStep` for every stage, oldest first. Set each stage's `state`, `title` and `time`, and say what's happening as its children.
+
+```tsx
+import { StatusStep, StatusTracker } from "@/components/ui/status-tracker";
+
+<StatusTracker title="NBI clearance" reference="NBI-2026-1215-0417">
+  <StatusStep state="done" title="Appointment booked" time="23 Nov 2026, 10:42 AM" />
+  <StatusStep state="current" title="Name check in progress" time="Started 15 Dec 2026">
+    Your name matched other records, so we are checking it by hand. This takes
+    up to 10 working days.
+  </StatusStep>
+  <StatusStep state="upcoming" title="Released" time="Not started" />
+</StatusTracker>;
+```
+
+A stage can be `done`, `current` (the one the application is at now), `upcoming`, or `problem`. Show every stage, including the ones that haven't started, so people know what's left.
+
+## Examples
+
+### Problem
+
+Use `problem` when people must do something before the application can go on. Say what they need to do and by when.
+
+<ComponentPreview name="status-tracker-problem" />
+
+## Content guidelines
+
+- **Name each stage in plain words,** like "Name check in progress", not "For verification (HIT)".
+- **Say how long it usually takes,** like "This takes up to 10 working days."
+- **For a problem, say what people must do and by when,** like "Book a new photo appointment by 19 November."
+- **Write dates the way people read them,** like "15 Dec 2026, 9:20 AM".
+
+## Props
+
+`StatusTracker` accepts the props of a `section`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "title",
+      type: "ReactNode",
+      required: true,
+      description: 'What is being tracked, like "NBI clearance". An h2.',
+    },
+    {
+      name: "reference",
+      type: "ReactNode",
+      description: "The application's reference number, in a mono font.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "StatusStep items, oldest first.",
+    },
+  ]}
+/>
+
+`StatusStep` accepts the props of an `li`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "state",
+      type: '"done" | "current" | "upcoming" | "problem"',
+      required: true,
+      description:
+        "Where the stage is. Use problem when people must do something.",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      required: true,
+      description: 'The stage, in plain words, like "Name check in progress".',
+    },
+    {
+      name: "time",
+      type: "ReactNode",
+      description:
+        'When it happened or started, like "15 Dec 2026, 9:20 AM", or "Not started".',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description:
+        "What is happening and how long it usually takes. For a problem, what people must do.",
+    },
+    {
+      name: "stateLabel",
+      type: "string",
+      default: '"Done", "In progress", "Not started" or "Needs your action"',
+      description:
+        "Read before the title by screen readers. Translate it here.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+### What Habi handles
+
+- **Stages are an ordered list,** so screen readers say how many there are and read them in order.
+- **Each stage says its state before its title,** like "In progress: Name check in progress", so the markers and colors aren't the only clue.
+- **The current stage has `aria-current="step"`.**
+- **The markers and lines are hidden from screen readers,** since the text says the same.
+- **A problem is shown in red with an error icon,** and its state is read out too.
+
+### What you need to do
+
+- **Send a text message or email** whenever the status changes.
+- **Link to what people must do** for a problem, like booking a new appointment, near the tracker.
+
+## Related components
+
+- [Status icon](/docs/components/status-icon): the error icon on a problem.
+- [Notification](/docs/components/notification): for a message about the whole application.
+
+## Figma
+
+[Open Status tracker in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=71-70).
