@@ -1,4 +1,3 @@
-import { CalendarIcon } from "@heroicons/react/20/solid";
 import Image from "next/image";
 import NextLink from "next/link";
 
@@ -16,6 +15,7 @@ import {
   CardTitle,
 } from "@/registry/habi/ui/card";
 import { Link } from "@/registry/habi/ui/link";
+import { CalendarBoldIcon } from "@/registry/habi/ui/icons";
 
 export default function CardWithImage() {
   return (
@@ -40,7 +40,7 @@ export default function CardWithImage() {
         </CardHeader>
         <CardMeta>
           <CardMetaItem>
-            <CalendarIcon />
+            <CalendarBoldIcon />
             15 March 2026
           </CardMetaItem>
         </CardMeta>

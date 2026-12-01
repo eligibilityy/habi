@@ -8,8 +8,6 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
-import { ChevronRightIcon } from "@heroicons/react/16/solid";
-import { DocumentCheckIcon } from "@heroicons/react/24/outline";
 
 import { cn } from "@/registry/habi/lib/utils";
 import { Checkbox, CheckboxGroup } from "@/registry/habi/ui/checkbox";
@@ -28,6 +26,10 @@ import {
   requirementsChecklistTitleVariants,
   requirementsChecklistVariants,
 } from "@/registry/habi/ui/requirements-checklist.variants";
+import {
+  AltArrowRightLinearIcon,
+  FileCheckLinearIcon,
+} from "@/registry/habi/ui/icons";
 
 type RequirementsChecklistProps = Omit<
   ComponentProps<"section">,
@@ -156,7 +158,7 @@ function Requirement({
         )}
         {note && (
           <span id={`${id}-note`} className={requirementNoteVariants()}>
-            <DocumentCheckIcon aria-hidden />
+            <FileCheckLinearIcon aria-hidden />
             <span>{note}</span>
           </span>
         )}
@@ -172,7 +174,7 @@ function Requirement({
               {linkLabel}
               <span className={requirementLinkLabelVariants()}>({title})</span>
             </span>
-            <ChevronRightIcon aria-hidden />
+            <AltArrowRightLinearIcon aria-hidden />
           </Link>
         )}
       </span>

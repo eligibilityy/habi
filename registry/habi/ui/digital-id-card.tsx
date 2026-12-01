@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type ComponentProps, type ReactNode } from "react";
-import { QrCodeIcon, UserIcon } from "@heroicons/react/24/outline";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -25,6 +24,10 @@ import {
   digitalIdCardVerifyTitleVariants,
   digitalIdCardVerifyVariants,
 } from "@/registry/habi/ui/digital-id-card.variants";
+import {
+  QrCodeLinearIcon,
+  UserRoundedLinearIcon,
+} from "@/registry/habi/ui/icons";
 
 type DigitalIdCardSide = "front" | "qr";
 
@@ -74,7 +77,7 @@ function DigitalIdCard({
   givenNames,
   idNumber,
   born,
-  photo = <UserIcon aria-hidden />,
+  photo = <UserRoundedLinearIcon aria-hidden />,
   qrCode,
   updated,
   side: sideProp,
@@ -147,7 +150,7 @@ function DigitalIdCard({
         onClick={turn}
         className={digitalIdCardButtonVariants()}
       >
-        {side === "front" && <QrCodeIcon aria-hidden />}
+        {side === "front" && <QrCodeLinearIcon aria-hidden />}
         <span className={digitalIdCardButtonTextVariants({ side })}>
           {side === "front" ? showQrCodeLabel : showDetailsLabel}
         </span>

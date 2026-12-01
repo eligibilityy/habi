@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 
 import { Button } from "@/registry/habi/ui/button";
 import {
@@ -14,6 +13,7 @@ import {
   SearchItemText,
   SearchList,
 } from "@/registry/habi/ui/search";
+import { MagnifierLinearIcon } from "@/registry/habi/ui/icons";
 
 type Service = { id: string; title: string; description: string };
 
@@ -92,7 +92,7 @@ export default function SearchForm() {
                   // In a real service, go to the service's page.
                   onClick={() => setResult(`Opening ${service.title}.`)}
                 >
-                  <MagnifyingGlassIcon />
+                  <MagnifierLinearIcon />
                   <SearchItemText>
                     {service.title}
                     <SearchItemDescription>

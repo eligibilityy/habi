@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { Input as BaseInput } from "@base-ui/react/input";
 import { Progress } from "@base-ui/react/progress";
-import { XMarkIcon } from "@heroicons/react/20/solid";
-import { ArrowUpTrayIcon, DocumentTextIcon } from "@heroicons/react/24/outline";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -26,6 +24,11 @@ import {
   fileInputZoneVariants,
 } from "@/registry/habi/ui/file-input.variants";
 import { StatusIcon } from "@/registry/habi/ui/status-icon";
+import {
+  CloseBoldIcon,
+  DocumentTextLinearIcon,
+  UploadMinimalisticLinearIcon,
+} from "@/registry/habi/ui/icons";
 
 /** A chosen file, or one uploaded earlier that your server describes. */
 type FileInputFile = { name: string; size: number };
@@ -146,7 +149,7 @@ function FileInput({
           onDrop={() => setDragging(false)}
           {...props}
         />
-        <ArrowUpTrayIcon className={fileInputIconVariants()} />
+        <UploadMinimalisticLinearIcon className={fileInputIconVariants()} />
         <p className={fileInputPromptVariants()}>{prompt}</p>
         <span aria-hidden="true" className={cn(fileInputButtonVariants())}>
           {chooseLabel}
@@ -156,7 +159,7 @@ function FileInput({
       {file && (
         <div data-slot="file-input-file" className={fileInputFileVariants()}>
           {uploading ? (
-            <DocumentTextIcon className={fileInputFileIconVariants()} />
+            <DocumentTextLinearIcon className={fileInputFileIconVariants()} />
           ) : (
             <StatusIcon kind="success" />
           )}
@@ -185,7 +188,7 @@ function FileInput({
           >
             {uploading ? (
               <>
-                <XMarkIcon className={fileInputCancelIconVariants()} />
+                <CloseBoldIcon className={fileInputCancelIconVariants()} />
                 <span className={fileInputHiddenTextVariants()}>
                   {cancelLabel}
                 </span>

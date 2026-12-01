@@ -1,11 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import {
-  BanknotesIcon,
-  BuildingLibraryIcon,
-  DevicePhoneMobileIcon,
-} from "@heroicons/react/24/outline";
 
 import { Button } from "@/registry/habi/ui/button";
 import {
@@ -14,6 +9,11 @@ import {
   PaymentMethodPicker,
   PaymentOption,
 } from "@/registry/habi/ui/payment-method-picker";
+import {
+  BankBoldIcon,
+  Banknote2BoldIcon,
+  Smartphone2BoldIcon,
+} from "@/registry/habi/ui/icons";
 
 const clearanceFee = 130;
 
@@ -23,28 +23,28 @@ const channels = [
     name: "GCash",
     description: "Pay in the app. Confirmed right away.",
     fee: 15,
-    icon: <DevicePhoneMobileIcon />,
+    icon: <Smartphone2BoldIcon />,
   },
   {
     value: "maya",
     name: "Maya",
     description: "Pay in the app. Confirmed right away.",
     fee: 15,
-    icon: <DevicePhoneMobileIcon />,
+    icon: <Smartphone2BoldIcon />,
   },
   {
     value: "online-banking",
     name: "Online banking",
     description: "Pay from your bank’s app or website.",
     fee: 25,
-    icon: <BuildingLibraryIcon />,
+    icon: <BankBoldIcon />,
   },
   {
     value: "over-the-counter",
     name: "Over the counter",
     description: "Pay at a partner outlet within 24 hours.",
     fee: 30,
-    icon: <BanknotesIcon />,
+    icon: <Banknote2BoldIcon />,
   },
 ];
 

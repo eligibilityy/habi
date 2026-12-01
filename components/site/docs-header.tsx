@@ -2,10 +2,10 @@
 
 import type { ComponentProps } from "react";
 import Link from "next/link";
-import { Bars3Icon } from "@heroicons/react/20/solid";
 import { useNotebookLayout } from "fumadocs-ui/layouts/notebook";
 
 import { cn } from "@/registry/habi/lib/utils";
+import { HamburgerMenuLinearIcon } from "@/components/site/icons";
 
 const iconButton =
   "inline-flex size-9 items-center justify-center rounded-control text-icon-primary outline-none hover:bg-background-hover focus-visible:focus-ring [&_svg]:size-5";
@@ -72,7 +72,7 @@ export function DocsHeader({ className, ...props }: ComponentProps<"header">) {
               aria-label="Menu"
               className={cn(iconButton, "-me-2 md:hidden")}
             >
-              <Bars3Icon />
+              <HamburgerMenuLinearIcon />
             </slots.sidebar.trigger>
           )}
         </div>

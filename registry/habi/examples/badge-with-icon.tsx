@@ -1,16 +1,18 @@
-import { CheckCircleIcon, ClockIcon } from "@heroicons/react/16/solid";
-
 import { Badge } from "@/registry/habi/ui/badge";
+import {
+  CheckCircleBoldIcon,
+  ClockCircleBoldIcon,
+} from "@/registry/habi/ui/icons";
 
 export default function BadgeWithIcon() {
   return (
     <>
       <Badge kind="success">
-        <CheckCircleIcon />
+        <CheckCircleBoldIcon />
         Ready
       </Badge>
       <Badge kind="warning">
-        <ClockIcon />
+        <ClockCircleBoldIcon />
         Closing soon
       </Badge>
     </>

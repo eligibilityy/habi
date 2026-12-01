@@ -1,8 +1,3 @@
-import {
-  BanknotesIcon,
-  ClockIcon,
-  GlobeAltIcon,
-} from "@heroicons/react/20/solid";
 import NextLink from "next/link";
 
 import { buttonVariants } from "@/registry/habi/ui/button";
@@ -18,6 +13,11 @@ import {
   CardTitle,
 } from "@/registry/habi/ui/card";
 import { Link } from "@/registry/habi/ui/link";
+import {
+  Banknote2BoldIcon,
+  ClockCircleBoldIcon,
+  GlobalBoldIcon,
+} from "@/registry/habi/ui/icons";
 
 export default function CardDemo() {
   return (
@@ -33,15 +33,15 @@ export default function CardDemo() {
         </CardHeader>
         <CardMeta>
           <CardMetaItem>
-            <ClockIcon />
+            <ClockCircleBoldIcon />
             About 15 minutes
           </CardMetaItem>
           <CardMetaItem>
-            <GlobeAltIcon />
+            <GlobalBoldIcon />
             Online
           </CardMetaItem>
           <CardMetaItem>
-            <BanknotesIcon />
+            <Banknote2BoldIcon />
             ₱950.00
           </CardMetaItem>
         </CardMeta>

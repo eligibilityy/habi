@@ -1,10 +1,4 @@
 import type { ComponentProps } from "react";
-import {
-  CheckCircleIcon,
-  ExclamationCircleIcon,
-  ExclamationTriangleIcon,
-  InformationCircleIcon,
-} from "@heroicons/react/20/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -12,12 +6,18 @@ import {
   statusIconIconVariants,
   statusIconVariants,
 } from "@/registry/habi/ui/status-icon.variants";
+import {
+  CheckCircleBoldIcon,
+  DangerCircleBoldIcon,
+  DangerTriangleBoldIcon,
+  InfoCircleBoldIcon,
+} from "@/registry/habi/ui/icons";
 
 const statusIcons = {
-  info: InformationCircleIcon,
-  success: CheckCircleIcon,
-  warning: ExclamationTriangleIcon,
-  error: ExclamationCircleIcon,
+  info: InfoCircleBoldIcon,
+  success: CheckCircleBoldIcon,
+  warning: DangerTriangleBoldIcon,
+  error: DangerCircleBoldIcon,
 };
 
 type StatusKind = keyof typeof statusIcons;

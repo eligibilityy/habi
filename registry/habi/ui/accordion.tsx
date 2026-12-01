@@ -1,6 +1,5 @@
 import type { ComponentProps } from "react";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -12,6 +11,7 @@ import {
   accordionTriggerVariants,
   accordionVariants,
 } from "@/registry/habi/ui/accordion.variants";
+import { AltArrowDownLinearIcon } from "@/registry/habi/ui/icons";
 
 type WithStringClassName<T> = Omit<T, "className"> & { className?: string };
 
@@ -69,7 +69,7 @@ function AccordionTrigger({
         {...props}
       >
         <span className={accordionTriggerLabelVariants()}>{children}</span>
-        <ChevronDownIcon
+        <AltArrowDownLinearIcon
           aria-hidden
           className={accordionTriggerIconVariants()}
         />

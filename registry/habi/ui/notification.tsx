@@ -1,5 +1,4 @@
 import type { ComponentProps, ReactNode } from "react";
-import { XMarkIcon } from "@heroicons/react/20/solid";
 import type { VariantProps } from "class-variance-authority";
 
 import { cn } from "@/registry/habi/lib/utils";
@@ -12,6 +11,7 @@ import {
   notificationVariants,
 } from "@/registry/habi/ui/notification.variants";
 import { StatusIcon } from "@/registry/habi/ui/status-icon";
+import { CloseBoldIcon } from "@/registry/habi/ui/icons";
 
 type NotificationProps = Omit<ComponentProps<"div">, "title"> &
   VariantProps<typeof notificationVariants> & {
@@ -52,7 +52,7 @@ function Notification({
           onClick={onDismiss}
           className={notificationDismissVariants()}
         >
-          <XMarkIcon className={notificationDismissIconVariants()} />
+          <CloseBoldIcon className={notificationDismissIconVariants()} />
         </button>
       )}
     </div>

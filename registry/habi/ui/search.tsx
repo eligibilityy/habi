@@ -9,7 +9,6 @@ import {
   type Ref,
 } from "react";
 import { Autocomplete } from "@base-ui/react/autocomplete";
-import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/20/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -27,6 +26,7 @@ import {
   searchShortcutVariants,
   searchVariants,
 } from "@/registry/habi/ui/search.variants";
+import { CloseBoldIcon, MagnifierLinearIcon } from "@/registry/habi/ui/icons";
 
 type WithStringClassName<T> = Omit<T, "className"> & { className?: string };
 
@@ -97,7 +97,7 @@ function SearchInput({
       data-slot="search"
       className={cn(searchVariants(), className)}
     >
-      <MagnifyingGlassIcon className={searchIconVariants()} />
+      <MagnifierLinearIcon className={searchIconVariants()} />
       <Autocomplete.Input
         ref={setRefs}
         type="search"
@@ -118,7 +118,7 @@ function SearchInput({
         aria-label={clearLabel}
         className={searchClearVariants()}
       >
-        <XMarkIcon className={searchClearIconVariants()} />
+        <CloseBoldIcon className={searchClearIconVariants()} />
       </Autocomplete.Clear>
     </Autocomplete.InputGroup>
   );

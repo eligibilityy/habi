@@ -1,17 +1,19 @@
-import { ArrowDownTrayIcon, ArrowRightIcon } from "@heroicons/react/20/solid";
-
 import { Button } from "@/registry/habi/ui/button";
+import {
+  ArrowRightLinearIcon,
+  DownloadMinimalisticLinearIcon,
+} from "@/registry/habi/ui/icons";
 
 export default function ButtonWithIcon() {
   return (
     <>
       <Button kind="tertiary">
-        <ArrowDownTrayIcon />
+        <DownloadMinimalisticLinearIcon />
         Download receipt
       </Button>
       <Button>
         Continue
-        <ArrowRightIcon />
+        <ArrowRightLinearIcon />
       </Button>
     </>
   );

@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { CalendarIcon, ClockIcon, MapPinIcon } from "@heroicons/react/20/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import jeepneyPhoto from "@/public/home/jeepney.jpg";
@@ -52,6 +51,11 @@ import {
 } from "@/registry/habi/ui/select";
 import { StatusIcon } from "@/registry/habi/ui/status-icon";
 import { Tag, TagGroup } from "@/registry/habi/ui/tag";
+import {
+  CalendarBoldIcon,
+  ClockCircleBoldIcon,
+  MapPointBoldIcon,
+} from "@/registry/habi/ui/icons";
 
 function Panel({
   title,
@@ -263,7 +267,7 @@ function SearchPanel() {
           <li key={title} className="flex flex-col gap-0.5 py-3 first:pt-0">
             <span className="text-body-md text-link-primary">{title}</span>
             <span className="flex items-center gap-1 text-body-sm text-text-secondary">
-              <MapPinIcon className="size-4 text-icon-secondary" />
+              <MapPointBoldIcon className="size-4 text-icon-secondary" />
               {meta}
             </span>
           </li>
@@ -327,7 +331,7 @@ function AdvisoryCard() {
         </CardHeader>
         <CardMeta>
           <CardMetaItem>
-            <ClockIcon />
+            <ClockCircleBoldIcon />
             Updated 8:00 AM today
           </CardMetaItem>
         </CardMeta>
@@ -359,7 +363,7 @@ function FareCard() {
         </CardHeader>
         <CardMeta>
           <CardMetaItem>
-            <CalendarIcon />
+            <CalendarBoldIcon />
             Posted 20 November
           </CardMetaItem>
         </CardMeta>

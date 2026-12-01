@@ -1,5 +1,4 @@
 import type { ComponentProps } from "react";
-import { ChevronRightIcon } from "@heroicons/react/20/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -8,6 +7,7 @@ import {
   detailsSummaryVariants,
   detailsVariants,
 } from "@/registry/habi/ui/details.variants";
+import { AltArrowRightLinearIcon } from "@/registry/habi/ui/icons";
 
 /**
  * Native `<details>`: it opens with Enter or Space, works before JavaScript
@@ -34,7 +34,10 @@ function DetailsSummary({
       className={cn(detailsSummaryVariants(), className)}
       {...props}
     >
-      <ChevronRightIcon aria-hidden className={detailsSummaryIconVariants()} />
+      <AltArrowRightLinearIcon
+        aria-hidden
+        className={detailsSummaryIconVariants()}
+      />
       {children}
     </summary>
   );

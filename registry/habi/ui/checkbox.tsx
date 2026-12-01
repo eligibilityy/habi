@@ -1,7 +1,6 @@
 import type { ComponentProps } from "react";
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group";
-import { CheckIcon, MinusIcon } from "@heroicons/react/16/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -11,6 +10,7 @@ import {
   checkboxIndicatorVariants,
   checkboxVariants,
 } from "@/registry/habi/ui/checkbox.variants";
+import { CheckBoldIcon, MinusBoldIcon } from "@/registry/habi/ui/icons";
 
 type WithStringClassName<T> = Omit<T, "className"> & { className?: string };
 
@@ -25,8 +25,8 @@ function Checkbox({
       {...props}
     >
       <CheckboxPrimitive.Indicator className={checkboxIndicatorVariants()}>
-        <CheckIcon className={checkboxCheckIconVariants()} />
-        <MinusIcon className={checkboxIndeterminateIconVariants()} />
+        <CheckBoldIcon className={checkboxCheckIconVariants()} />
+        <MinusBoldIcon className={checkboxIndeterminateIconVariants()} />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );
