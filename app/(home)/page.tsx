@@ -1,15 +1,5 @@
 import NextLink from "next/link";
 import type { ComponentType, ReactNode, SVGProps } from "react";
-import { ArrowTopRightOnSquareIcon } from "@heroicons/react/20/solid";
-import {
-  BanknotesIcon,
-  BoltIcon,
-  DevicePhoneMobileIcon,
-  HandThumbUpIcon,
-  HeartIcon,
-  Squares2X2Icon,
-  UserGroupIcon,
-} from "@heroicons/react/24/solid";
 
 import { HabiMark } from "@/components/site/habi-mark";
 import { HeroShowcase } from "@/components/site/hero-showcase";
@@ -22,7 +12,19 @@ import { cn } from "@/registry/habi/lib/utils";
 import { Badge } from "@/registry/habi/ui/badge";
 import { buttonVariants } from "@/registry/habi/ui/button";
 import { Link } from "@/registry/habi/ui/link";
-import { RocketLaunchIcon } from "@heroicons/react/24/solid";
+import {
+  Banknote2BoldIcon,
+  Smartphone2BoldIcon,
+} from "@/registry/habi/ui/icons";
+import {
+  BoltBoldIcon,
+  HeartBoldIcon,
+  LikeBoldIcon,
+  Rocket2BoldIcon,
+  SquareTopDownLinearIcon,
+  UsersGroupRoundedBoldIcon,
+  WidgetBoldIcon,
+} from "@/components/site/icons";
 
 const figmaUrl = "https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6";
 const githubUrl = "https://github.com/eligibilityy/habi";
@@ -31,37 +33,37 @@ type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
 const benefits: { icon: Icon; title: string; description: string }[] = [
   {
-    icon: HandThumbUpIcon,
+    icon: LikeBoldIcon,
     title: "Easy-to-use services",
     description:
       "Calm, uncluttered pages where people find what they need and finish their task.",
   },
   {
-    icon: BoltIcon,
+    icon: BoltBoldIcon,
     title: "Faster to build",
     description:
       "Ready-made components, so teams spend their time on the service, not the buttons.",
   },
   {
-    icon: BanknotesIcon,
+    icon: Banknote2BoldIcon,
     title: "Saves public money",
     description:
       "Agencies reuse the same tested parts instead of paying to design them again.",
   },
   {
-    icon: UserGroupIcon,
+    icon: UsersGroupRoundedBoldIcon,
     title: "Accessible from the start",
     description:
       "Built to WCAG 2.2 AA, for keyboards, screen readers and zoomed-in text.",
   },
   {
-    icon: DevicePhoneMobileIcon,
+    icon: Smartphone2BoldIcon,
     title: "Made for phones",
     description:
       "Designed for a mobile screen first, where most people use government services.",
   },
   {
-    icon: Squares2X2Icon,
+    icon: WidgetBoldIcon,
     title: "Familiar across agencies",
     description:
       "The same look and behaviour everywhere, so people know what to expect.",
@@ -144,7 +146,7 @@ export default function HomePage() {
             </NextLink>
             <a href={figmaUrl} className={buttonVariants({ kind: "tertiary" })}>
               Figma File
-              <ArrowTopRightOnSquareIcon />
+              <SquareTopDownLinearIcon />
             </a>
           </div>
         </div>
@@ -208,7 +210,7 @@ export default function HomePage() {
 
       <section className="px-4 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 rounded-xl text-center">
-          <RocketLaunchIcon className="size-14 text-icon-interactive" />
+          <Rocket2BoldIcon className="size-14 text-icon-interactive" />
           <h2 className="text-4xl leading-tight font-bold tracking-[-0.015em] text-balance text-text-primary sm:text-5xl">
             Early bird gets the worm
           </h2>

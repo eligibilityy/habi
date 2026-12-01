@@ -1,5 +1,3 @@
-import { MagnifyingGlassIcon, TrashIcon } from "@heroicons/react/20/solid";
-
 import { Button } from "@/registry/habi/ui/button";
 import {
   Tooltip,
@@ -7,13 +5,17 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/registry/habi/ui/tooltip";
+import {
+  MagnifierLinearIcon,
+  TrashBinMinimalisticBoldIcon,
+} from "@/registry/habi/ui/icons";
 
 export default function ButtonIconOnly() {
   return (
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger render={<Button iconOnly aria-label="Search" />}>
-          <MagnifyingGlassIcon />
+          <MagnifierLinearIcon />
         </TooltipTrigger>
         <TooltipContent>Search</TooltipContent>
       </Tooltip>
@@ -23,7 +25,7 @@ export default function ButtonIconOnly() {
             <Button iconOnly kind="danger" aria-label="Delete document" />
           }
         >
-          <TrashIcon />
+          <TrashBinMinimalisticBoldIcon />
         </TooltipTrigger>
         <TooltipContent>Delete document</TooltipContent>
       </Tooltip>

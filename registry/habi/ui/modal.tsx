@@ -1,6 +1,5 @@
 import type { ComponentProps } from "react";
 import { Dialog } from "@base-ui/react/dialog";
-import { XMarkIcon } from "@heroicons/react/20/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -14,6 +13,7 @@ import {
   modalVariants,
   modalViewportVariants,
 } from "@/registry/habi/ui/modal.variants";
+import { CloseBoldIcon } from "@/registry/habi/ui/icons";
 
 type WithStringClassName<T> = Omit<T, "className"> & { className?: string };
 
@@ -62,7 +62,7 @@ function ModalContent({
               aria-label={closeLabel}
               className={modalCloseButtonVariants()}
             >
-              <XMarkIcon className={modalCloseIconVariants()} />
+              <CloseBoldIcon className={modalCloseIconVariants()} />
             </Dialog.Close>
           )}
         </Dialog.Popup>

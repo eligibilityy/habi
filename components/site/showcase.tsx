@@ -1,7 +1,5 @@
 "use client";
 
-import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
-
 import { Button } from "@/registry/habi/ui/button";
 import { Field, FieldDescription, FieldLabel } from "@/registry/habi/ui/field";
 import { Notification } from "@/registry/habi/ui/notification";
@@ -17,6 +15,7 @@ import {
   SearchList,
 } from "@/registry/habi/ui/search";
 import { Tag, TagGroup } from "@/registry/habi/ui/tag";
+import { MagnifierLinearIcon } from "@/registry/habi/ui/icons";
 
 type Service = { id: string; title: string; description: string };
 
@@ -61,7 +60,7 @@ export function SearchPreview() {
           <SearchList>
             {(service: Service) => (
               <SearchItem key={service.id} value={service}>
-                <MagnifyingGlassIcon />
+                <MagnifierLinearIcon />
                 <SearchItemText>
                   {service.title}
                   <SearchItemDescription>

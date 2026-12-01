@@ -1,5 +1,4 @@
 import type { ComponentProps, ReactNode } from "react";
-import { CheckIcon } from "@heroicons/react/16/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import { StatusIcon } from "@/registry/habi/ui/status-icon";
@@ -21,6 +20,7 @@ import {
   statusTrackerTitleVariants,
   statusTrackerVariants,
 } from "@/registry/habi/ui/status-tracker.variants";
+import { CheckBoldIcon } from "@/registry/habi/ui/icons";
 
 type StatusTrackerProps = Omit<
   ComponentProps<"section">,
@@ -102,7 +102,7 @@ function StatusStep({
     >
       <div aria-hidden className={statusStepRailVariants()}>
         <span className={statusStepMarkerVariants({ state })}>
-          {state === "done" && <CheckIcon />}
+          {state === "done" && <CheckBoldIcon />}
           {state === "current" && (
             <span className={statusStepCurrentDotVariants()} />
           )}

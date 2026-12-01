@@ -1,5 +1,3 @@
-import { ClockIcon, MapPinIcon } from "@heroicons/react/20/solid";
-import { IdentificationIcon } from "@heroicons/react/24/outline";
 import NextLink from "next/link";
 
 import { buttonVariants } from "@/registry/habi/ui/button";
@@ -15,12 +13,17 @@ import {
   CardMetaItem,
   CardTitle,
 } from "@/registry/habi/ui/card";
+import {
+  ClockCircleBoldIcon,
+  MapPointBoldIcon,
+  UserIdBoldIcon,
+} from "@/registry/habi/ui/icons";
 
 export default function CardWithIcon() {
   return (
     <Card className="w-full max-w-90">
       <CardIcon>
-        <IdentificationIcon />
+        <UserIdBoldIcon />
       </CardIcon>
       <CardBody>
         <CardHeader>
@@ -33,11 +36,11 @@ export default function CardWithIcon() {
         </CardHeader>
         <CardMeta>
           <CardMetaItem>
-            <ClockIcon />
+            <ClockCircleBoldIcon />
             About 30 minutes
           </CardMetaItem>
           <CardMetaItem>
-            <MapPinIcon />
+            <MapPointBoldIcon />
             In person
           </CardMetaItem>
         </CardMeta>

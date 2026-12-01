@@ -1,6 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
 import { Collapsible } from "@base-ui/react/collapsible";
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -16,6 +15,7 @@ import {
   officialBannerTriggerVariants,
   officialBannerVariants,
 } from "@/registry/habi/ui/official-banner.variants";
+import { AltArrowDownLinearIcon } from "@/registry/habi/ui/icons";
 
 type Reason = { title: ReactNode; description: ReactNode };
 
@@ -70,7 +70,7 @@ function OfficialBanner({
         >
           <span className={officialBannerDomainVariants()}>.gov.ph</span>
           <span className={officialBannerStatementVariants()}>{statement}</span>
-          <ChevronDownIcon
+          <AltArrowDownLinearIcon
             aria-hidden
             className={officialBannerTriggerIconVariants()}
           />

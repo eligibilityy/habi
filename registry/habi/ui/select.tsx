@@ -1,6 +1,5 @@
 import type { ComponentProps } from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { CheckIcon, ChevronDownIcon } from "@heroicons/react/20/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -18,6 +17,10 @@ import {
   selectValueVariants,
 } from "@/registry/habi/ui/select.variants";
 import { FieldLabel, type FieldLabelProps } from "@/registry/habi/ui/field";
+import {
+  AltArrowDownLinearIcon,
+  CheckBoldIcon,
+} from "@/registry/habi/ui/icons";
 
 type WithStringClassName<T> = Omit<T, "className"> & { className?: string };
 
@@ -44,7 +47,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon className={selectTriggerIconVariants()}>
-        <ChevronDownIcon className={selectIconVariants()} />
+        <AltArrowDownLinearIcon className={selectIconVariants()} />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -104,7 +107,7 @@ function SelectItem({
         {children}
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className={selectItemIndicatorVariants()}>
-        <CheckIcon className={selectIconVariants()} />
+        <CheckBoldIcon className={selectIconVariants()} />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );

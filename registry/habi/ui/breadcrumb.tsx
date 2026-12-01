@@ -1,5 +1,4 @@
 import type { ComponentProps } from "react";
-import { ChevronLeftIcon } from "@heroicons/react/16/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -9,6 +8,7 @@ import {
   breadcrumbPageVariants,
 } from "@/registry/habi/ui/breadcrumb.variants";
 import { Link, type LinkProps } from "@/registry/habi/ui/link";
+import { AltArrowLeftLinearIcon } from "@/registry/habi/ui/icons";
 
 function Breadcrumb({
   "aria-label": ariaLabel = "Breadcrumb",
@@ -40,7 +40,7 @@ function BreadcrumbItem({ className, ...props }: ComponentProps<"li">) {
 function BreadcrumbLink({ children, ...props }: Omit<LinkProps, "size">) {
   return (
     <Link data-slot="breadcrumb-link" size="small" standalone {...props}>
-      <ChevronLeftIcon
+      <AltArrowLeftLinearIcon
         data-slot="breadcrumb-back-icon"
         className={breadcrumbBackIconVariants()}
       />

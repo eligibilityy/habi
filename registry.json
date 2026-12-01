@@ -8,12 +8,11 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "Lets people show and hide sections of a page, like the answers in an FAQ.",
-      "dependencies": [
-        "@base-ui/react",
-        "@heroicons/react",
-        "class-variance-authority"
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json"
       ],
-      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [
         { "path": "registry/habi/ui/accordion.tsx", "type": "registry:ui" },
         {
@@ -27,12 +26,11 @@
       "type": "registry:ui",
       "title": "Appointment picker",
       "description": "Lets people book an appointment by choosing an office, then a date, then a time.",
-      "dependencies": [
-        "@base-ui/react",
-        "@heroicons/react",
-        "class-variance-authority"
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json"
       ],
-      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [
         {
           "path": "registry/habi/ui/appointment-picker.tsx",
@@ -49,9 +47,10 @@
       "type": "registry:ui",
       "title": "Back link",
       "description": "Takes people to the previous step of a form that's split over several pages.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json",
         "https://habi.yiliya.studio/r/link.json"
       ],
       "files": [
@@ -79,9 +78,10 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "Shows where a page sits in a site, with links to the pages above it.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json",
         "https://habi.yiliya.studio/r/link.json"
       ],
       "files": [
@@ -121,13 +121,10 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "Lets people answer yes or no, or pick any number of options from a list.",
-      "dependencies": [
-        "@base-ui/react",
-        "@heroicons/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json",
         "https://habi.yiliya.studio/r/field.json"
       ],
       "files": [
@@ -143,9 +140,10 @@
       "type": "registry:ui",
       "title": "Confirmation panel",
       "description": "Tells people their booking or application went through, with the details on one phone screen.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json",
         "https://habi.yiliya.studio/r/status-icon.json"
       ],
       "files": [
@@ -204,8 +202,11 @@
       "type": "registry:ui",
       "title": "Details",
       "description": "A short link that opens extra help underneath, for help only some people need.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
-      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json"
+      ],
       "files": [
         { "path": "registry/habi/ui/details.tsx", "type": "registry:ui" },
         {
@@ -219,8 +220,11 @@
       "type": "registry:ui",
       "title": "Digital ID card",
       "description": "Shows a person's digital ID on their phone, with a QR code to check it.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
-      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json"
+      ],
       "files": [
         {
           "path": "registry/habi/ui/digital-id-card.tsx",
@@ -270,14 +274,11 @@
       "type": "registry:ui",
       "title": "File input",
       "description": "Lets people upload one file, like a photo of their ID or a scanned certificate.",
-      "dependencies": [
-        "@base-ui/react",
-        "@heroicons/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
         "https://habi.yiliya.studio/r/button.json",
+        "https://habi.yiliya.studio/r/icons.json",
         "https://habi.yiliya.studio/r/link.json",
         "https://habi.yiliya.studio/r/status-icon.json",
         "https://habi.yiliya.studio/r/field.json"
@@ -289,6 +290,13 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "icons",
+      "type": "registry:ui",
+      "description": "Habi's icons: Solar by 480 Design (CC BY 4.0), in the Bold and Linear styles Habi uses.",
+      "registryDependencies": [],
+      "files": [{ "path": "registry/habi/ui/icons.tsx", "type": "registry:ui" }]
     },
     {
       "name": "id-number-input",
@@ -360,12 +368,11 @@
       "type": "registry:ui",
       "title": "Modal",
       "description": "Asks people to make a decision or finish a short task without leaving the page.",
-      "dependencies": [
-        "@base-ui/react",
-        "@heroicons/react",
-        "class-variance-authority"
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json"
       ],
-      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [
         { "path": "registry/habi/ui/modal.tsx", "type": "registry:ui" },
         { "path": "registry/habi/ui/modal.variants.ts", "type": "registry:ui" }
@@ -396,9 +403,10 @@
       "type": "registry:ui",
       "title": "Notification",
       "description": "Tells people what happened after an action, or about something in their records.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json",
         "https://habi.yiliya.studio/r/status-icon.json"
       ],
       "files": [
@@ -414,12 +422,11 @@
       "type": "registry:ui",
       "title": "Official banner",
       "description": "Helps people check that they're on a real Philippine government website.",
-      "dependencies": [
-        "@base-ui/react",
-        "@heroicons/react",
-        "class-variance-authority"
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json"
       ],
-      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [
         {
           "path": "registry/habi/ui/official-banner.tsx",
@@ -552,10 +559,11 @@
       "type": "registry:ui",
       "title": "Requirements checklist",
       "description": "Lists what people need to bring or prepare, and lets them check off what's ready.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
         "https://habi.yiliya.studio/r/checkbox.json",
+        "https://habi.yiliya.studio/r/icons.json",
         "https://habi.yiliya.studio/r/link.json"
       ],
       "files": [
@@ -574,12 +582,11 @@
       "type": "registry:ui",
       "title": "Search",
       "description": "Helps people find a service by typing, with suggestions as they type.",
-      "dependencies": [
-        "@base-ui/react",
-        "@heroicons/react",
-        "class-variance-authority"
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json"
       ],
-      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [
         { "path": "registry/habi/ui/search.tsx", "type": "registry:ui" },
         { "path": "registry/habi/ui/search.variants.ts", "type": "registry:ui" }
@@ -590,14 +597,11 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "Lets people choose one option from a list, like their region or ID type.",
-      "dependencies": [
-        "@base-ui/react",
-        "@heroicons/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
-        "https://habi.yiliya.studio/r/field.json"
+        "https://habi.yiliya.studio/r/field.json",
+        "https://habi.yiliya.studio/r/icons.json"
       ],
       "files": [
         { "path": "registry/habi/ui/select.tsx", "type": "registry:ui" },
@@ -639,8 +643,11 @@
       "type": "registry:ui",
       "title": "Status icon",
       "description": "Shows whether a message is info, a success, a warning or an error.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
-      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json"
+      ],
       "files": [
         { "path": "registry/habi/ui/status-icon.tsx", "type": "registry:ui" },
         {
@@ -654,9 +661,10 @@
       "type": "registry:ui",
       "title": "Status tracker",
       "description": "Shows where an application is, what's happening now, and what comes next.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json",
         "https://habi.yiliya.studio/r/status-icon.json"
       ],
       "files": [
@@ -675,9 +683,10 @@
       "type": "registry:ui",
       "title": "Step indicator",
       "description": "Shows people where they are in an application with several steps, and what's left.",
-      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json",
         "https://habi.yiliya.studio/r/link.json"
       ],
       "files": [
@@ -714,12 +723,11 @@
       "type": "registry:ui",
       "title": "Tag",
       "description": "A filter people can turn on and off, like a service category.",
-      "dependencies": [
-        "@base-ui/react",
-        "@heroicons/react",
-        "class-variance-authority"
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/icons.json"
       ],
-      "registryDependencies": ["https://habi.yiliya.studio/r/utils.json"],
       "files": [
         { "path": "registry/habi/ui/tag.tsx", "type": "registry:ui" },
         { "path": "registry/habi/ui/tag.variants.ts", "type": "registry:ui" }

@@ -6,7 +6,6 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
-import { CheckIcon, ClipboardDocumentIcon } from "@heroicons/react/24/outline";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -30,6 +29,10 @@ import {
   confirmationStatusVariants,
 } from "@/registry/habi/ui/confirmation-panel.variants";
 import { StatusIcon } from "@/registry/habi/ui/status-icon";
+import {
+  CheckCircleLinearIcon,
+  CopyLinearIcon,
+} from "@/registry/habi/ui/icons";
 
 type ConfirmationPanelProps = Omit<
   ComponentProps<"section">,
@@ -128,9 +131,9 @@ function ConfirmationReference({
         }}
       >
         {copied ? (
-          <CheckIcon aria-hidden />
+          <CheckCircleLinearIcon aria-hidden />
         ) : (
-          <ClipboardDocumentIcon aria-hidden />
+          <CopyLinearIcon aria-hidden />
         )}
         {copied ? copiedLabel : copyLabel}
       </button>

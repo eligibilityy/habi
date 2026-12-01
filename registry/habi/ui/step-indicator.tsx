@@ -1,5 +1,4 @@
 import type { ComponentProps, ReactNode } from "react";
-import { CheckIcon } from "@heroicons/react/16/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import { Link, type LinkProps } from "@/registry/habi/ui/link";
@@ -19,6 +18,7 @@ import {
   stepIndicatorStepVariants,
   stepIndicatorVariants,
 } from "@/registry/habi/ui/step-indicator.variants";
+import { CheckBoldIcon } from "@/registry/habi/ui/icons";
 
 type StepIndicatorStep = {
   /** The name of the step, like "Your details". */
@@ -82,7 +82,7 @@ function StepIndicator({
                 aria-hidden
                 className={stepIndicatorMarkerVariants({ state })}
               >
-                {state === "complete" ? <CheckIcon /> : index + 1}
+                {state === "complete" ? <CheckBoldIcon /> : index + 1}
               </span>
               <span className={stepIndicatorLabelVariants({ state })}>
                 {step.label}

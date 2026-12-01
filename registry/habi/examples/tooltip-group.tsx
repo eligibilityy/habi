@@ -1,9 +1,3 @@
-import {
-  ArrowDownTrayIcon,
-  PrinterIcon,
-  ShareIcon,
-} from "@heroicons/react/20/solid";
-
 import { Button } from "@/registry/habi/ui/button";
 import {
   Tooltip,
@@ -11,11 +5,16 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/registry/habi/ui/tooltip";
+import {
+  DownloadMinimalisticLinearIcon,
+  PrinterMinimalisticBoldIcon,
+  ShareBoldIcon,
+} from "@/registry/habi/ui/icons";
 
 const actions = [
-  { label: "Download receipt", Icon: ArrowDownTrayIcon },
-  { label: "Print receipt", Icon: PrinterIcon },
-  { label: "Share receipt", Icon: ShareIcon },
+  { label: "Download receipt", Icon: DownloadMinimalisticLinearIcon },
+  { label: "Print receipt", Icon: PrinterMinimalisticBoldIcon },
+  { label: "Share receipt", Icon: ShareBoldIcon },
 ];
 
 export default function TooltipGroup() {

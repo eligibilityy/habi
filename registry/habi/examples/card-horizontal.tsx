@@ -1,4 +1,3 @@
-import { ClockIcon, GlobeAltIcon } from "@heroicons/react/20/solid";
 import Image from "next/image";
 import NextLink from "next/link";
 
@@ -15,6 +14,7 @@ import {
   CardMetaItem,
   CardTitle,
 } from "@/registry/habi/ui/card";
+import { ClockCircleBoldIcon, GlobalBoldIcon } from "@/registry/habi/ui/icons";
 
 export default function CardHorizontal() {
   return (
@@ -38,11 +38,11 @@ export default function CardHorizontal() {
         </CardHeader>
         <CardMeta>
           <CardMetaItem>
-            <ClockIcon />
+            <ClockCircleBoldIcon />
             About 15 minutes
           </CardMetaItem>
           <CardMetaItem>
-            <GlobeAltIcon />
+            <GlobalBoldIcon />
             Online
           </CardMetaItem>
         </CardMeta>

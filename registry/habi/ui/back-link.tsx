@@ -1,8 +1,7 @@
-import { ChevronLeftIcon } from "@heroicons/react/20/solid";
-
 import { cn } from "@/registry/habi/lib/utils";
 import { backLinkVariants } from "@/registry/habi/ui/back-link.variants";
 import { Link, type LinkProps } from "@/registry/habi/ui/link";
+import { AltArrowLeftLinearIcon } from "@/registry/habi/ui/icons";
 
 type BackLinkProps = Omit<LinkProps, "size" | "standalone">;
 
@@ -15,7 +14,7 @@ function BackLink({ className, children = "Back", ...props }: BackLinkProps) {
       className={cn(backLinkVariants(), className)}
       {...props}
     >
-      <ChevronLeftIcon aria-hidden />
+      <AltArrowLeftLinearIcon aria-hidden />
       {children}
     </Link>
   );

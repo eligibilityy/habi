@@ -11,7 +11,6 @@ import {
 } from "react";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 
 import { cn } from "@/registry/habi/lib/utils";
 import {
@@ -34,6 +33,10 @@ import {
   appointmentTimesSlotsVariants,
   appointmentTimesVariants,
 } from "@/registry/habi/ui/appointment-picker.variants";
+import {
+  AltArrowLeftLinearIcon,
+  AltArrowRightLinearIcon,
+} from "@/registry/habi/ui/icons";
 
 const monthNames = [
   "January",
@@ -259,7 +262,7 @@ function AppointmentCalendar({
           onClick={() => setMonth(monthOf(addMonths(first, -1)))}
           className={appointmentCalendarNavVariants()}
         >
-          <ChevronLeftIcon aria-hidden />
+          <AltArrowLeftLinearIcon aria-hidden />
         </button>
         <button
           type="button"
@@ -268,7 +271,7 @@ function AppointmentCalendar({
           onClick={() => setMonth(monthOf(addMonths(first, 1)))}
           className={appointmentCalendarNavVariants()}
         >
-          <ChevronRightIcon aria-hidden />
+          <AltArrowRightLinearIcon aria-hidden />
         </button>
       </div>
 
