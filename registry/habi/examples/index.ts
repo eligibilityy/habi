@@ -26,6 +26,7 @@ import CheckboxDisabled from "./checkbox-disabled";
 import CheckboxGroup from "./checkbox-group";
 import CheckboxParent from "./checkbox-parent";
 import CheckboxValidation from "./checkbox-validation";
+import CookieBannerDemo from "./cookie-banner-demo";
 import DateInputDemo from "./date-input-demo";
 import DateInputDisabled from "./date-input-disabled";
 import DateInputValidation from "./date-input-validation";
@@ -123,6 +124,7 @@ export const examples: Record<string, ComponentType> = {
   "checkbox-group": CheckboxGroup,
   "checkbox-parent": CheckboxParent,
   "checkbox-validation": CheckboxValidation,
+  "cookie-banner-demo": CookieBannerDemo,
   "date-input-demo": DateInputDemo,
   "date-input-disabled": DateInputDisabled,
   "date-input-validation": DateInputValidation,

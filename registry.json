@@ -117,6 +117,25 @@
       ]
     },
     {
+      "name": "cookie-banner",
+      "type": "registry:ui",
+      "title": "Cookie banner",
+      "description": "Asks people whether they accept analytics cookies, and confirms their choice.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/button.json",
+        "https://habi.yiliya.studio/r/link.json"
+      ],
+      "files": [
+        { "path": "registry/habi/ui/cookie-banner.tsx", "type": "registry:ui" },
+        {
+          "path": "registry/habi/ui/cookie-banner.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",
