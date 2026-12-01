@@ -1,0 +1,185 @@
+---
+title: Digital ID card
+description: Shows a person's digital ID on their phone, with a QR code others can scan to check it.
+---
+
+<ComponentPreview name="digital-id-card-demo" />
+
+## When to use
+
+Use a digital ID card in a wallet-style screen, where people keep an ID issued by your agency on their phone. The front shows their name, photo, ID number and date of birth. Tapping the card turns it over to a QR code that others can scan to check it, even without a connection.
+
+Don't copy the layout, seals or security features of a real government ID. Show the SAMPLE badge in designs, mockups and docs, so a picture of the card can't pass for a real ID.
+
+## Installation
+
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/digital-id-card.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Install the packages this component uses:
+
+```npm
+npm install @heroicons/react class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/digital-id-card.tsx"
+  title="components/ui/digital-id-card.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/digital-id-card.variants.ts"
+  title="components/ui/digital-id-card.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Pass the holder's details and a QR code. Add a `photo` as an image with alt text; without one, the card shows an outline of a person.
+
+```tsx
+import { DigitalIdCard } from "@/components/ui/digital-id-card";
+
+<DigitalIdCard
+  title="Habi Digital ID"
+  surname="DELA CRUZ"
+  givenNames="Juan Santos"
+  idNumber="0000-0000-0000-0000"
+  born="Born 15 March 1990"
+  photo={<img src={photoUrl} alt="Photo of Juan Santos dela Cruz" />}
+  qrCode={<img src={qrCodeUrl} alt="QR code to verify this ID" />}
+  updated="Updated 23 Nov 2026"
+/>;
+```
+
+Tapping anywhere on the card turns it over, and tapping again turns it back. The card keeps track of its side itself. To control it, use `side` and `onSideChange`.
+
+The QR code has to work without a connection, so make it on your server, save it on the phone, and say when it was made in `updated`. The card is 343 × 216px, the width of a phone screen less its margins.
+
+## Content guidelines
+
+- **Write the surname in capitals,** like "DELA CRUZ", and the given names as people write them.
+- **Write the date of birth in full,** like "Born 15 March 1990".
+- **Say when the QR code was made,** so the person checking knows it's current.
+- **Use `sample`** whenever the card isn't a real person's ID.
+
+## Props
+
+`DigitalIdCard` accepts the props of a `section`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "title",
+      type: "string",
+      required: true,
+      description:
+        'The name of the ID, like "Habi Digital ID". Names the card for screen readers.',
+    },
+    {
+      name: "surname",
+      type: "ReactNode",
+      required: true,
+      description: 'The surname of the holder, like "DELA CRUZ".',
+    },
+    {
+      name: "givenNames",
+      type: "ReactNode",
+      required: true,
+      description: 'The given names, like "Juan Santos".',
+    },
+    {
+      name: "idNumber",
+      type: "ReactNode",
+      required: true,
+      description: "The ID number, in a mono font.",
+    },
+    {
+      name: "qrCode",
+      type: "ReactNode",
+      required: true,
+      description: "The QR code, as an img or svg with alt text.",
+    },
+    {
+      name: "born",
+      type: "ReactNode",
+      description: 'The date of birth, like "Born 15 March 1990".',
+    },
+    {
+      name: "photo",
+      type: "ReactNode",
+      default: "An outline of a person",
+      description: "The holder's photo, as an img with alt text.",
+    },
+    {
+      name: "updated",
+      type: "ReactNode",
+      description: 'When the QR code was made, like "Updated 23 Nov 2026".',
+    },
+    {
+      name: "sample",
+      type: "boolean",
+      default: "false",
+      description: "Shows a SAMPLE badge, for designs, mockups and docs.",
+    },
+    {
+      name: "side",
+      type: '"front" | "qr"',
+      description:
+        "The side shown, when you control it. Use with onSideChange.",
+    },
+    {
+      name: "defaultSide",
+      type: '"front" | "qr"',
+      default: '"front"',
+      description: "The side shown at first.",
+    },
+    {
+      name: "onSideChange",
+      type: '(side: "front" | "qr") => void',
+      description: "Runs when people turn the card over.",
+    },
+  ]}
+/>
+
+To translate the card, set `idNumberLabel` ("ID number"), `sampleLabel` ("SAMPLE"), `showQrCodeLabel` ("Tap to show the QR code"), `showDetailsLabel` ("Show the details", for screen readers on the QR side), `verifyTitle` ("Scan to verify") and `verifyDescription`.
+
+## Accessibility
+
+### What Habi handles
+
+- **The card is a region named by its title,** so screen reader users can find it.
+- **One button turns the card over.** It covers the whole card, so people can tap anywhere, and the focus ring goes around the card. Its name says what it does: "Tap to show the QR code", or "Show the details" on the QR side.
+- **Focus stays on the button** when the card turns over.
+- **The ID number is in a mono font,** so characters like 0 and O can't be mixed up.
+
+### What you need to do
+
+- **Give the photo and the QR code alt text.**
+- **Let people make the QR code bigger,** like on its own screen, for scanners that need a larger code.
+
+## Related components
+
+- [Card](/docs/components/card): for other content in a box.
+- [ID number input](/docs/components/id-number-input): for typing an ID number into a form.
+
+## Figma
+
+[Open Digital ID card in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=72-46).
