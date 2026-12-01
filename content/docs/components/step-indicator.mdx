@@ -1,0 +1,178 @@
+---
+title: Step indicator
+description: Shows people where they are in an application with several steps, and how much is left.
+---
+
+<ComponentPreview name="step-indicator-demo" />
+
+## When to use
+
+Use a step indicator in an application with several steps, like booking a passport appointment, so people know how far they've come and what's next.
+
+Use something else when:
+
+- **The form has only one or two steps.** A step indicator adds little; let the page title say where people are.
+- **People can do the tasks in any order.** Use a task list.
+
+## Installation
+
+[Set up Habi](/docs/installation) first, if you haven't already.
+
+<InstallationTabs>
+<InstallationTab value="command">
+
+Add the component with the shadcn CLI. It also adds the Habi parts the component uses.
+
+```npm
+npx shadcn@latest add https://habi.yiliya.studio/r/step-indicator.json
+```
+
+</InstallationTab>
+<InstallationTab value="manual">
+
+Add [Link](/docs/components/link#installation) first, then install the packages this component uses:
+
+```npm
+npm install @heroicons/react class-variance-authority
+```
+
+Add the component:
+
+<ComponentSource
+  src="registry/habi/ui/step-indicator.tsx"
+  title="components/ui/step-indicator.tsx"
+/>
+
+Add its classes, in a file next to it:
+
+<ComponentSource
+  src="registry/habi/ui/step-indicator.variants.ts"
+  title="components/ui/step-indicator.variants.ts"
+/>
+
+</InstallationTab>
+</InstallationTabs>
+
+## Usage
+
+Pass every step in `steps`, in order, and the step people are on in `current`, counting from 1. Steps before it show as completed, and steps after it as not started.
+
+```tsx
+import { StepIndicator } from "@/components/ui/step-indicator";
+
+<StepIndicator
+  current={3}
+  steps={[
+    { label: "Requirements", href: "/apply/requirements" },
+    { label: "Your details", href: "/apply/details" },
+    { label: "Appointment" },
+    { label: "Payment" },
+    { label: "Confirmation" },
+  ]}
+/>;
+```
+
+Give a completed step an `href` so people can go back and review their answers. To use your router's link, pass it as `render`, like `render: <NextLink href="/apply/details" />`. Steps people haven't reached never link.
+
+When the step indicator is at least 768px wide, it names every step, joined by lines. When it's narrower, like on phones, it shows "Step 3 of 5" and the current step's name, with a bar below. It goes by the space it has, not the screen width, so in a narrow column it uses the short layout. The preview above is narrower than 768px, so it shows the short layout.
+
+## Content guidelines
+
+- **Name each step in one or two words,** like "Your details" or "Payment", so every step fits side by side.
+- **Use the same names as the page titles,** so people recognize where they are.
+- **Keep the same steps on every page.** Don't add or remove steps partway through.
+
+## Props
+
+`StepIndicator` accepts the props of a `div`, and these:
+
+<PropsTable
+  rows={[
+    {
+      name: "steps",
+      type: "StepIndicatorStep[]",
+      required: true,
+      description: "Every step in the application, in order.",
+    },
+    {
+      name: "current",
+      type: "number",
+      required: true,
+      description: "The step people are on, counting from 1.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: '"Steps"',
+      description: "Names the list of steps for screen readers.",
+    },
+    {
+      name: "count",
+      type: "ReactNode",
+      default: '"Step 3 of 5"',
+      description:
+        'The count in the short layout. Translate it here, like "Hakbang 3 ng 5".',
+    },
+    {
+      name: "completedLabel",
+      type: "string",
+      default: '"completed"',
+      description: "Read after each completed step's name.",
+    },
+    {
+      name: "upcomingLabel",
+      type: "string",
+      default: '"not started"',
+      description: "Read after each step people haven't reached.",
+    },
+  ]}
+/>
+
+Each step in `steps` takes these:
+
+<PropsTable
+  rows={[
+    {
+      name: "label",
+      type: "ReactNode",
+      required: true,
+      description: 'The name of the step, like "Your details".',
+    },
+    {
+      name: "href",
+      type: "string",
+      description:
+        "Where a completed step links back to, so people can review their answers.",
+    },
+    {
+      name: "render",
+      type: "ReactElement",
+      description:
+        'A router link for a completed step, like `<NextLink href="/apply/details" />`.',
+    },
+  ]}
+/>
+
+## Accessibility
+
+### What Habi handles
+
+- **Steps are read in order, as a list,** so screen readers say how many steps there are.
+- **The current step is marked with `aria-current="step"`,** so screen readers say "current step", not just show it in blue.
+- **Other steps say whether they're done,** like "Requirements (completed)" or "Payment (not started)", so the check marks aren't the only clue.
+- **Completed steps that link back** can be reached with Tab, and show a focus ring and a hover state.
+- **The markers, lines and bar are hidden from screen readers,** since the text already says the same.
+
+### What you need to do
+
+- **Say the step in the page title too,** like "Appointment (step 3 of 5)", for people who don't see the step indicator.
+- **Only link back to steps people have completed,** and keep their answers when they return.
+
+## Related components
+
+- [Back link](/docs/components/back-link): goes back one page in an application.
+- [Summary list](/docs/components/summary-list): shows every answer before people submit.
+
+## Figma
+
+[Open Step indicator in the Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6/Habi--Beta?node-id=65-74).

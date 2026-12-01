@@ -527,6 +527,27 @@
       ]
     },
     {
+      "name": "step-indicator",
+      "type": "registry:ui",
+      "title": "Step indicator",
+      "description": "Shows people where they are in an application with several steps, and how much is left.",
+      "dependencies": ["@heroicons/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://habi.yiliya.studio/r/utils.json",
+        "https://habi.yiliya.studio/r/link.json"
+      ],
+      "files": [
+        {
+          "path": "registry/habi/ui/step-indicator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/habi/ui/step-indicator.variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "summary-list",
       "type": "registry:ui",
       "title": "Summary list",
