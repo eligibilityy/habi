@@ -22,7 +22,8 @@
     "tokens": "node scripts/build-tokens.mjs",
     "registry": "node scripts/build-registry.mjs && shadcn build",
     "precommit": "node scripts/build-registry.mjs && prettier --write . && eslint && echo LINT_OK && next typegen && tsc --noEmit",
-    "screenshots": "node scripts/screenshot-docs.mjs"
+    "screenshots": "node scripts/screenshot-docs.mjs",
+    "test:a11y": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -42,6 +43,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.6",

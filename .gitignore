@@ -33,3 +33,7 @@ notes/
 
 # Agent skills installed with `npx skills` (Habi's own skills live in skills/)
 .agents/
+
+# Playwright
+/test-results/
+/playwright-report/
