@@ -1,6 +1,6 @@
 # @habi-ph/icons
 
-The icons [Habi](https://habi.yiliya.studio)'s components use, as raw SVGs for any framework and as React components.
+The icons used in [Habi](https://habi.yiliya.studio), as SVG files and React components.
 
 Habi is an unofficial design system for Philippine government services. It isn't affiliated with or endorsed by the Government of the Philippines.
 
@@ -16,24 +16,23 @@ import { CheckBoldIcon } from "@habi-ph/icons/react";
 <CheckBoldIcon className="size-5" />;
 ```
 
-React icons are hidden from screen readers. Name the control around them instead.
+The React icons are hidden from screen readers. If a button only has an icon, give the button an `aria-label`.
 
 ## Other frameworks
 
-Import the raw SVG. With Vite:
+Import the SVG file. This example uses Vite:
 
 ```js
 import check from "@habi-ph/icons/svg/check-bold.svg?raw";
 ```
 
-The SVGs have no width or height, so set a size. They use `currentColor`, so they take the color of the text around them. Add `aria-hidden="true"` where the icon is decorative.
+The files don't set a width or height, so you set the size yourself. They use `currentColor`, which makes them the same color as the text around them. Add `aria-hidden="true"` to decorative icons.
 
 ## Which style to use
 
-- **Bold:** check, minus, close and status icons.
-- **Linear:** chevrons, arrows, the magnifier and icons at 24px.
+Habi uses Bold for check, minus, close and status icons, and for most icons at 16px or 20px. It uses Linear for chevrons, arrows, the magnifier, and most icons at 24px or larger.
 
-This package holds only the icons Habi uses. For others, use [Solar](https://www.figma.com/community/file/1166831539721848736), the set they come from. Habi doesn't include brand logos or agency seals.
+This package only has the icons Habi uses. They come from [Solar](https://www.figma.com/community/file/1166831539721848736), so look there if you need another one. Habi doesn't include brand logos or agency seals.
 
 ## License
 
