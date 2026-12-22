@@ -5,7 +5,59 @@ description: Set up your project once, then add the components you need.
 
 Habi's components are React components styled with Tailwind CSS. You add each component's code to your project, with the shadcn CLI or by copying it, so you can read it and change it. This page sets up what every component shares: Habi's typefaces, its styles and the `cn` helper.
 
-You need a React project with **Tailwind CSS v4**. The examples on this site use Next.js.
+The steps work in any React project. Where Next.js and Vite differ, choose yours in the tabs.
+
+## Before you start
+
+You need a React project with **Tailwind CSS v4** and the `@/` import alias.
+
+<FrameworkTabs>
+<FrameworkTab value="nextjs">
+
+A new Next.js project has both when you accept the default options:
+
+```npm
+npx create-next-app@latest my-service
+```
+
+</FrameworkTab>
+<FrameworkTab value="vite">
+
+Create a project, then add Tailwind CSS:
+
+```npm
+npm create vite@latest my-service -- --template react-ts
+```
+
+```npm
+npm install tailwindcss @tailwindcss/vite
+```
+
+Turn on Tailwind CSS and import aliases:
+
+```ts title="vite.config.ts"
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: { tsconfigPaths: true },
+});
+```
+
+Then add the alias to the `compilerOptions` in both `tsconfig.json` and `tsconfig.app.json`. The shadcn CLI reads the first file, and TypeScript reads the second. If `tsconfig.json` has no `compilerOptions`, add it.
+
+```json title="tsconfig.json and tsconfig.app.json"
+{
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  }
+}
+```
+
+</FrameworkTab>
+</FrameworkTabs>
 
 ## 1. Add the typefaces
 
@@ -16,30 +68,62 @@ npm install allo-font @fontsource/jetbrains-mono
 - **`allo-font`** is Allo, Habi's typeface.
 - **`@fontsource/jetbrains-mono`** is JetBrains Mono, for reference numbers and shortcut hints.
 
-Import both stylesheets once, in your root layout:
+Import both stylesheets once, in the file where your app starts:
+
+<FrameworkTabs>
+<FrameworkTab value="nextjs">
 
 ```tsx title="app/layout.tsx"
 import "allo-font/allo.css";
 import "@fontsource/jetbrains-mono/400.css";
 ```
 
+The starter layout also loads the Geist typefaces. Remove them, because Habi doesn't use them.
+
+</FrameworkTab>
+<FrameworkTab value="vite">
+
+```tsx title="src/main.tsx"
+import "allo-font/allo.css";
+import "@fontsource/jetbrains-mono/400.css";
+```
+
+</FrameworkTab>
+</FrameworkTabs>
+
 ## 2. Add Habi's styles
 
 Copy both files next to your global stylesheet:
 
-<ComponentSource src="packages/core/styles/habi.css" title="app/habi.css" />
+<ComponentSource src="packages/core/styles/habi.css" title="habi.css" />
 
 <ComponentSource
   src="packages/core/styles/habi-tokens.css"
-  title="app/habi-tokens.css"
+  title="habi-tokens.css"
 />
 
-Then import `habi.css` right after Tailwind:
+In a new project, replace everything in your global stylesheet with these two lines. The starter styles set their own typeface, colors and dark mode, which override Habi's.
+
+<FrameworkTabs>
+<FrameworkTab value="nextjs">
 
 ```css title="app/globals.css"
 @import "tailwindcss";
 @import "./habi.css";
 ```
+
+</FrameworkTab>
+<FrameworkTab value="vite">
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "./habi.css";
+```
+
+</FrameworkTab>
+</FrameworkTabs>
+
+In an existing project, import `habi.css` right after Tailwind. Then remove your own rules for the page's typeface, text color and background, and any `--font-sans` or `--font-mono` in `@theme`.
 
 This gives you:
 
@@ -55,6 +139,9 @@ This gives you:
 <InstallationTab value="command">
 
 The shadcn CLI adds a component, the Habi parts it uses and the packages they need, in one step. It reads `components.json` to know where to put the files. Add this one at the root of your project:
+
+<FrameworkTabs>
+<FrameworkTab value="nextjs">
 
 ```json title="components.json"
 {
@@ -78,7 +165,35 @@ The shadcn CLI adds a component, the Habi parts it uses and the packages they ne
 }
 ```
 
-If your global stylesheet isn't `app/globals.css`, or your project doesn't use the `@/` alias, change `css` and `aliases` to match.
+</FrameworkTab>
+<FrameworkTab value="vite">
+
+```json title="components.json"
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  }
+}
+```
+
+</FrameworkTab>
+</FrameworkTabs>
+
+If your global stylesheet is somewhere else, or your project uses another alias, change `css` and `aliases` to match.
 
 Don't create this file with `shadcn init`. It also adds shadcn's own colors to your global stylesheet, and those clash with Habi's.
 
@@ -94,6 +209,8 @@ The CLI also adds the `cn` helper and Habi's icons when a component needs them, 
 <InstallationTab value="manual">
 
 Components use the `cn` helper to combine their classes with yours. It knows Habi's text styles and radius roles, like `text-label` and `rounded-control`, so a class you pass replaces the component's own instead of both applying.
+
+If you use Vite, put the `lib` and `components` folders below inside `src`, because that's where `@/` points.
 
 Install the packages it uses:
 
@@ -114,11 +231,11 @@ Add Habi's icons. Most components import them, and the examples use them too:
 
 The icons are [Solar](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep the credit at the top of the file.
 
-Components import each other with the `@/` alias, like `@/components/ui/field` and `@/lib/utils`. New Next.js projects set this up for you. If yours uses another alias or folder, update the imports after you copy a component.
+Components import each other with the `@/` alias, like `@/components/ui/field` and `@/lib/utils`. If yours uses another alias or folder, update the imports after you copy a component.
 
 </InstallationTab>
 </InstallationTabs>
 
 ## Add a component
 
-Each component page has a Command tab with its CLI command, and a Manual tab with the packages and file to copy. Start with [Button](/docs/components/button).
+Each component page has a Command tab with its CLI command, and a Manual tab with the packages to install and the files to copy. Start with [Button](/docs/components/button).
