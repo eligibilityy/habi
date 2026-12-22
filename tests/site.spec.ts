@@ -21,7 +21,12 @@ async function expectNoViolations(page: Page) {
 const open = (page: Page, path: string) =>
   page.goto(path, { waitUntil: "networkidle" });
 
-for (const path of ["/", "/docs", "/docs/components/button"]) {
+for (const path of [
+  "/",
+  "/docs",
+  "/docs/installation",
+  "/docs/components/button",
+]) {
   test(`Site › ${path} has no automated WCAG failures`, async ({ page }) => {
     await open(page, path);
     await expectNoViolations(page);
