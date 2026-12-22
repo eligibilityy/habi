@@ -55,9 +55,8 @@ feat(textarea): add Textarea
 | ---------------------------- | ------------------------------------------------------------------------------------------ |
 | `registry/habi/ui/`          | React components                                                                           |
 | `registry/habi/examples/`    | React examples                                                                             |
-| `packages/core/`             | `@habi-ph/core`: design tokens, styles, and every component's classes                      |
+| `packages/core/`             | `@habi-ph/core`: design tokens, styles, `cn()`, and every component's classes              |
 | `packages/icons/`            | `@habi-ph/icons`: Habi's icons as SVGs and React components                                |
-| `registry/habi/lib/utils.ts` | `cn()` helper                                                                              |
 | `content/docs/`              | Documentation site pages                                                                   |
 | `ROADMAP.md`                 | Which components are built and which are planned                                           |
 | `skills/habi-documentation/` | How to write a docs page. Add it to your own agent with `npx skills add eligibilityy/habi` |
@@ -68,8 +67,8 @@ Some files are generated, don't edit these by hand:
   - Built from `packages/core/tokens/habi.tokens.json` when you run `pnpm tokens`
 - `packages/icons/src/react.tsx` and `packages/icons/NOTICE`
   - Built from the SVGs in `packages/icons/svg/` when you run `pnpm icons`
-- `registry/habi/ui/*.variants.ts` and `registry/habi/ui/icons.tsx`
-  - Copied from `packages/core/src/variants/` and `packages/icons/src/react.tsx` whenever you run `pnpm registry` or `pnpm dev`. Edit the originals, because your changes to the copies are overwritten
+- `registry/habi/ui/*.variants.ts`, `registry/habi/ui/icons.tsx` and `registry/habi/lib/utils.ts`
+  - Copied from `packages/core/src/variants/`, `packages/icons/src/react.tsx` and `packages/core/src/cn.ts` whenever you run `pnpm registry` or `pnpm dev`. Edit the originals, because your changes to the copies are overwritten
 - `registry.json`, `registry/habi/examples/index.ts` and the install commands on docs pages
   - Rebuilt whenever you run `pnpm registry` or `pnpm dev`
 
@@ -79,11 +78,11 @@ Keep these guidelines in mind when creating a new Habi component:
 
 - **Follow the design.** Each component is designed in the [Habi Figma file](https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6) first. If your implementation has to differ from it, say what changed and why in your pull request.
 - **Update the roadmap.** When a component is built, change its status in [`ROADMAP.md`](ROADMAP.md) to Built and link it to its docs page.
-- **Start with React.** Build the React version first. Other frameworks come later.
+- **Start with React.** Build the React version first. For other frameworks, follow [Porting Habi](https://habi.yiliya.studio/docs/porting).
 - **Include all four parts.** Every component needs an implementation in `registry/habi/ui/`, a classes file in `packages/core/src/variants/` (`<component>.variants.ts`), a demo in `registry/habi/examples/` (`<component>-demo.tsx`), and a docs page in `content/docs/components/`.
 - **Use Base UI for behavior.** Rely on [Base UI](https://base-ui.com) for interactive features like focus management and keyboard support.
 - **Follow Habi's styling conventions.** Use Tailwind classes with Habi's tokens, `kind` for variants, and `data-slot` attributes for component parts.
-- **Keep classes in the classes file.** Put every class string in `packages/core/src/variants/<component>.variants.ts`, with one [`cva()`](https://cva.style) export for each part, like `accordionTriggerVariants`. Use variants for anything that changes the classes, rather than conditions in the component. The component file has no class strings of its own, so other frameworks can share the classes file.
+- **Keep classes in the classes file.** Put every class string in `packages/core/src/variants/<component>.variants.ts`, with one [`cva()`](https://cva.style) export for each part, like `accordionTriggerVariants`. Use variants for anything that changes the classes, rather than conditions in the component. The component file has no class strings of its own, so other frameworks can share the classes file. If the classes react to a new `data-*` attribute or CSS variable, add it to the tables in `content/docs/porting.mdx`. `pnpm check:porting` checks them.
 - **Keep accessibility in mind.** Components must support keyboard and screen reader use and meet WCAG 2.2 Level AA.
 
 ## Changing the packages

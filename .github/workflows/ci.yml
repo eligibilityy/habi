@@ -47,5 +47,8 @@ jobs:
           node scripts/build-registry.mjs
           git diff --exit-code registry.json registry/habi content/docs
 
+      - name: Porting page lists every attribute and variable
+        run: pnpm check:porting
+
       - name: Packages build
         run: pnpm build:packages
