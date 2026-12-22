@@ -32,7 +32,7 @@ Read the first two before writing a page. Always finish with the quality checkli
 
 ## Workflow
 
-1. **Inspect.** Read two or three existing pages, the component's source, its `.variants.ts` file, its demos in `registry/habi/examples/`, and its Figma notes. Treat the source as the truth: never invent props, defaults, or accessibility behavior.
+1. **Inspect.** Read two or three existing pages, the component's source, its `.variants.ts` file in `packages/core/src/variants/`, its demos in `registry/habi/examples/`, and its Figma notes. Treat the source as the truth: never invent props, defaults, or accessibility behavior.
 2. **Decide what people need to know.** Who is it for, when is something else better, which options exist, what wording works, what developers must do themselves. Leave out anything a reader wouldn't miss.
 3. **Write** in Habi's page structure. When editing, keep what already works and change only what breaks a rule.
 4. **Check.** Run `node skills/habi-documentation/scripts/check-page.mjs <page>` and fix or justify each finding. Then do the manual review in the [quality checklist](references/quality-checklist.md).
