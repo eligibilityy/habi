@@ -1,4 +1,4 @@
-import tokens from "@/tokens/habi.tokens.json";
+import tokens from "@/packages/core/tokens/habi.tokens.json";
 
 type ColorToken = {
   name: string;

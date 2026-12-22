@@ -20,8 +20,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "tokens": "node scripts/build-tokens.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "build:packages": "pnpm --filter \"./packages/*\" build",
     "registry": "node scripts/build-registry.mjs && shadcn build",
-    "precommit": "node scripts/build-registry.mjs && prettier --write . && eslint && echo LINT_OK && next typegen && tsc --noEmit",
+    "precommit": "node scripts/build-icons.mjs && node scripts/build-registry.mjs && prettier --write . && eslint && echo LINT_OK && next typegen && tsc --noEmit",
     "screenshots": "node scripts/screenshot-docs.mjs",
     "test:a11y": "playwright test"
   },
@@ -43,6 +45,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@changesets/cli": "^3.2.0",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",

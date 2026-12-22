@@ -1,0 +1,10 @@
+/*
+ * Everything a port needs. Import it right after Tailwind:
+ *   @import "tailwindcss";
+ *   @import "@habi-ph/core/styles.css";
+ */
+@import "./fonts.css";
+@import "./habi.css";
+
+/* Tailwind skips node_modules, so point it at the component classes. */
+@source "../dist/variants/*.js";

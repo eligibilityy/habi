@@ -1,0 +1,44 @@
+{
+  "name": "@habi-ph/icons",
+  "version": "0.0.0",
+  "description": "The icons Habi's components use, as raw SVGs and React components.",
+  "license": "MIT AND CC-BY-4.0",
+  "homepage": "https://habi.yiliya.studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eligibilityy/habi.git",
+    "directory": "packages/icons"
+  },
+  "bugs": "https://github.com/eligibilityy/habi/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./svg/*": "./svg/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "svg",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean-dist.mjs && tsc -p .",
+    "prepack": "pnpm build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
