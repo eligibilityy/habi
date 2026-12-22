@@ -2,8 +2,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { format } from "prettier";
 
-const INPUT = "tokens/habi.tokens.json";
-const OUTPUT = "registry/habi/styles/habi-tokens.css";
+const INPUT = "packages/core/tokens/habi.tokens.json";
+const OUTPUT = "packages/core/styles/habi-tokens.css";
 
 const tokens = JSON.parse(await readFile(INPUT, "utf8"));
 

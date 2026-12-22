@@ -31,5 +31,5 @@
     ".next/dev/types/**/*.ts",
     "content/docs/components/link.mdx"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "packages/*/dist"]
 }

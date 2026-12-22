@@ -1,4 +1,7 @@
-// Builds everything that lists Habi's components, from the files themselves:
+// Copies the classes and icons from packages/ into the registry, then builds
+// everything that lists Habi's components, from the files themselves:
+//   - registry/habi/ui/*.variants.ts: copies of packages/core/src/variants/.
+//   - registry/habi/ui/icons.tsx: a copy of packages/icons/src/react.tsx.
 //   - registry/habi/examples/index.ts: every demo, for <ComponentPreview>.
 //   - registry.json: every component, its packages and the Habi parts it
 //     uses, for `shadcn build`.
@@ -13,6 +16,8 @@ import { format } from "prettier";
 
 const EXAMPLES_DIR = "registry/habi/examples";
 const UI_DIR = "registry/habi/ui";
+const VARIANTS_DIR = "packages/core/src/variants";
+const ICONS = "packages/icons/src/react.tsx";
 const UTILS = "registry/habi/lib/utils.ts";
 const DOCS_DIR = "content/docs";
 const COMPONENT_DOCS_DIR = "content/docs/components";
@@ -35,6 +40,43 @@ const itemUrl = (name) =>
 async function writeFormatted(file, source, parser) {
   await writeFile(file, await format(source, { parser, filepath: file }));
 }
+
+// --- Copies from the packages ------------------------------------------------
+
+// The CLI copies these into people's projects, so they stay files in the
+// registry. Edit the originals: this overwrites the copies.
+const variantsFiles = (await readdir(VARIANTS_DIR)).filter((file) =>
+  file.endsWith(".variants.ts"),
+);
+
+const strays = (await readdir(UI_DIR)).filter(
+  (file) => file.endsWith(".variants.ts") && !variantsFiles.includes(file),
+);
+if (strays.length) {
+  throw new Error(
+    `Classes are written in ${VARIANTS_DIR}/, and these are only in ${UI_DIR}/: ${strays.join(", ")}. Move them there, or delete them if their component is gone.`,
+  );
+}
+
+for (const file of variantsFiles) {
+  const source = await readFile(`${VARIANTS_DIR}/${file}`, "utf8");
+  await writeFormatted(
+    `${UI_DIR}/${file}`,
+    source.replace(
+      /from "\.\/([\w-]+\.variants)\.js"/g,
+      `from "@/${UI_DIR}/$1"`,
+    ),
+    "typescript",
+  );
+}
+
+// Components import this copy until @habi-ph/icons is on npm. Importing the
+// package before then would break every install that uses an icon.
+await writeFormatted(
+  `${UI_DIR}/icons.tsx`,
+  await readFile(ICONS, "utf8"),
+  "typescript",
+);
 
 // --- Imports -----------------------------------------------------------------
 

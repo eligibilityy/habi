@@ -1,0 +1,50 @@
+{
+  "name": "@habi-ph/core",
+  "version": "0.0.0",
+  "description": "Habi's design tokens, Tailwind v4 theme, fonts and component classes, for any framework.",
+  "license": "MIT",
+  "homepage": "https://habi.yiliya.studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eligibilityy/habi.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/eligibilityy/habi/issues",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./styles.css": "./styles/styles.css",
+    "./habi.css": "./styles/habi.css",
+    "./habi-tokens.css": "./styles/habi-tokens.css",
+    "./fonts.css": "./styles/fonts.css",
+    "./tokens.json": "./tokens/habi.tokens.json",
+    "./variants/*": {
+      "types": "./dist/variants/*.variants.d.ts",
+      "default": "./dist/variants/*.variants.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "styles",
+    "tokens"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean-dist.mjs && tsc -p .",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "allo-font": "^1.0.3",
+    "class-variance-authority": "^0.7.1"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

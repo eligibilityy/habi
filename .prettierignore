@@ -1,2 +1,5 @@
 pnpm-lock.yaml
 .source
+packages/*/dist
+# Written by `changeset version`
+packages/*/CHANGELOG.md

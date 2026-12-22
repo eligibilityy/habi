@@ -1,0 +1,45 @@
+@habi-ph/icons
+
+The icons listed here come from the Solar icon set by 480 Design:
+https://www.figma.com/community/file/1166831539721848736
+
+They are licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Changes made for Habi: colors replaced with currentColor, sizes removed, and
+React components generated from the SVGs.
+
+- svg/alt-arrow-down-linear.svg (AltArrowDownLinearIcon)
+- svg/alt-arrow-left-linear.svg (AltArrowLeftLinearIcon)
+- svg/alt-arrow-right-linear.svg (AltArrowRightLinearIcon)
+- svg/arrow-right-linear.svg (ArrowRightLinearIcon)
+- svg/bank-bold.svg (BankBoldIcon)
+- svg/banknote-2-bold.svg (Banknote2BoldIcon)
+- svg/calendar-bold.svg (CalendarBoldIcon)
+- svg/check-bold.svg (CheckBoldIcon)
+- svg/check-circle-bold.svg (CheckCircleBoldIcon)
+- svg/check-circle-linear.svg (CheckCircleLinearIcon)
+- svg/clock-circle-bold.svg (ClockCircleBoldIcon)
+- svg/close-bold.svg (CloseBoldIcon)
+- svg/copy-bold.svg (CopyBoldIcon)
+- svg/copy-linear.svg (CopyLinearIcon)
+- svg/danger-circle-bold.svg (DangerCircleBoldIcon)
+- svg/danger-triangle-bold.svg (DangerTriangleBoldIcon)
+- svg/document-text-linear.svg (DocumentTextLinearIcon)
+- svg/download-minimalistic-linear.svg (DownloadMinimalisticLinearIcon)
+- svg/file-check-linear.svg (FileCheckLinearIcon)
+- svg/global-bold.svg (GlobalBoldIcon)
+- svg/info-circle-bold.svg (InfoCircleBoldIcon)
+- svg/magnifier-linear.svg (MagnifierLinearIcon)
+- svg/map-point-bold.svg (MapPointBoldIcon)
+- svg/minus-bold.svg (MinusBoldIcon)
+- svg/printer-minimalistic-bold.svg (PrinterMinimalisticBoldIcon)
+- svg/qr-code-linear.svg (QrCodeLinearIcon)
+- svg/share-bold.svg (ShareBoldIcon)
+- svg/smartphone-2-bold.svg (Smartphone2BoldIcon)
+- svg/trash-bin-minimalistic-bold.svg (TrashBinMinimalisticBoldIcon)
+- svg/upload-minimalistic-linear.svg (UploadMinimalisticLinearIcon)
+- svg/user-id-bold.svg (UserIdBoldIcon)
+- svg/user-rounded-linear.svg (UserRoundedLinearIcon)
+
+Everything else in this package is under the MIT License. See LICENSE.
