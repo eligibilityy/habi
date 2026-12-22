@@ -28,12 +28,12 @@ Import the styles right after Tailwind. They bring the tokens, the fonts and eve
 @import "@habi-ph/core/styles.css";
 ```
 
-| Import                          | What it gives you                                                  |
-| ------------------------------- | ------------------------------------------------------------------ |
-| `@habi-ph/core/variants/<name>` | One component's classes, with a function for each part             |
-| `@habi-ph/core/cn`              | `cn()`, which merges classes without dropping Habi's text styles   |
-| `@habi-ph/core/tokens.json`     | The design tokens as data                                          |
-| `@habi-ph/icons/svg/<name>.svg` | One [icon](/docs/foundations/icons) as a raw SVG, with no size set |
+| Import                          | What it gives you                                                                               |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `@habi-ph/core/variants/<name>` | One component's classes, with a function for each part                                          |
+| `@habi-ph/core/cn`              | `cn()`, which merges classes without dropping Habi's text styles                                |
+| `@habi-ph/core/tokens.json`     | The design tokens as data                                                                       |
+| `@habi-ph/icons/svg/<name>.svg` | One [icon](/docs/foundations/icons) as a raw SVG. Set its size, and hide it from screen readers |
 
 Don't copy or change the classes. Imported classes stay the same as React's when Habi updates.
 
@@ -97,11 +97,11 @@ These are [Base UI](https://base-ui.com)'s names, plus Habi's own `data-dragging
 | `data-popup-open`     | The list is open. Goes on its trigger                           | Select                                                                                                                                                                     |
 | `data-pressed`        | A tag is on                                                     | Tag                                                                                                                                                                        |
 | `data-selected`       | An option or date is selected                                   | Appointment picker, Select                                                                                                                                                 |
-| `data-side`           | Always, on the popup: `top`, `right`, `bottom` or `left`        | Tooltip                                                                                                                                                                    |
+| `data-side`           | Always, on the arrow: `top`, `right`, `bottom` or `left`        | Tooltip                                                                                                                                                                    |
 | `data-slot`           | Always, on every part, with React's names                       | Appointment picker, Breadcrumb, Search                                                                                                                                     |
 | `data-starting-style` | A part is opening, for its first frame only                     | Accordion, Modal, Official banner, Search, Select, Tooltip                                                                                                                 |
 
-To see which element gets an attribute, inspect [React's example](https://habi.yiliya.studio/examples/checkbox-demo) in your browser. Some styles depend on an attribute on a parent or a child.
+To see which element gets an attribute, inspect [React's example](https://habi.yiliya.studio/examples/checkbox-demo) in your browser. Some styles depend on an attribute on a parent or a child. React also sets a few that no class uses, like `data-state` on Step indicator, and you can skip those.
 
 Attributes only change how things look. Set roles and ARIA attributes too.
 
@@ -132,13 +132,14 @@ Don't rely only on the `transitionend` event. It never fires when someone prefer
 - **Keep React's names** for components, parts, props and prop values, like `kind="danger"`. Each component page lists them under **Props**.
 - **Use your framework's own events, slots and binding.** `onCheckedChange` can become `v-model:checked` in Vue or `bind:checked` in Svelte.
 - **Build what "What Habi handles" says.** That list, under **Accessibility** on each component page, is the behavior spec.
+- **Say what differs.** If your framework can't match React somewhere, explain it in your port's README.
 
 ## Check your port
 
-1. **Copy Habi's tests** from [`tests/`](https://github.com/eligibilityy/habi/tree/main/tests), with `playwright.config.ts`. They check WCAG rules, focus rings and keyboard behavior in a browser.
-2. **Show each example on its own page** at `/examples/<name>`, with the same names and text as [React's examples](https://github.com/eligibilityy/habi/tree/main/registry/habi/examples).
-3. **Change `tests/examples.ts`** to list your examples. It reads Habi's folders.
-4. **Run them** with `BASE_URL` set to your site.
+1. **Copy Habi's tests** from [`tests/`](https://github.com/eligibilityy/habi/tree/main/tests), with `playwright.config.ts`. Install `@playwright/test` and `@axe-core/playwright` to run them.
+2. **Show each example on its own page** at `/examples/<name>`, inside a `<main>`. Use the same names, text and ids as [React's examples](https://github.com/eligibilityy/habi/tree/main/registry/habi/examples), because the tests look for them.
+3. **List only what you've built.** Change `tests/examples.ts`, which reads Habi's folders, and skip the tests in `keyboard.spec.ts` for components you don't have yet.
+4. **Run them** with `BASE_URL` set to your site. They open Microsoft Edge unless you set `PLAYWRIGHT_CHANNEL` to `chrome`, or to nothing for Playwright's own Chromium.
 5. **Compare each example with React's by eye.** The tests don't check looks, so a missing attribute can still pass.
 
 Then do each component page's **Check by hand** list.
@@ -160,10 +161,10 @@ Keep the port in your own repo, and say how far along it is:
 
 A port can move in once someone commits to maintaining it. [Open an issue](https://github.com/eligibilityy/habi/issues) first to agree on where it goes. The port has to:
 
-- **Cover every Built component,** or be labelled Partial.
+- **Cover every Built component,** or be labeled Partial.
 - **Import its classes** from `@habi-ph/core`, with none copied or changed.
 - **Pass Habi's tests** on its own example pages.
-- **Have a named maintainer** in `CODEOWNERS`.
+- **Add a named maintainer** to `CODEOWNERS`.
 - **Arrive as a pull request from a fork.**
 
 ## Keep up with Habi
