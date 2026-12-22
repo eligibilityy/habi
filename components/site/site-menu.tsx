@@ -3,13 +3,13 @@
 import { useRef, useState, type ComponentType } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import type { Root } from "fumadocs-core/page-tree";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { DocsNav } from "@/components/site/docs-nav";
 import { HamburgerMenuLinearIcon } from "@/components/site/icons";
-import { iconButton, siteBar, wordmark } from "@/components/site/styles";
-import { appName, figmaUrl, githubUrl } from "@/lib/shared";
+import { iconButton, siteBar } from "@/components/site/styles";
+import { Wordmark } from "@/components/site/wordmark";
+import { figmaUrl, githubUrl } from "@/lib/shared";
 import { cn } from "@/registry/habi/lib/utils";
 import { CloseBoldIcon } from "@/registry/habi/ui/icons";
 
@@ -54,9 +54,7 @@ export function SiteMenu({
         >
           <Dialog.Title className="sr-only">Menu</Dialog.Title>
           <div className={siteBar}>
-            <Link href="/" className={wordmark} onClick={() => setOpen(false)}>
-              {appName}
-            </Link>
+            <Wordmark onClick={() => setOpen(false)} />
             <div className="ms-auto -me-3 flex">
               {Search && (
                 <Dialog.Close

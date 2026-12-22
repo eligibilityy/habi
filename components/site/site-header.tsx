@@ -5,12 +5,12 @@ import type { Root } from "fumadocs-core/page-tree";
 import { useTreeContext } from "fumadocs-ui/contexts/tree";
 import { useHomeLayout } from "fumadocs-ui/layouts/home";
 import { useNotebookLayout } from "fumadocs-ui/layouts/notebook";
-import Link from "next/link";
 
 import { NavLinks } from "@/components/site/nav-links";
 import { SiteMenu } from "@/components/site/site-menu";
-import { iconButton, siteBar, wordmark } from "@/components/site/styles";
-import { appName, figmaUrl, githubUrl } from "@/lib/shared";
+import { iconButton, siteBar } from "@/components/site/styles";
+import { Wordmark } from "@/components/site/wordmark";
+import { figmaUrl, githubUrl } from "@/lib/shared";
 import { cn } from "@/registry/habi/lib/utils";
 
 type SearchTrigger =
@@ -36,20 +36,15 @@ function SiteHeader({ tree, search, className, ...props }: SiteHeaderProps) {
   return (
     <header {...props} className={cn("sticky top-0 z-20", className)}>
       <div className={siteBar}>
-        <Link href="/" className={wordmark}>
-          {appName}
-        </Link>
+        <Wordmark />
         <NavLinks />
-        <div className="ms-auto flex items-center md:gap-6">
+        <div className="ms-auto flex items-center md:gap-4 lg:gap-6">
           {search && (
             <>
-              <search.full
-                hideIfDisabled
-                className="w-40 max-md:hidden lg:w-64"
-              />
+              <search.full hideIfDisabled className="w-48 max-lg:hidden xl:w-64" />
               <search.sm
                 hideIfDisabled
-                className={cn(iconButton, "md:hidden")}
+                className={cn(iconButton, "lg:hidden")}
               />
             </>
           )}
