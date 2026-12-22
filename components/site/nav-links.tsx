@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/registry/habi/lib/utils";
 
-// The sections have no index page, so each links to its first page, and is
+// The sections have no index page, so each links to one of its pages, and is
 // marked current for any page inside it.
 const sections = [
   {
@@ -20,7 +20,7 @@ const sections = [
   },
   {
     text: "Components",
-    href: "/docs/components/accordion",
+    href: "/docs/components/button",
     match: ["/docs/components"],
   },
 ];
@@ -31,7 +31,7 @@ export function NavLinks() {
   return (
     <nav
       aria-label="Sections"
-      className="ms-6 flex items-center gap-5 max-md:hidden"
+      className="ms-8 flex items-center gap-6 max-md:hidden lg:ms-12 lg:gap-8"
     >
       {sections.map(({ text, href, match }) => {
         const current = match.some(
@@ -48,7 +48,7 @@ export function NavLinks() {
             }
             className={cn(
               "rounded-sm text-body-sm text-text-secondary outline-none hover:text-text-primary focus-visible:focus-ring",
-              current && "text-interactive-default",
+              current && "font-semibold text-text-primary",
             )}
           >
             {text}
