@@ -34,6 +34,8 @@ Habi uses Bold for check, minus, close and status icons, and for most icons at 1
 
 This package only has the icons Habi uses. They come from [Solar](https://www.figma.com/community/file/1166831539721848736), so look there if you need another one. Habi doesn't include brand logos or agency seals.
 
+Hand-drawn icons made for Habi are planned. They will replace all the Solar icons.
+
 ## License
 
 The code is [MIT](./LICENSE). The Solar icons are by 480 Design, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so keep the credit if you copy one. [NOTICE](./NOTICE) lists them.
