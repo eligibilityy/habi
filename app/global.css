@@ -100,3 +100,11 @@ html > body[data-scroll-locked] {
   padding: 0.125rem 0.3rem;
   background: var(--layer-accent-01);
 }
+
+/*
+ * The GitHub Light theme's red for keywords has 4.1 to 4.3:1 contrast on the
+ * grey behind code, just under the 4.5:1 WCAG 2.2 AA asks for.
+ */
+.shiki span[style*="--shiki-light:#D73A49" i] {
+  --shiki-light: var(--red-60) !important;
+}
