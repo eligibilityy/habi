@@ -88,7 +88,7 @@ Keep these guidelines in mind when creating a new Habi component:
 
 ## Changing the packages
 
-`packages/core/` and `packages/icons/` are published to npm, so their changes need a changeset:
+`packages/core/` and `packages/icons/` are npm packages. They aren't published yet, but their changes already need a changeset:
 
 1. Run `pnpm changeset` and pick the packages you changed.
 2. Choose the kind of change:

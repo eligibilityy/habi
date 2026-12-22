@@ -55,7 +55,7 @@ Which Habi components are built and which are planned. Built components have a d
 
 ## Icons
 
-[Solar](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The icons live in the repo for now and move into `@habi-ph/icons` later. Some symbols drawn for Habi are still planned.
+[Solar](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The icons live in [`packages/icons/`](packages/icons/), which will be published to npm as `@habi-ph/icons`. Some symbols drawn for Habi are still planned.
 
 [Accordion]: https://habi.yiliya.studio/docs/components/accordion
 [Appointment picker]: https://habi.yiliya.studio/docs/components/appointment-picker

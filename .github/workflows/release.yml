@@ -3,11 +3,17 @@ name: Release
 # Opens a "Version packages" PR from the files in .changeset/. Merging that PR
 # and running this again publishes the packages to npm.
 #
-# It only runs by hand for now. To publish 0.1.0 (#68):
-#   1. Add an NPM_TOKEN secret that can publish to the @habi-ph organisation.
-#   2. Add `push: branches: [main]` below, so merging the PR publishes.
+# npm trusts this workflow directly (https://docs.npmjs.com/trusted-publishers),
+# so there's no npm token to store. npm adds provenance by itself while this
+# repo is public. Renaming this file breaks publishing until each package's
+# settings on npmjs.com name the new file.
 #
-# Keep this repo public: npm only accepts provenance from public repos.
+# It only runs by hand for now. To publish 0.1.0 (#68), on the same day:
+#   1. Publish a placeholder version of each package from a computer. A package
+#      has to exist before it can have a trusted publisher.
+#   2. On npmjs.com, add this workflow as each package's trusted publisher and
+#      allow `npm publish`. npm drops one that isn't used within 2 days.
+#   3. Add `push: branches: [main]` below, so merging the PR publishes.
 
 on:
   workflow_dispatch:
@@ -15,7 +21,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  id-token: write # npm provenance
+  id-token: write # lets npm check that this workflow is publishing
 
 jobs:
   release:
@@ -30,7 +36,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
 
       - run: pnpm install --frozen-lockfile
 
@@ -39,5 +44,3 @@ jobs:
           publish-script: pnpm changeset publish
           pr-title: Version packages
           commit-message: "chore: version packages"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
