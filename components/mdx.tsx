@@ -15,6 +15,7 @@ import {
 } from "@/components/docs/color-tokens";
 import {
   FocusRingDemo,
+  IconGallery,
   MotionScale,
   RadiusScale,
   ShadowScale,
@@ -51,6 +52,7 @@ export function getMDXComponents(components?: MDXComponents) {
     PrimitiveColors,
     SemanticColors,
     FocusRingDemo,
+    IconGallery,
     MotionScale,
     RadiusScale,
     ShadowScale,

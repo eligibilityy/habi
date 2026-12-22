@@ -1,4 +1,5 @@
 import { DocsTable } from "@/components/docs/docs-table";
+import * as icons from "@/registry/habi/ui/icons";
 import {
   getMotion,
   getRadii,
@@ -172,5 +173,20 @@ export function FocusRingDemo() {
         Press Tab to focus me
       </button>
     </div>
+  );
+}
+
+export function IconGallery() {
+  return (
+    <ul className="not-prose my-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(12rem,1fr))]">
+      {Object.entries(icons).map(([name, Icon]) => (
+        <li key={name} className="flex flex-col items-center gap-2 text-center">
+          <Icon className="size-6 text-icon-primary" />
+          <code className="font-mono text-mono-xs break-all text-text-secondary">
+            {name}
+          </code>
+        </li>
+      ))}
+    </ul>
   );
 }

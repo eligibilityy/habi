@@ -1,0 +1,40 @@
+---
+title: Icons
+description: Rounded icons from Solar, in two styles.
+---
+
+Habi's icons come from [Solar](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep the credit wherever you copy them.
+
+## Two styles
+
+| Style  | Use it for                                                      |
+| ------ | --------------------------------------------------------------- |
+| Bold   | Check, minus, close and status icons, and icons beside text     |
+| Linear | Chevrons, arrows, the magnifier, and icons on their own at 24px |
+
+Bold shapes stay clear at 16px and 20px, where thin lines get hard to see.
+
+## Icons Habi uses
+
+These come with Habi. The names are Solar's, plus the style.
+
+<IconGallery />
+
+## In code
+
+Components bring the icons they need. To use one yourself, add the icons file from [Installation](/docs/installation#3-choose-how-to-add-components):
+
+```tsx
+import { CalendarBoldIcon } from "@/components/ui/icons";
+
+<CalendarBoldIcon className="size-5" />;
+```
+
+- **Icons are hidden from screen readers.** Name the control around them, or put text beside them.
+- **Icons take the text color.** Use an icon color like `text-icon-secondary` when it should differ.
+
+## Other icons
+
+Take any icon Habi doesn't have from Solar, in the same two styles, so it matches.
+
+Habi doesn't include brand logos, agency seals or national symbols. Components that need a logo take one from you, so use the official file you're licensed to use.
