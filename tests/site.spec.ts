@@ -46,6 +46,18 @@ for (const path of [
   });
 }
 
+test("Site › choosing Vite switches every set of framework tabs, with no automated WCAG failures", async ({
+  page,
+}) => {
+  await open(page, "/docs/installation");
+  await page.getByRole("tab", { name: "Vite" }).first().click();
+  await expect(
+    page.getByRole("tab", { name: "Next.js", selected: true }),
+  ).toHaveCount(0);
+  await expect(page.getByText("src/main.tsx")).toBeVisible();
+  await expectNoViolations(page);
+});
+
 test("Site › the first Tab stop on the home page skips to the content", async ({
   page,
 }) => {

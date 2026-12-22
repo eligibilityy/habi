@@ -104,19 +104,21 @@ html > body[data-scroll-locked] {
 /*
  * Four of the GitHub Light theme's colors have 3.1 to 4.3:1 contrast on the
  * grey behind code, under the 4.5:1 WCAG 2.2 AA asks for.
+ * Matched by color alone: browsers add a space after the variable's colon
+ * when they draw the code themselves, after a link or tab is pressed.
  */
-.shiki span[style*="--shiki-light:#D73A49" i] {
+.shiki span[style*="#D73A49" i] {
   --shiki-light: var(--red-60) !important;
 }
 
-.shiki span[style*="--shiki-light:#E36209" i] {
+.shiki span[style*="#E36209" i] {
   --shiki-light: var(--gold-70) !important;
 }
 
-.shiki span[style*="--shiki-light:#22863A" i] {
+.shiki span[style*="#22863A" i] {
   --shiki-light: var(--green-70) !important;
 }
 
-.shiki span[style*="--shiki-light:#6A737D" i] {
+.shiki span[style*="#6A737D" i] {
   --shiki-light: var(--neutral-70) !important;
 }
