@@ -41,7 +41,10 @@ function SiteHeader({ tree, search, className, ...props }: SiteHeaderProps) {
         <div className="ms-auto flex items-center md:gap-4 lg:gap-6">
           {search && (
             <>
-              <search.full hideIfDisabled className="w-48 max-lg:hidden xl:w-64" />
+              <search.full
+                hideIfDisabled
+                className="w-48 max-lg:hidden xl:w-64"
+              />
               <search.sm
                 hideIfDisabled
                 className={cn(iconButton, "lg:hidden")}
