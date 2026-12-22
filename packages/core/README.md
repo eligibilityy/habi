@@ -31,14 +31,15 @@ The classes react to state attributes such as `data-checked` and `data-disabled`
 
 ## What's inside
 
-| Import                          | What it is                                                             |
-| ------------------------------- | ---------------------------------------------------------------------- |
-| `@habi-ph/core/styles.css`      | The theme, the fonts and a Tailwind `@source` for every component      |
-| `@habi-ph/core/habi.css`        | The theme only: tokens, the `focus-ring` utility and page defaults     |
-| `@habi-ph/core/fonts.css`       | The fonts only: Allo and JetBrains Mono                                |
-| `@habi-ph/core/habi-tokens.css` | The tokens only, as CSS variables and Tailwind theme values            |
-| `@habi-ph/core/tokens.json`     | The tokens as JSON                                                     |
-| `@habi-ph/core/variants/<name>` | One component's classes, such as `variants/button` or `variants/modal` |
+| Import                          | What it is                                                                        |
+| ------------------------------- | --------------------------------------------------------------------------------- |
+| `@habi-ph/core/styles.css`      | The theme, the fonts and a Tailwind `@source` for every component                 |
+| `@habi-ph/core/habi.css`        | The theme only: tokens, the `focus-ring` utility and page defaults                |
+| `@habi-ph/core/fonts.css`       | The fonts only: Allo and JetBrains Mono                                           |
+| `@habi-ph/core/habi-tokens.css` | The tokens only, as CSS variables and Tailwind theme values                       |
+| `@habi-ph/core/tokens.json`     | The tokens as JSON                                                                |
+| `@habi-ph/core/variants/<name>` | One component's classes, such as `variants/button` or `variants/modal`            |
+| `@habi-ph/core/cn`              | `cn()`, which merges classes without dropping Habi's text styles and radius roles |
 
 `habi-tokens.css` replaces Tailwind's default color palette, so classes like `bg-blue-500` no longer exist.
 
