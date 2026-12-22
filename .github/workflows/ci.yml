@@ -33,9 +33,19 @@ jobs:
       - name: Tokens are up to date
         run: |
           pnpm tokens
-          git diff --exit-code registry/habi/styles/habi-tokens.css
+          git diff --exit-code packages/core/styles/habi-tokens.css
 
+      - name: Icons are up to date
+        run: |
+          pnpm icons
+          git diff --exit-code packages/icons
+
+      # Also fails when a registry copy of the classes or icons differs from
+      # its original in packages/.
       - name: Registry and install lines are up to date
         run: |
           node scripts/build-registry.mjs
-          git diff --exit-code registry.json registry/habi/examples/index.ts content/docs
+          git diff --exit-code registry.json registry/habi content/docs
+
+      - name: Packages build
+        run: pnpm build:packages
