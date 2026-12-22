@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -6,6 +8,13 @@ import { expect, test, type Page } from "@playwright/test";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const phone = { width: 390, height: 844 };
+
+const docs = "content/docs/components";
+const componentTitles = readdirSync(docs)
+  .filter((file) => file.endsWith(".mdx") && file !== "index.mdx")
+  .map((file) => readFileSync(`${docs}/${file}`, "utf8"))
+  .map((source) => source.match(/^title: (.*?)\r?$/m)![1])
+  .sort();
 
 async function expectNoViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page })
@@ -25,6 +34,8 @@ for (const path of [
   "/",
   "/docs",
   "/docs/installation",
+  "/docs/foundations",
+  "/docs/components",
   "/docs/components/button",
 ]) {
   test(`Site › ${path} has no automated WCAG failures`, async ({ page }) => {
@@ -99,6 +110,74 @@ test("Site › the sidebar opens the current page's sections and folds with Ente
   await expect(sidebar.getByRole("link", { name: "Checkbox" })).toBeVisible();
 });
 
+test("Site › the Components page has a card for every component, and says how many there are", async ({
+  page,
+}) => {
+  await open(page, "/docs/components");
+  // Not the headings inside the pictures.
+  const cards = page.getByRole("main").locator("h3:not([inert] *)");
+  expect((await cards.allTextContents()).sort()).toEqual(componentTitles);
+  await expect(page.getByRole("main")).toContainText(
+    `${componentTitles.length} ready-made parts`,
+  );
+
+  await open(page, "/");
+  await expect(page.getByRole("main")).toContainText(
+    `${componentTitles.length} ready-made parts`,
+  );
+});
+
+test("Site › the sidebar's Overview goes to a section's opening page", async ({
+  page,
+}) => {
+  await open(page, "/docs/foundations/color");
+  const sidebar = page.getByRole("complementary").getByRole("navigation");
+  const overview = sidebar.getByRole("link", { name: "Overview" });
+  await overview.click();
+  await expect(page).toHaveURL(/\/docs\/foundations$/);
+  await expect(overview).toHaveAttribute("aria-current", "page");
+});
+
+test("Site › search says which group a page is in, and opens it with Enter", async ({
+  page,
+}) => {
+  await open(page, "/docs");
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("dialog", { name: "Search" });
+  await search.getByRole("combobox", { name: "Search Habi" }).fill("mobile");
+
+  const first = search.getByRole("option").first();
+  await expect(first).toContainText("Mobile number input");
+  await expect(first).toContainText("Made for the Philippines");
+  await expect(first).toHaveAttribute("aria-selected", "true");
+  await expectNoViolations(page);
+
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/docs\/components\/mobile-number-input$/);
+  await expect(search).toHaveCount(0);
+});
+
+test("Site › search finds words inside a page, and says so when there are none", async ({
+  page,
+}) => {
+  await open(page, "/docs");
+  await page.getByRole("button", { name: "Search Habi" }).click();
+  const search = page.getByRole("dialog", { name: "Search" });
+  const field = search.getByRole("combobox", { name: "Search Habi" });
+
+  await field.fill("props");
+  await expect(
+    search.getByRole("option", { name: "Props Accordion" }),
+  ).toBeVisible();
+
+  await field.fill("zzzz");
+  await expect(search.getByRole("status")).toContainText(["No results for"]);
+
+  await page.keyboard.press("Escape");
+  await expect(search).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Search Habi" })).toBeFocused();
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: phone });
 
@@ -136,8 +215,29 @@ test.describe("on a phone", () => {
     await open(page, "/docs/components/button");
     await page.getByRole("button", { name: "Menu", exact: true }).click();
     const menu = page.getByRole("dialog", { name: "Menu" });
-    await menu.getByRole("button", { name: "Open Search" }).click();
+    await menu.getByRole("button", { name: "Search Habi" }).click();
     await expect(menu).toHaveCount(0);
     await expect(page.getByRole("dialog").getByRole("combobox")).toBeFocused();
+  });
+
+  test("Site › search fills the screen and closes with Cancel", async ({
+    page,
+  }) => {
+    await open(page, "/docs/components");
+    await page.getByRole("button", { name: "Search Habi" }).click();
+    const search = page.getByRole("dialog", { name: "Search" });
+    await search.getByRole("combobox").fill("mobile");
+    await expect(search.getByRole("option").first()).toBeVisible();
+    const box = await search.boundingBox();
+    expect(Math.round(box!.height)).toBe(phone.height);
+    // Desktop browsers keep room for the page's scrollbar.
+    expect(box!.width).toBeGreaterThan(phone.width - 20);
+    await expectNoViolations(page);
+
+    await search.getByRole("button", { name: "Cancel" }).click();
+    await expect(search).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Search Habi" }),
+    ).toBeFocused();
   });
 });
