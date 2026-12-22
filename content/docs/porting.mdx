@@ -3,43 +3,43 @@ title: Porting Habi
 description: Build Habi's components in Vue, Svelte, Solid or another component framework.
 ---
 
-Every framework can share Habi's tokens, fonts, icons and classes. A port adds the part that differs: markup, state, keyboard behavior and focus.
+Habi's components are written in React, but the tokens, fonts, icons and Tailwind classes work in any component framework. To port a component, you write its markup, state, keyboard behavior and focus handling, then add Habi's classes to it.
 
-The classes react to attributes, like `data-checked`. Put the right attributes on the right elements, and your component looks like React's, which is the reference version.
+The classes style a component based on attributes like `data-checked`. When your component sets the same attributes as the React version, it looks the same.
 
 <Callout type="info" title="Not on npm yet">
-  `@habi-ph/core` and `@habi-ph/icons` aren't published yet. Until then, clone
+  `@habi-ph/core` and `@habi-ph/icons` aren't published yet. For now, clone
   [Habi](https://github.com/eligibilityy/habi), run `pnpm install`, then `pnpm
   --filter "./packages/*" pack`. Install the two `.tgz` files it makes.
 </Callout>
 
 ## Set up
 
-You need **Tailwind CSS v4** and a component framework. Server templates and Astro aren't covered yet.
+You need **Tailwind CSS v4** and a component framework. This guide doesn't cover server templates or Astro.
 
 ```npm
 npm install @habi-ph/core @habi-ph/icons
 ```
 
-Import the styles right after Tailwind. They bring the tokens, the fonts and every component's classes:
+Import Habi's stylesheet right after Tailwind. It includes the tokens, the fonts and the classes for every component:
 
 ```css
 @import "tailwindcss";
 @import "@habi-ph/core/styles.css";
 ```
 
-| Import                          | What it gives you                                                                               |
-| ------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `@habi-ph/core/variants/<name>` | One component's classes, with a function for each part                                          |
-| `@habi-ph/core/cn`              | `cn()`, which merges classes without dropping Habi's text styles                                |
-| `@habi-ph/core/tokens.json`     | The design tokens as data                                                                       |
-| `@habi-ph/icons/svg/<name>.svg` | One [icon](/docs/foundations/icons) as a raw SVG. Set its size, and hide it from screen readers |
+| Import                          | What it is                                                                                           |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `@habi-ph/core/variants/<name>` | The classes for one component, with a function for each part                                         |
+| `@habi-ph/core/cn`              | A function that merges classes and keeps Habi's text styles                                          |
+| `@habi-ph/core/tokens.json`     | The design tokens as JSON                                                                            |
+| `@habi-ph/icons/svg/<name>.svg` | One [icon](/docs/foundations/icons) as an SVG file. You set its size and hide it from screen readers |
 
-Don't copy or change the classes. Imported classes stay the same as React's when Habi updates.
+Import the classes instead of copying them, so your port gets Habi's style changes when you update the package.
 
 ## Example: Checkbox in Vue
 
-This uses [Reka UI](https://reka-ui.com) for behavior. Reka UI sets `data-disabled` itself, but writes `data-state="checked"` where Habi expects `data-checked`, so the component adds two attributes:
+This checkbox uses [Reka UI](https://reka-ui.com) for its behavior. Reka UI already sets `data-disabled`. It sets `data-state="checked"` instead of the `data-checked` that Habi's classes look for, so the component adds `data-checked` and `data-indeterminate` itself:
 
 ```vue title="Checkbox.vue"
 <script setup>
@@ -72,105 +72,104 @@ const checked = defineModel("checked", { default: false });
 </template>
 ```
 
-Put it inside a `<label>`. The hover styles depend on one, and pressing the text then checks the box.
+Put the checkbox inside a `<label>`. People can then press the text to check it, and the hover styles only work inside one.
 
 ## State attributes
 
-These are [Base UI](https://base-ui.com)'s names, plus Habi's own `data-dragging`, `data-layout`, `data-over-limit` and `data-slot`. Set the same ones, even if your library uses others.
+Most of these names come from [Base UI](https://base-ui.com), which the React components use. Habi adds `data-dragging`, `data-layout`, `data-over-limit` and `data-slot`. If your library uses different names, set these as well.
 
-**Leave an attribute out when it's false.** `data-disabled="false"` still looks disabled, because Tailwind only checks that the attribute is there. In most frameworks, set it to `undefined`.
+When a state is false, remove the attribute. A component with `data-disabled="false"` still looks disabled, because Tailwind only checks whether the attribute exists. In most frameworks you can remove an attribute by setting it to `undefined`.
 
-| Attribute             | Set it when                                                     | Used by                                                                                                                                                                    |
-| --------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `data-checked`        | A checkbox or radio is checked. Leave it out when indeterminate | Appointment picker, Checkbox, Payment method picker, Radio group                                                                                                           |
-| `data-disabled`       | The control is disabled. Also on its label or legend            | Appointment picker, Button, Checkbox, Field, Mobile number input, OTP input, Password input, Payment method picker, Radio group, Search, Select, Tag, Text input, Textarea |
-| `data-dragging`       | A file is over the drop zone                                    | File input                                                                                                                                                                 |
-| `data-ending-style`   | A part is closing                                               | Accordion, Modal, Official banner, Search, Select, Tooltip                                                                                                                 |
-| `data-highlighted`    | An option has keyboard or pointer focus                         | Search, Select                                                                                                                                                             |
-| `data-indeterminate`  | A checkbox is partly checked                                    | Checkbox                                                                                                                                                                   |
-| `data-instant`        | A tooltip opens or closes without its transition                | Tooltip                                                                                                                                                                    |
-| `data-invalid`        | The value has an error                                          | Checkbox, File input, Mobile number input, OTP input, Password input, Radio group, Search, Select, Text input, Textarea                                                    |
-| `data-layout`         | Always, on the card: `vertical` or `horizontal`                 | Card                                                                                                                                                                       |
-| `data-over-limit`     | The text is longer than the limit                               | Textarea                                                                                                                                                                   |
-| `data-panel-open`     | The panel is open. Goes on its trigger                          | Accordion, Official banner                                                                                                                                                 |
-| `data-placeholder`    | Nothing is selected, so the placeholder shows                   | Select                                                                                                                                                                     |
-| `data-popup-open`     | The list is open. Goes on its trigger                           | Select                                                                                                                                                                     |
-| `data-pressed`        | A tag is on                                                     | Tag                                                                                                                                                                        |
-| `data-selected`       | An option or date is selected                                   | Appointment picker, Select                                                                                                                                                 |
-| `data-side`           | Always, on the arrow: `top`, `right`, `bottom` or `left`        | Tooltip                                                                                                                                                                    |
-| `data-slot`           | Always, on every part, with React's names                       | Appointment picker, Breadcrumb, Search                                                                                                                                     |
-| `data-starting-style` | A part is opening, for its first frame only                     | Accordion, Modal, Official banner, Search, Select, Tooltip                                                                                                                 |
+| Attribute             | Set it when                                                               | Used by                                                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data-checked`        | A checkbox or radio is checked, but not when it's indeterminate           | Appointment picker, Checkbox, Payment method picker, Radio group                                                                                                           |
+| `data-disabled`       | The control is disabled. Set it on the control and on its label or legend | Appointment picker, Button, Checkbox, Field, Mobile number input, OTP input, Password input, Payment method picker, Radio group, Search, Select, Tag, Text input, Textarea |
+| `data-dragging`       | A file is over the drop zone                                              | File input                                                                                                                                                                 |
+| `data-ending-style`   | A part is closing                                                         | Accordion, Modal, Official banner, Search, Select, Tooltip                                                                                                                 |
+| `data-highlighted`    | An option has keyboard or pointer focus                                   | Search, Select                                                                                                                                                             |
+| `data-indeterminate`  | A checkbox is partly checked                                              | Checkbox                                                                                                                                                                   |
+| `data-instant`        | A tooltip opens or closes without its transition                          | Tooltip                                                                                                                                                                    |
+| `data-invalid`        | The value has an error                                                    | Checkbox, File input, Mobile number input, OTP input, Password input, Radio group, Search, Select, Text input, Textarea                                                    |
+| `data-layout`         | Always. Set it on the card to `vertical` or `horizontal`                  | Card                                                                                                                                                                       |
+| `data-over-limit`     | The text is longer than the limit                                         | Textarea                                                                                                                                                                   |
+| `data-panel-open`     | The panel is open. Set it on the button that opens the panel              | Accordion, Official banner                                                                                                                                                 |
+| `data-placeholder`    | Nothing is selected and the placeholder is showing                        | Select                                                                                                                                                                     |
+| `data-popup-open`     | The list is open. Set it on the button that opens the list                | Select                                                                                                                                                                     |
+| `data-pressed`        | A tag is on                                                               | Tag                                                                                                                                                                        |
+| `data-selected`       | An option or date is selected                                             | Appointment picker, Select                                                                                                                                                 |
+| `data-side`           | Always. Set it on the arrow to `top`, `right`, `bottom` or `left`         | Tooltip                                                                                                                                                                    |
+| `data-slot`           | Always. Set it on every part to the same name as in React                 | Appointment picker, Breadcrumb, Search                                                                                                                                     |
+| `data-starting-style` | A part is opening. Remove it after the first frame                        | Accordion, Modal, Official banner, Search, Select, Tooltip                                                                                                                 |
 
-To see which element gets an attribute, inspect [React's example](https://habi.yiliya.studio/examples/checkbox-demo) in your browser. Some styles depend on an attribute on a parent or a child. React also sets a few that no class uses, like `data-state` on Step indicator, and you can skip those.
+To find out which element an attribute belongs on, inspect a React example in your browser, such as the [Checkbox](https://habi.yiliya.studio/examples/checkbox-demo). Some styles check for an attribute on a parent or a child element. The React components also set a few attributes that no class uses, like `data-state` on Step indicator. You don't need those.
 
-Attributes only change how things look. Set roles and ARIA attributes too.
+These attributes are only for styling. Screen readers ignore them, so your component also needs the right roles and ARIA attributes.
 
 ## CSS variables
 
-Set these on the part that opens, or on an element around it:
+Set these on the part that opens or on one of its parents:
 
-| Variable                     | What it holds                                 | Used by         |
-| ---------------------------- | --------------------------------------------- | --------------- |
-| `--accordion-panel-height`   | The height of the panel's content             | Accordion       |
-| `--anchor-width`             | The width of the control that opened the list | Search, Select  |
-| `--available-height`         | The space between the control and screen edge | Search, Select  |
-| `--available-width`          | The width the list can use                    | Search          |
-| `--collapsible-panel-height` | The height of the panel's content             | Official banner |
-| `--transform-origin`         | The point the popup grows from                | Tooltip         |
+| Variable                     | What it holds                                            | Used by         |
+| ---------------------------- | -------------------------------------------------------- | --------------- |
+| `--accordion-panel-height`   | The height of the panel's content                        | Accordion       |
+| `--anchor-width`             | The width of the control that opened the list            | Search, Select  |
+| `--available-height`         | The space between the control and the edge of the screen | Search, Select  |
+| `--available-width`          | The width the list can use                               | Search          |
+| `--collapsible-panel-height` | The height of the panel's content                        | Official banner |
+| `--transform-origin`         | The point the popup scales from                          | Tooltip         |
 
 ## Opening and closing
 
-Habi uses CSS transitions, not animations. Check that your library waits for transitions, or closing parts disappear at once.
+Panels, modals and popups open and close with CSS transitions. Some libraries only wait for CSS animations before they remove an element. With those, the closing transition never shows.
 
-1. **To open:** add the part with `data-starting-style`, then remove the attribute on the next frame.
-2. **To close:** add `data-ending-style`, wait for the transition to finish, then remove the part.
+To open a part, add it to the page with `data-starting-style` and remove the attribute on the next frame. To close it, add `data-ending-style`, wait for the transition to finish, then remove the part from the page.
 
-Don't rely only on the `transitionend` event. It never fires when someone prefers reduced motion, and the part would stay open.
+The `transitionend` event doesn't fire for people who prefer reduced motion, because Habi turns the transitions off for them. If your code waits for that event, make sure the part still closes without it.
 
 ## Names and behavior
 
-- **Keep React's names** for components, parts, props and prop values, like `kind="danger"`. Each component page lists them under **Props**.
-- **Use your framework's own events, slots and binding.** `onCheckedChange` can become `v-model:checked` in Vue or `bind:checked` in Svelte.
-- **Build what "What Habi handles" says.** That list, under **Accessibility** on each component page, is the behavior spec.
-- **Say what differs.** If your framework can't match React somewhere, explain it in your port's README.
+Use the same names as React for components, parts, props and prop values, like `kind="danger"`. Each component page lists them under **Props**. Events, slots and binding can follow your framework, so `onCheckedChange` can become `v-model:checked` in Vue or `bind:checked` in Svelte.
+
+For behavior, follow the **What Habi handles** list in each component page's **Accessibility** section. If your framework can't do something the same way, explain the difference in your README.
 
 ## Check your port
 
-1. **Copy Habi's tests** from [`tests/`](https://github.com/eligibilityy/habi/tree/main/tests), with `playwright.config.ts`. Install `@playwright/test` and `@axe-core/playwright` to run them.
-2. **Show each example on its own page** at `/examples/<name>`, inside a `<main>`. Use the same names, text and ids as [React's examples](https://github.com/eligibilityy/habi/tree/main/registry/habi/examples), because the tests look for them.
-3. **List only what you've built.** Change `tests/examples.ts`, which reads Habi's folders, and skip the tests in `keyboard.spec.ts` for components you don't have yet.
-4. **Run them** with `BASE_URL` set to your site. They open Microsoft Edge unless you set `PLAYWRIGHT_CHANNEL` to `chrome`, or to nothing for Playwright's own Chromium.
-5. **Compare each example with React's by eye.** The tests don't check looks, so a missing attribute can still pass.
+You can run Habi's own accessibility and keyboard tests on your port:
 
-Then do each component page's **Check by hand** list.
+1. Copy [`tests/`](https://github.com/eligibilityy/habi/tree/main/tests) and `playwright.config.ts`, and install `@playwright/test` and `@axe-core/playwright`.
+2. Make a page for each example at `/examples/<name>`, with the example inside a `<main>`. The tests look for the same names, text and ids as the [React examples](https://github.com/eligibilityy/habi/tree/main/registry/habi/examples).
+3. Edit `tests/examples.ts` so it lists your examples. It reads Habi's folders by default. In `keyboard.spec.ts`, skip the tests for components you haven't built.
+4. Set `BASE_URL` to your site's address and run the tests. They use Microsoft Edge. To use Chrome, set `PLAYWRIGHT_CHANNEL` to `chrome`. To use Playwright's Chromium, set it to an empty value.
+
+The tests don't compare how components look, so a port with a missing attribute can still pass. Open each example next to the React version and compare them yourself. Each component page also has a **Check by hand** list for things the tests can't cover.
 
 ## Where to start
 
-Start with components that need no headless library: Badge, Card, Inset text, Notification, Phase banner and Warning text. Leave Modal, Select and Search for last, because they need focus handling and closing transitions.
+Badge, Card, Inset text, Notification, Phase banner and Warning text are good first components, because they don't need a headless library. Modal, Select and Search are the hardest. They need focus handling and closing transitions.
 
-Say how far along your port is, so people know what to expect:
+In your README, give your port one of these statuses:
 
 | Status       | Meaning                                                                                                           |
 | ------------ | ----------------------------------------------------------------------------------------------------------------- |
-| Planned      | Nothing to use yet                                                                                                |
+| Planned      | There's nothing to use yet                                                                                        |
 | Experimental | Components may still change                                                                                       |
 | Partial      | Some components are ready                                                                                         |
 | Available    | Every component marked Built on the [roadmap](https://github.com/eligibilityy/habi/blob/main/ROADMAP.md) is ready |
 
 ## Get your port listed
 
-Ports live in their authors' own repos, so the people who know the framework look after them. Habi lists them here. There are none yet.
+Each port lives in its author's own repo, and this page will list the ones people can use. There aren't any yet.
 
-To add yours, [open an issue](https://github.com/eligibilityy/habi/issues) with its repo, framework, maintainer, status and the `@habi-ph/core` version it uses. The port has to:
+To add yours, [open an issue](https://github.com/eligibilityy/habi/issues) with a link to the repo, the framework, the maintainer, the status and the `@habi-ph/core` version it uses. A listed port:
 
-- **Import its classes** from `@habi-ph/core`, with none copied or changed.
-- **Pass Habi's tests** for the components it has, with a link to a public run.
-- **Name a maintainer** who answers issues.
-- **Call itself a community port,** so nobody takes it for part of Habi.
-- **Use its own npm name.** `@habi-ph` is only for Habi's packages.
+- imports its classes from `@habi-ph/core` without copying or changing them
+- passes Habi's tests for the components it has, with a link to a public test run
+- has a maintainer who answers issues
+- describes itself as a community port, because it isn't part of Habi
+- is published under its own npm name, since `@habi-ph` is only for Habi's packages
 
-A port comes off the list when nobody maintains it anymore.
+Ports that nobody maintains are removed from the list.
 
-## Keep up with Habi
+## Updating Habi
 
-While Habi is at 0.x, a minor version can rename or remove an attribute, a class function, a token or an icon. Read its release notes before you update. Patch versions only change how things look.
+While Habi is at 0.x, a minor version can rename or remove an attribute, a class function, a token or an icon. Read the release notes before you update. Patch versions only change styles.

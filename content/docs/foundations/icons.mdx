@@ -1,28 +1,28 @@
 ---
 title: Icons
-description: Rounded icons from Solar, in two styles.
+description: The icons Habi uses, and when to use each style.
 ---
 
-Habi's icons come from [Solar](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep the credit wherever you copy them.
+Habi's icons come from [Solar](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). If you copy an icon, keep the credit with it.
 
-## Two styles
+## Bold and Linear
 
 | Style  | Use it for                                                           |
 | ------ | -------------------------------------------------------------------- |
 | Bold   | Check, minus, close and status icons, and most icons at 16px or 20px |
 | Linear | Chevrons, arrows, the magnifier, and most icons at 24px or larger    |
 
-Bold shapes stay clear at 16px and 20px, where thin lines get hard to see. Confirmation panel and Requirements checklist are exceptions: they use Linear at 20px.
+Thin lines are hard to see at 16px and 20px, so most small icons are Bold. Confirmation panel and Requirements checklist are the exceptions. They use Linear icons at 20px.
 
 ## Icons Habi uses
 
-These come with Habi. The names are Solar's, plus the style.
+Each name is the icon's name in Solar, followed by its style.
 
 <IconGallery />
 
 ## In code
 
-Components bring the icons they need. To use one yourself, add the icons file from [Installation](/docs/installation#3-choose-how-to-add-components):
+Habi's components already include their icons. To use an icon in your own code, add the icons file from [Installation](/docs/installation#3-choose-how-to-add-components):
 
 ```tsx
 import { CalendarBoldIcon } from "@/components/ui/icons";
@@ -30,11 +30,12 @@ import { CalendarBoldIcon } from "@/components/ui/icons";
 <CalendarBoldIcon className="size-5" />;
 ```
 
-- **Icons are hidden from screen readers.** Name the control around them, or put text beside them.
-- **Icons take the text color.** Use an icon color like `text-icon-secondary` when it should differ.
+Icons are hidden from screen readers. If a button only has an icon, give the button an `aria-label`.
+
+An icon is the same color as the text around it. To change that, add an icon color like `text-icon-secondary`.
 
 ## Other icons
 
-Take any icon Habi doesn't have from Solar, in the same two styles, so it matches.
+If you need an icon that isn't here, get it from Solar in Bold or Linear.
 
-Habi doesn't include brand logos, agency seals or national symbols. Components that need a logo take one from you, so use the official file you're licensed to use.
+Habi doesn't include brand logos, agency seals or national symbols. If a component needs a logo, you add it yourself. Use the official file, and check that you're allowed to use it.
