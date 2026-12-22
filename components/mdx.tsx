@@ -35,6 +35,7 @@ import {
 } from "@/components/docs/installation-tabs";
 import { DocsTable } from "@/components/docs/docs-table";
 import { PropsTable } from "@/components/docs/props-table";
+import { PageCards } from "@/components/site/page-cards";
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -66,6 +67,7 @@ export function getMDXComponents(components?: MDXComponents) {
     FrameworkTabs,
     InstallationTab,
     InstallationTabs,
+    PageCards,
     PropsTable,
     ...components,
   } satisfies MDXComponents;

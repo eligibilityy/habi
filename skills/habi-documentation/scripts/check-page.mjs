@@ -72,7 +72,7 @@ const dir = "content/docs/components";
 const targets = files.length
   ? files
   : readdirSync(dir)
-      .filter((f) => f.endsWith(".mdx"))
+      .filter((f) => f.endsWith(".mdx") && f !== "index.mdx")
       .map((f) => join(dir, f));
 
 const words = (s) => (s.match(/[\p{L}\p{N}₱'’.-]+/gu) ?? []).length;

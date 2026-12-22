@@ -96,7 +96,7 @@ export default function HomePage() {
                 Get started
               </NextLink>
               <NextLink
-                href="/docs/components/button"
+                href="/docs/components"
                 className={buttonVariants({ kind: "tertiary" })}
               >
                 Browse components
@@ -131,9 +131,10 @@ export default function HomePage() {
           <div className="grid gap-6 max-lg:gap-0 max-lg:border-t max-lg:border-border-subtle-01 lg:grid-cols-3">
             <PictureCard
               large
+              list
               title="Foundations"
               description="Color, type, spacing, icons and motion."
-              href="/docs/foundations/color"
+              href="/docs/foundations"
               pictureClassName="gap-10"
             >
               <span className="text-[5.5rem] leading-none font-bold tracking-[-0.03em] text-text-primary">
@@ -150,9 +151,10 @@ export default function HomePage() {
             </PictureCard>
             <PictureCard
               large
+              list
               title="Components"
               description="44 ready-made parts, each with guidance and code."
-              href="/docs/components/button"
+              href="/docs/components"
             >
               <span className="grid grid-cols-[auto_auto] items-center justify-items-start gap-x-5 gap-y-5">
                 <Button>Continue</Button>
@@ -167,6 +169,7 @@ export default function HomePage() {
             </PictureCard>
             <PictureCard
               large
+              list
               title="Accessibility"
               description="What Habi handles, and what’s left for you to do."
               href="/docs/accessibility"

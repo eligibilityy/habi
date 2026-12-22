@@ -16,12 +16,12 @@ const row =
   "flex min-h-9 w-full items-center gap-2 rounded-control py-1.5 pe-3 text-start text-body-sm text-text-secondary outline-none hover:bg-background-hover hover:text-text-primary focus-visible:focus-ring max-md:min-h-12 max-md:text-body-md max-md:text-text-primary";
 
 /**
- * Each level is 16px further in. In the sidebar, pages also clear the arrow of
- * the section above them. The phone menu has its arrows on the right instead.
+ * Each level is 16px further in. In the sidebar, pages also line up with the
+ * names of the sections beside them, after the arrow. The phone menu has its arrows on the right instead.
  */
 const indent = (depth: number) => ({ "--depth": depth }) as CSSProperties;
 const indented = "ps-[calc(0.75rem+var(--depth)*1rem)]";
-const indentedPage = "md:ps-[calc(1.75rem+var(--depth)*1rem)]";
+const indentedPage = "md:ps-[calc(2.25rem+var(--depth)*1rem)]";
 
 const topLevel = "text-text-primary max-md:font-semibold";
 
@@ -88,7 +88,14 @@ function Section({ folder, depth }: { folder: Folder; depth: number }) {
       </Collapsible.Trigger>
       {/* Folded pages stay findable with the browser's own search. */}
       <Collapsible.Panel hiddenUntilFound>
-        <NodeList nodes={folder.children} depth={depth + 1} />
+        <NodeList
+          nodes={
+            folder.index
+              ? [{ ...folder.index, name: "Overview" }, ...folder.children]
+              : folder.children
+          }
+          depth={depth + 1}
+        />
       </Collapsible.Panel>
     </Collapsible.Root>
   );

@@ -43,26 +43,13 @@ html > body[data-scroll-locked] {
  * Fumadocs' utility classes.
  */
 :is(#nd-sidebar, #nd-subnav, #nd-toc)
-  :is(.rounded-md, .rounded-lg, .rounded-xl),
-:is([data-search], [data-search-full]) {
+  :is(.rounded-md, .rounded-lg, .rounded-xl) {
   border-radius: var(--radius-control);
-}
-
-:is([data-search], [data-search-full]) kbd {
-  border-radius: var(--radius-sm);
 }
 
 #nd-sidebar.rounded-xl,
 [data-sidebar-panel] {
   border-radius: var(--radius-overlay);
-}
-
-#fd-search-dialog-content {
-  border-radius: var(--radius-card);
-}
-
-#fd-search-dialog-content .rounded-lg {
-  border-radius: var(--radius-sm);
 }
 
 /*
@@ -91,6 +78,34 @@ html > body[data-scroll-locked] {
   font-size: 1.125rem;
   line-height: 1.75rem;
   letter-spacing: -0.01em;
+}
+
+/* The opening pages have larger group headings, and a line under each. */
+#nd-page[data-full="true"] .prose {
+  margin-top: 1.75rem;
+}
+
+#nd-page[data-full="true"] .prose > h2 {
+  margin-block: 3.5rem 0.25rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+}
+
+#nd-page[data-full="true"] .prose > h2:first-child {
+  margin-top: 1.25rem;
+}
+
+#nd-page[data-full="true"] .prose > h2 + p {
+  margin-block: 0 1.5rem;
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+}
+
+@media (width < 48rem) {
+  #nd-page[data-full="true"] .prose > h2 + p {
+    display: none;
+  }
 }
 
 /* Inline code: a grey fill, no border. */

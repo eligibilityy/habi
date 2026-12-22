@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState, type ComponentType } from "react";
+import { useRef, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import type { Root } from "fumadocs-core/page-tree";
 import { usePathname } from "next/navigation";
 
 import { DocsNav } from "@/components/site/docs-nav";
 import { HamburgerMenuLinearIcon } from "@/components/site/icons";
+import { SearchButton } from "@/components/site/site-search";
 import { iconButton, siteBar } from "@/components/site/styles";
 import { Wordmark } from "@/components/site/wordmark";
 import { figmaUrl, githubUrl } from "@/lib/shared";
@@ -14,14 +15,7 @@ import { cn } from "@/registry/habi/lib/utils";
 import { CloseBoldIcon } from "@/registry/habi/ui/icons";
 
 /** The phone menu: every docs page, over the whole screen. */
-export function SiteMenu({
-  tree,
-  search: Search,
-}: {
-  tree: Root;
-  /** The search button. Pressing it swaps the menu for the search dialog. */
-  search?: ComponentType<{ hideIfDisabled?: boolean; className?: string }>;
-}) {
+export function SiteMenu({ tree }: { tree: Root }) {
   const [open, setOpen] = useState(false);
   const searching = useRef(false);
 
@@ -56,14 +50,13 @@ export function SiteMenu({
           <div className={siteBar}>
             <Wordmark onClick={() => setOpen(false)} />
             <div className="ms-auto -me-3 flex">
-              {Search && (
-                <Dialog.Close
-                  render={<Search hideIfDisabled className={iconButton} />}
-                  onClick={() => {
-                    searching.current = true;
-                  }}
-                />
-              )}
+              {/* Swaps the menu for the search dialog. */}
+              <Dialog.Close
+                render={<SearchButton />}
+                onClick={() => {
+                  searching.current = true;
+                }}
+              />
               <Dialog.Close aria-label="Close menu" className={iconButton}>
                 <CloseBoldIcon />
               </Dialog.Close>

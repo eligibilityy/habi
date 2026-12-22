@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/registry/habi/lib/utils";
 
-// The sections have no index page, so each links to one of its pages, and is
-// marked current for any page inside it.
+// Each section is marked current for any page inside it.
 const sections = [
   {
     text: "Get started",
@@ -15,12 +14,12 @@ const sections = [
   },
   {
     text: "Foundations",
-    href: "/docs/foundations/color",
+    href: "/docs/foundations",
     match: ["/docs/foundations"],
   },
   {
     text: "Components",
-    href: "/docs/components/button",
+    href: "/docs/components",
     match: ["/docs/components"],
   },
 ];

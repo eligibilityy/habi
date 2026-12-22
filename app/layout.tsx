@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { appName, siteUrl } from "@/lib/shared";
 import { RootProvider } from "fumadocs-ui/provider/next";
+import SiteSearch from "@/components/site/site-search";
 import "./global.css";
 import "allo-font/allo.css";
 import "@fontsource/jetbrains-mono/400.css";
@@ -27,7 +28,12 @@ export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
-        <RootProvider theme={{ enabled: false }}>{children}</RootProvider>
+        <RootProvider
+          theme={{ enabled: false }}
+          search={{ SearchDialog: SiteSearch }}
+        >
+          {children}
+        </RootProvider>
       </body>
     </html>
   );
