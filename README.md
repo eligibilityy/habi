@@ -27,7 +27,7 @@ Habi components are copied into your project rather than installed as a package.
 
 To get started, follow the [installation guide](https://habi.yiliya.studio/docs/installation).
 
-Habi is built with React, Base UI, and Tailwind CSS. Support for other frameworks is planned.
+Habi is built with React, Base UI, and Tailwind CSS. To build it for another framework, see [Porting Habi](https://habi.yiliya.studio/docs/porting).
 
 ## Contributing
 

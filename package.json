@@ -21,6 +21,7 @@
     "format:check": "prettier --check .",
     "tokens": "node scripts/build-tokens.mjs",
     "icons": "node scripts/build-icons.mjs",
+    "check:porting": "node scripts/check-porting.mjs",
     "build:packages": "pnpm --filter \"./packages/*\" build",
     "registry": "node scripts/build-registry.mjs && shadcn build",
     "precommit": "node scripts/build-icons.mjs && node scripts/build-registry.mjs && prettier --write . && eslint && echo LINT_OK && next typegen && tsc --noEmit",
