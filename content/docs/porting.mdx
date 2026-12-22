@@ -148,7 +148,7 @@ Then do each component page's **Check by hand** list.
 
 Start with components that need no headless library: Badge, Card, Inset text, Notification, Phase banner and Warning text. Leave Modal, Select and Search for last, because they need focus handling and closing transitions.
 
-Keep the port in your own repo, and say how far along it is:
+Say how far along your port is, so people know what to expect:
 
 | Status       | Meaning                                                                                                           |
 | ------------ | ----------------------------------------------------------------------------------------------------------------- |
@@ -157,15 +157,19 @@ Keep the port in your own repo, and say how far along it is:
 | Partial      | Some components are ready                                                                                         |
 | Available    | Every component marked Built on the [roadmap](https://github.com/eligibilityy/habi/blob/main/ROADMAP.md) is ready |
 
-## Move a port into Habi's repo
+## Get your port listed
 
-A port can move in once someone commits to maintaining it. [Open an issue](https://github.com/eligibilityy/habi/issues) first to agree on where it goes. The port has to:
+Ports live in their authors' own repos, so the people who know the framework look after them. Habi lists them here. There are none yet.
 
-- **Cover every Built component,** or be labeled Partial.
+To add yours, [open an issue](https://github.com/eligibilityy/habi/issues) with its repo, framework, maintainer, status and the `@habi-ph/core` version it uses. The port has to:
+
 - **Import its classes** from `@habi-ph/core`, with none copied or changed.
-- **Pass Habi's tests** on its own example pages.
-- **Add a named maintainer** to `CODEOWNERS`.
-- **Arrive as a pull request from a fork.**
+- **Pass Habi's tests** for the components it has, with a link to a public run.
+- **Name a maintainer** who answers issues.
+- **Call itself a community port,** so nobody takes it for part of Habi.
+- **Use its own npm name.** `@habi-ph` is only for Habi's packages.
+
+A port comes off the list when nobody maintains it anymore.
 
 ## Keep up with Habi
 
