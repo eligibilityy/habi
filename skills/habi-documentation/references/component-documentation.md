@@ -13,7 +13,7 @@ What goes on a Habi component page, in what order, and how to write each section
 
 Every component page uses these sections, in this order, so pages are easy to compare. Keep a section short when there's little to say rather than dropping it. Examples and Content guidelines can be left out when there's nothing to put in them.
 
-1. **Frontmatter:** `title` and `description`.
+1. **Frontmatter:** `title`, `description` and `summary`.
 2. **Preview:** `<ComponentPreview name="<name>-demo" />`, with no heading.
 3. **When to use**
 4. **Installation**
@@ -51,6 +51,10 @@ One sentence, 15 words or fewer, saying what the component helps people do. It's
 
 - **Pattern:** "Lets people [do something], like [real example]." Use a different verb when it reads better: "Takes people…", "Shows…", "Tells people…".
 - **Not appearance:** "Lets people select one or more options", not "A small square that can be checked".
+
+### Summary
+
+The few words on the component's card on the Components page, and under its name in search. Aim for 10 words or fewer, and say what it does as an instruction: "Enter a mobile number, with +63 already filled in."
 
 ### When to use
 

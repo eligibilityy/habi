@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import NextLink from "next/link";
 
 import { cn } from "@/registry/habi/lib/utils";
-import { ArrowRightLinearIcon } from "@/registry/habi/ui/icons";
+import {
+  AltArrowRightLinearIcon,
+  ArrowRightLinearIcon,
+} from "@/registry/habi/ui/icons";
 
 /**
  * Real components shown as a picture. They can't be focused or pressed, and
@@ -29,11 +32,12 @@ type PictureCardProps = {
   /** What the picture shows. */
   children: ReactNode;
   pictureClassName?: string;
-  /**
-   * Bigger text with an arrow, for the main sections of the site. On narrow
-   * screens it's a row in a list, without the picture.
-   */
+  /** Bigger text with an arrow, for the main sections of the site. */
   large?: boolean;
+  /** On narrow screens, a row in a list, without the picture. */
+  list?: boolean;
+  /** The title's heading level, one below the heading above the cards. */
+  heading?: "h2" | "h3";
   className?: string;
 };
 
@@ -45,13 +49,15 @@ export function PictureCard({
   children,
   pictureClassName,
   large = false,
+  list = false,
+  heading: Heading = "h3",
   className,
 }: PictureCardProps) {
   return (
     <div
       className={cn(
         "relative flex flex-col overflow-hidden rounded-lg border border-border-subtle-01 bg-layer-01 hover:border-border-strong-01 has-focus-visible:focus-ring",
-        large &&
+        list &&
           "max-lg:rounded-none max-lg:border-0 max-lg:border-b max-lg:bg-transparent",
         className,
       )}
@@ -59,8 +65,9 @@ export function PictureCard({
       <Picture
         className={cn(
           "flex items-center justify-center bg-background-default",
-          large ? "h-50 max-lg:hidden" : "h-42",
+          large ? "h-50" : list ? "h-44" : "h-42",
           pictureClassName,
+          list && "max-lg:hidden",
         )}
       >
         {children}
@@ -68,10 +75,12 @@ export function PictureCard({
       <div
         className={cn(
           "flex flex-col gap-1",
-          large ? "p-6 max-lg:px-0 max-lg:py-4.5" : "px-5 py-4",
+          large ? "p-6" : "px-5 py-4",
+          list &&
+            (large ? "max-lg:px-0 max-lg:py-4.5" : "max-lg:ps-0 max-lg:pe-10"),
         )}
       >
-        <h3
+        <Heading
           className={cn(
             "flex items-center justify-between gap-4 text-text-primary",
             large ? "text-heading-sm" : "text-heading-xs",
@@ -87,7 +96,7 @@ export function PictureCard({
           {large && (
             <ArrowRightLinearIcon className="size-5 shrink-0 text-icon-interactive" />
           )}
-        </h3>
+        </Heading>
         <p
           className={cn(
             "text-text-secondary",
@@ -97,6 +106,9 @@ export function PictureCard({
           {description}
         </p>
       </div>
+      {list && !large && (
+        <AltArrowRightLinearIcon className="absolute end-0 top-1/2 size-5 -translate-y-1/2 text-icon-secondary lg:hidden" />
+      )}
     </div>
   );
 }

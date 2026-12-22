@@ -1,4 +1,4 @@
-import { llms, loader } from "fumadocs-core/source";
+import { loader } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 import { sectionFolders } from "./section-folders";
 import { docsRoute } from "./shared";
@@ -10,6 +10,9 @@ const docs = defineDocs({
   dir: "content/docs",
   docs: {
     schema: pageSchema.extend({
+      // A few words for the page's card and search result. Only pages listed
+      // on an opening page (Foundations and Components) need one.
+      summary: z.string().optional(),
       // "planned": designed in Figma, not built yet. The page shows a notice.
       status: z.enum(["planned"]).optional(),
     }),
@@ -26,10 +29,4 @@ export const source = loader({
   baseUrl: docsRoute,
   source: docs.toFumadocsSource(),
   plugins: [lucideIconsPlugin(), sectionFolders()],
-});
-
-export const docsLlms = llms(source, {
-  renderPage: async (page) => `# ${page.data.title} (${page.url})
-
-${await page.data.getText("processed")}`,
 });

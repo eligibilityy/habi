@@ -30,11 +30,37 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
 
   const MDX = page.data.body;
   const markdownUrl = `${page.url}.md`;
+  const content = (
+    <MDX
+      components={getMDXComponents({ a: createRelativeLink(source, page) })}
+    />
+  );
+
+  // The opening pages, Foundations and Components: cards across the page, with
+  // no table of contents.
+  if (page.data.full) {
+    return (
+      <DocsPage
+        full
+        breadcrumb={{ enabled: false }}
+        footer={{ enabled: false }}
+        tableOfContentPopover={{ enabled: false }}
+        className="gap-3 px-5 pt-8 pb-16 *:mx-auto *:w-full *:max-w-264 md:px-8 xl:px-14"
+      >
+        <DocsTitle className="text-[2.375rem] leading-[1.12] font-bold tracking-[-0.015em] sm:text-5xl sm:leading-[1.15]">
+          {page.data.title}
+        </DocsTitle>
+        <DocsDescription className="mb-0 sm:text-xl/7.5">
+          <span className="block max-w-190">{page.data.description}</span>
+        </DocsDescription>
+        <DocsBody>{content}</DocsBody>
+      </DocsPage>
+    );
+  }
 
   return (
     <DocsPage
       toc={page.data.toc}
-      full={page.data.full}
       slots={{
         toc: { provider: TOCProvider, main: DocsToc, popover: TOCPopover },
       }}
@@ -71,11 +97,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
             do.
           </Callout>
         )}
-        <MDX
-          components={getMDXComponents({
-            a: createRelativeLink(source, page),
-          })}
-        />
+        {content}
       </DocsBody>
     </DocsPage>
   );
