@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import { DocsTable } from "@/components/docs/docs-table";
 import * as icons from "@/registry/habi/ui/icons";
 import {
@@ -182,8 +184,14 @@ export function IconGallery() {
       {Object.entries(icons).map(([name, Icon]) => (
         <li key={name} className="flex flex-col items-center gap-2 text-center">
           <Icon className="size-6 text-icon-primary" />
-          <code className="font-mono text-mono-xs break-all text-text-secondary">
-            {name}
+          <code className="font-mono text-mono-xs text-text-secondary">
+            {/* Long names wrap between words on phones. */}
+            {name.split(/(?=[A-Z])/).map((word, index) => (
+              <Fragment key={index}>
+                {index > 0 && <wbr />}
+                {word}
+              </Fragment>
+            ))}
           </code>
         </li>
       ))}
