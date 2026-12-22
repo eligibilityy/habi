@@ -1,52 +1,50 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { useTreeContext } from "fumadocs-ui/contexts/tree";
 import {
-  SidebarItem,
-  SidebarSeparator,
-} from "fumadocs-ui/components/sidebar/base";
-import type { SidebarPageTreeComponents } from "fumadocs-ui/components/sidebar/page-tree";
+  SidebarCollapseTrigger,
+  SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
+} from "fumadocs-ui/layouts/notebook/slots/sidebar";
+import { usePathname } from "next/navigation";
 
-import { cn } from "@/registry/habi/lib/utils";
+import { DocsNav } from "@/components/site/docs-nav";
 
-function isCurrent(url: string, pathname: string) {
-  const strip = (path: string) => path.replace(/\/$/, "");
-  return strip(url) === strip(pathname);
-}
-
-/** A page link. The current page is blue and bold, on a grey pill. */
-function Item({ item }: Parameters<SidebarPageTreeComponents["Item"]>[0]) {
+/** The docs sidebar. Phones get the same pages from the top bar's menu. */
+function DocsSidebar() {
+  const { full: tree } = useTreeContext();
   const pathname = usePathname();
-  const current = isCurrent(item.url, pathname);
+  const ref = useRef<HTMLElement>(null);
+
+  // Bring the current page into view in the sidebar, without moving the page.
+  useEffect(() => {
+    const sidebar = ref.current;
+    const link = sidebar?.querySelector("[aria-current=page]");
+    if (!sidebar || !link) return;
+    const box = sidebar.getBoundingClientRect();
+    const { top, bottom } = link.getBoundingClientRect();
+    if (top < box.top || bottom > box.bottom) {
+      sidebar.scrollTop += top - box.top - box.height / 3;
+    }
+  }, [pathname]);
 
   return (
-    <SidebarItem
-      href={item.url}
-      external={item.external}
-      active={current}
-      className={cn(
-        "flex h-8 items-center rounded-control px-2 text-body-sm text-text-primary outline-none hover:bg-background-hover focus-visible:focus-ring",
-        current && "bg-layer-accent-01 text-label text-interactive-default",
-      )}
+    <aside
+      ref={ref}
+      id="nd-sidebar"
+      className="sticky top-(--fd-docs-row-2) h-[calc(var(--fd-docs-height)-var(--fd-docs-row-2))] w-(--fd-sidebar-width) justify-self-end overflow-y-auto overscroll-contain border-e border-border-subtle-01 px-4 py-8 [grid-area:sidebar] max-md:hidden md:layout:[--fd-sidebar-width:272px]"
     >
-      {item.name}
-    </SidebarItem>
+      <DocsNav tree={tree} />
+    </aside>
   );
 }
 
-/** A section label, like "Components", quieter than the pages under it. */
-function Separator({
-  item,
-}: Parameters<SidebarPageTreeComponents["Separator"]>[0]) {
-  return (
-    <SidebarSeparator className="mt-6 mb-1 px-2 text-body-sm text-text-secondary first:mt-0">
-      {item.icon}
-      {item.name}
-    </SidebarSeparator>
-  );
-}
-
-export const sidebarComponents: Partial<SidebarPageTreeComponents> = {
-  Item,
-  Separator,
+export const docsSidebar = {
+  provider: SidebarProvider,
+  root: DocsSidebar,
+  trigger: SidebarTrigger,
+  collapseTrigger: SidebarCollapseTrigger,
+  useSidebar,
 };

@@ -1,320 +1,269 @@
+import type { ReactNode } from "react";
 import NextLink from "next/link";
-import type { ComponentType, ReactNode, SVGProps } from "react";
 
-import { HabiMark } from "@/components/site/habi-mark";
-import { HeroShowcase } from "@/components/site/hero-showcase";
-import {
-  ConfirmationPreview,
-  FormPreview,
-  SearchPreview,
-} from "@/components/site/showcase";
+import { Picture, PictureCard } from "@/components/site/picture-card";
+import { SiteFooter } from "@/components/site/site-footer";
+import { figmaUrl } from "@/lib/shared";
+import DigitalIdCardDemo from "@/registry/habi/examples/digital-id-card-demo";
+import IdNumberInputDemo from "@/registry/habi/examples/id-number-input-demo";
+import MobileNumberInputDemo from "@/registry/habi/examples/mobile-number-input-demo";
+import NameFieldsDemo from "@/registry/habi/examples/name-fields-demo";
+import PaymentMethodPickerDemo from "@/registry/habi/examples/payment-method-picker-demo";
+import StatusTrackerDemo from "@/registry/habi/examples/status-tracker-demo";
 import { cn } from "@/registry/habi/lib/utils";
 import { Badge } from "@/registry/habi/ui/badge";
-import { buttonVariants } from "@/registry/habi/ui/button";
+import { Button, buttonVariants } from "@/registry/habi/ui/button";
+import { Checkbox } from "@/registry/habi/ui/checkbox";
+import { ChoiceLabel, Field } from "@/registry/habi/ui/field";
+import { ArrowRightLinearIcon } from "@/registry/habi/ui/icons";
 import { Link } from "@/registry/habi/ui/link";
-import {
-  Banknote2BoldIcon,
-  Smartphone2BoldIcon,
-} from "@/registry/habi/ui/icons";
-import {
-  BoltBoldIcon,
-  HeartBoldIcon,
-  LikeBoldIcon,
-  Rocket2BoldIcon,
-  SquareTopDownLinearIcon,
-  UsersGroupRoundedBoldIcon,
-  WidgetBoldIcon,
-} from "@/components/site/icons";
+import { Tag } from "@/registry/habi/ui/tag";
 
-const figmaUrl = "https://www.figma.com/design/D3nJzUeqpGlyMpimlesib6";
-const githubUrl = "https://github.com/eligibilityy/habi";
-
-type Icon = ComponentType<SVGProps<SVGSVGElement>>;
-
-const benefits: { icon: Icon; title: string; description: string }[] = [
-  {
-    icon: LikeBoldIcon,
-    title: "Easy-to-use services",
-    description:
-      "Calm, uncluttered pages where people find what they need and finish their task.",
-  },
-  {
-    icon: BoltBoldIcon,
-    title: "Faster to build",
-    description:
-      "Ready-made components, so teams spend their time on the service, not the buttons.",
-  },
-  {
-    icon: Banknote2BoldIcon,
-    title: "Saves public money",
-    description:
-      "Agencies reuse the same tested parts instead of paying to design them again.",
-  },
-  {
-    icon: UsersGroupRoundedBoldIcon,
-    title: "Accessible from the start",
-    description:
-      "Built to WCAG 2.2 AA, for keyboards, screen readers and zoomed-in text.",
-  },
-  {
-    icon: Smartphone2BoldIcon,
-    title: "Made for phones",
-    description:
-      "Designed for a mobile screen first, where most people use government services.",
-  },
-  {
-    icon: WidgetBoldIcon,
-    title: "Familiar across agencies",
-    description:
-      "The same look and behaviour everywhere, so people know what to expect.",
-  },
+const swatches = [
+  "bg-(--blue-100)",
+  "bg-(--blue-80)",
+  "bg-(--blue-60)",
+  "bg-(--gold-30)",
+  "bg-(--red-60)",
+  "bg-(--neutral-100)",
 ];
 
-const features: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  preview: ReactNode;
-}[] = [
-  {
-    eyebrow: "Easy-to-use services",
-    title: "People find the service they need, and finish what they started.",
-    description:
-      "Habi pages ask one thing at a time, in plain words, with fees and waiting times up front. Search suggests services as people type. Try it.",
-    preview: <SearchPreview />,
-  },
-  {
-    eyebrow: "Faster to build",
-    title: "Pre-built components let teams focus on the service.",
-    description:
-      "Form fields, search, file uploads and confirmations are ready to copy into your project. Each comes with guidance on when to use it, so teams spend their time on what makes their service different.",
-    preview: <FormPreview />,
-  },
-  {
-    eyebrow: "Accessible from the start",
-    title: "Every component works with a keyboard and a screen reader.",
-    description:
-      "Labels, focus, errors and announcements are built in. Each component's page says what Habi handles and what's left for you to do.",
-    preview: <ConfirmationPreview />,
-  },
-];
-
-function SectionHeading({
+function Section({
   id,
   title,
+  description,
   children,
 }: {
   id: string;
   title: string;
-  children?: ReactNode;
+  description: string;
+  children: ReactNode;
 }) {
   return (
-    <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
-      <h2
-        id={id}
-        className="text-4xl leading-tight font-bold tracking-[-0.015em] text-balance text-text-primary sm:text-5xl"
-      >
-        {title}
-      </h2>
-      {children && (
-        <div className="text-body-lg text-balance text-text-secondary">
-          {children}
-        </div>
-      )}
+    <section aria-labelledby={id} className="flex flex-col gap-6 sm:gap-7">
+      <div className="flex flex-col gap-1">
+        <h2
+          id={id}
+          className="text-2xl leading-8 font-bold tracking-[-0.015em] text-text-primary sm:text-[2rem] sm:leading-10"
+        >
+          {title}
+        </h2>
+        <p className="text-body-lg text-text-secondary">{description}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** Where one kind of reader starts. */
+function StartCard({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex min-w-0 flex-col items-start gap-5 rounded-lg border border-border-subtle-01 p-6 sm:p-8">
+      <div className="flex flex-col gap-1">
+        <h3 className="text-heading-sm text-text-primary">{title}</h3>
+        <p className="text-body-md text-text-secondary">{description}</p>
+      </div>
+      {children}
     </div>
   );
 }
 
 export default function HomePage() {
   return (
-    <div className="flex w-full flex-1 flex-col">
-      <section className="flex flex-col items-center gap-12 px-4 pt-16 sm:px-8 sm:pt-24">
-        <div className="flex max-w-3xl flex-col items-center gap-6 text-center">
-          <Badge kind="warning">Unofficial · Early preview</Badge>
-          <h1 className="text-5xl leading-[1.05] font-bold tracking-[-0.015em] text-balance text-text-primary sm:text-7xl">
-            Habi Design System
-          </h1>
-          <p className="text-body-lg text-balance text-text-secondary sm:text-xl/8">
-            An unofficial design system for building Philippine government
-            services. Habi gives teams ready-made components, a Figma library
-            and plain-language guidance, so services are easier to use and
-            faster to build.
-          </p>
-          <div className="mt-2 flex flex-col items-center gap-3 sm:flex-row">
-            <NextLink href="/docs" className={buttonVariants()}>
-              Get Started
-            </NextLink>
-            <a href={figmaUrl} className={buttonVariants({ kind: "tertiary" })}>
-              Figma File
-              <SquareTopDownLinearIcon />
-            </a>
-          </div>
-        </div>
-        <HeroShowcase />
-      </section>
-
-      <section
-        aria-labelledby="people"
-        className="border-t border-border-subtle-01 bg-layer-01 px-4 py-20 sm:px-8 sm:py-28"
-      >
-        <div className="mx-auto flex max-w-6xl flex-col gap-14">
-          <SectionHeading id="people" title="Designed for the people">
-            <p>
-              Most people use government services on a phone, often in a hurry,
-              and sometimes for the first time. Habi is built around them: pages
-              that ask one thing at a time, in words people use every day, and
-              that work however people use the web.
-            </p>
-          </SectionHeading>
-          <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map(({ icon: Icon, title, description }) => (
-              <li key={title} className="flex flex-col gap-3">
-                <Icon className="size-8 text-icon-interactive" />
-                <h3 className="text-heading-sm text-text-primary">{title}</h3>
-                <p className="text-body-md text-text-secondary">
-                  {description}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section
-        aria-label="What Habi does"
-        className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 py-20 sm:gap-28 sm:px-8 sm:py-28"
-      >
-        {features.map(({ eyebrow, title, description, preview }, index) => (
-          <article
-            key={eyebrow}
-            className="grid items-center gap-8 md:grid-cols-2 md:gap-16"
-          >
-            <div
-              className={cn(
-                "flex flex-col gap-4",
-                index % 2 === 1 && "md:order-last",
-              )}
-            >
-              <p className="text-label text-interactive-default">{eyebrow}</p>
-              <h2 className="text-3xl leading-tight font-bold tracking-[-0.015em] text-balance text-text-primary sm:text-4xl">
-                {title}
-              </h2>
-              <p className="text-body-lg text-text-secondary">{description}</p>
+    <>
+      <div className="mx-auto flex w-full max-w-310 flex-col gap-14 px-5 pt-8 pb-16 sm:gap-24 sm:px-8 sm:pt-18 sm:pb-28 xl:px-5">
+        <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <div className="flex flex-col gap-6 sm:gap-8">
+            <div className="flex flex-col gap-3 sm:gap-4">
+              <h1 className="text-[2.375rem] leading-[1.12] font-bold tracking-[-0.02em] text-balance text-text-primary sm:text-[4rem] sm:leading-[1.08]">
+                Habi Design System
+              </h1>
+              <p className="max-w-130 text-body-lg text-text-secondary sm:text-xl/8">
+                Components, styles and guidance for building Philippine
+                government services that everyone can use.
+              </p>
             </div>
-            <div className="min-w-0 rounded-card bg-background-default p-6 sm:p-10">
-              {preview}
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <NextLink href="/docs" className={buttonVariants()}>
+                Get started
+              </NextLink>
+              <NextLink
+                href="/docs/components/button"
+                className={buttonVariants({ kind: "tertiary" })}
+              >
+                Browse components
+              </NextLink>
             </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="px-4 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 rounded-xl text-center">
-          <Rocket2BoldIcon className="size-14 text-icon-interactive" />
-          <h2 className="text-4xl leading-tight font-bold tracking-[-0.015em] text-balance text-text-primary sm:text-5xl">
-            Early bird gets the worm
-          </h2>
-          <p className="max-w-xl text-body-lg text-balance text-text-secondary">
-            Habi is open source and still taking shape. Tell us what&apos;s
-            missing, what&apos;s confusing or what doesn&apos;t work.
-          </p>
-          <div className="mt-2 flex flex-col items-center gap-3 sm:flex-row">
-            <a href={`${githubUrl}/issues`} className={buttonVariants()}>
-              Open an issue on GitHub
-            </a>
-            <NextLink
-              href="/docs/installation"
-              className={buttonVariants({ kind: "tertiary" })}
-            >
-              Read the installation guide
-            </NextLink>
-          </div>
-        </div>
-      </section>
-
-      <SiteFooter />
-    </div>
-  );
-}
-
-function FooterColumn({
-  title,
-  links,
-}: {
-  title: string;
-  links: { label: string; href: string }[];
-}) {
-  return (
-    <div className="flex flex-col gap-3">
-      <h2 className="text-label text-text-primary">{title}</h2>
-      <ul className="flex flex-col gap-2">
-        {links.map(({ label, href }) => (
-          <li key={label}>
-            {href.startsWith("/") ? (
-              <Link size="small" standalone render={<NextLink href={href} />}>
-                {label}
-              </Link>
-            ) : (
-              <Link size="small" standalone href={href}>
-                {label}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="border-t border-border-subtle-01 bg-layer-01 px-4 py-12 sm:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10">
-        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
-          <div className="flex max-w-sm flex-col gap-3">
-            <p className="flex items-center gap-2 text-heading-xs text-text-primary">
-              <HabiMark mono className="h-5 w-[27px]" />
-              Habi Design System
-            </p>
             <p className="text-body-sm text-text-secondary">
-              An independent design concept. Not affiliated with or endorsed by
-              the Government of the Philippines.
+              Habi is unofficial and in early preview.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:gap-16">
-            <FooterColumn
-              title="Design system"
-              links={[
-                { label: "Introduction", href: "/docs" },
-                { label: "Installation", href: "/docs/installation" },
-                { label: "Foundations", href: "/docs/foundations/color" },
-                { label: "Components", href: "/docs/components/button" },
-              ]}
-            />
-            <FooterColumn
-              title="Open source"
-              links={[
-                { label: "GitHub", href: githubUrl },
-                { label: "Figma", href: figmaUrl },
-                {
-                  label: "MIT License",
-                  href: `${githubUrl}/blob/main/LICENSE`,
-                },
-              ]}
-            />
+
+          <Picture className="rounded-lg bg-highlight-default p-6 sm:p-7">
+            <div className="mx-auto flex max-w-md justify-center gap-5 sm:max-w-none">
+              <div className="flex w-86 shrink-0 [zoom:0.8] flex-col gap-6 sm:[zoom:0.72] lg:[zoom:0.7]">
+                <DigitalIdCardDemo />
+                <div className="flex flex-col items-start gap-5 rounded-card border border-border-subtle-01 bg-layer-01 p-6">
+                  <MobileNumberInputDemo />
+                  <Button className="max-sm:hidden">Send code</Button>
+                </div>
+              </div>
+              <div className="w-90 shrink-0 [zoom:0.72] max-sm:hidden lg:[zoom:0.7]">
+                <StatusTrackerDemo />
+              </div>
+            </div>
+          </Picture>
+        </section>
+
+        <Section
+          id="explore"
+          title="Explore Habi"
+          description="Start with the part you need."
+        >
+          <div className="grid gap-6 max-lg:gap-0 max-lg:border-t max-lg:border-border-subtle-01 lg:grid-cols-3">
+            <PictureCard
+              large
+              title="Foundations"
+              description="Color, type, spacing, icons and motion."
+              href="/docs/foundations/color"
+              pictureClassName="gap-10"
+            >
+              <span className="text-[5.5rem] leading-none font-bold tracking-[-0.03em] text-text-primary">
+                Aa
+              </span>
+              <span className="grid grid-cols-3 gap-2">
+                {swatches.map((color) => (
+                  <span
+                    key={color}
+                    className={cn("size-10 rounded-md xl:size-12", color)}
+                  />
+                ))}
+              </span>
+            </PictureCard>
+            <PictureCard
+              large
+              title="Components"
+              description="44 ready-made parts, each with guidance and code."
+              href="/docs/components/button"
+            >
+              <span className="grid grid-cols-[auto_auto] items-center justify-items-start gap-x-5 gap-y-5">
+                <Button>Continue</Button>
+                <Tag>Passport</Tag>
+                <Field>
+                  <ChoiceLabel>
+                    <Checkbox />I have a PhilID
+                  </ChoiceLabel>
+                </Field>
+                <Badge>New</Badge>
+              </span>
+            </PictureCard>
+            <PictureCard
+              large
+              title="Accessibility"
+              description="What Habi handles, and what’s left for you to do."
+              href="/docs/accessibility"
+            >
+              <span className="rounded-control bg-layer-01 px-4 py-3 text-body-md text-link-primary underline underline-offset-4 shadow-overlay focus-ring">
+                Skip to main content
+              </span>
+            </PictureCard>
           </div>
-        </div>
-        <p className="border-t border-border-subtle-01 pt-6 text-body-sm text-text-secondary">
-          Made with ♥ by{" "}
-          <Link
-            href="https://yiliya.studio"
-            target="_blank"
-            rel="noopener noreferer"
-          >
-            yiliya.studio
-          </Link>
-        </p>
+        </Section>
+
+        <Section
+          id="philippines"
+          title="Made for the Philippines"
+          description="Components for details that are particular to services here."
+        >
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+            <PictureCard
+              title="Mobile number input"
+              description="Has +63 already filled in."
+              href="/docs/components/mobile-number-input"
+            >
+              <div className="w-80 [zoom:0.75]">
+                <MobileNumberInputDemo />
+              </div>
+            </PictureCard>
+            <PictureCard
+              title="ID number input"
+              description="Groups numbers as they’re printed on the card."
+              href="/docs/components/id-number-input"
+            >
+              <div className="w-80 [zoom:0.75]">
+                <IdNumberInputDemo />
+              </div>
+            </PictureCard>
+            <PictureCard
+              title="Name fields"
+              description="Asks for middle name and suffix."
+              href="/docs/components/name-fields"
+              pictureClassName="items-start pt-6"
+            >
+              <div className="w-80 [zoom:0.75]">
+                <NameFieldsDemo />
+              </div>
+            </PictureCard>
+            <PictureCard
+              title="Payment method picker"
+              description="Shows every fee before people pay."
+              href="/docs/components/payment-method-picker"
+              pictureClassName="items-start pt-6"
+            >
+              <div className="w-95 [zoom:0.62]">
+                <PaymentMethodPickerDemo />
+              </div>
+            </PictureCard>
+          </div>
+        </Section>
+
+        <Section
+          id="start"
+          title="Start building"
+          description="Pick up the same parts in code or in Figma."
+        >
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
+            <StartCard
+              title="For developers"
+              description="Copy components into a React project with one command. The code is yours to change."
+            >
+              <code className="w-full rounded-md bg-background-default p-4 text-mono-sm wrap-anywhere text-text-primary">
+                npx shadcn@latest add https://habi.yiliya.studio/r/button.json
+              </code>
+              <Link
+                standalone
+                render={<NextLink href="/docs/installation" />}
+                className="inline-flex items-center gap-1.5"
+              >
+                Read the installation guide
+                <ArrowRightLinearIcon className="size-4.5" />
+              </Link>
+            </StartCard>
+            <StartCard
+              title="For designers"
+              description="Design with the same components, colors and text styles in Figma."
+            >
+              <Link
+                standalone
+                href={figmaUrl}
+                className="inline-flex items-center gap-1.5"
+              >
+                Open the Figma library
+                <ArrowRightLinearIcon className="size-4.5" />
+              </Link>
+            </StartCard>
+          </div>
+        </Section>
       </div>
-    </footer>
+      <SiteFooter />
+    </>
   );
 }

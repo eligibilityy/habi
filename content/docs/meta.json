@@ -1,13 +1,9 @@
 {
   "pages": [
-    "---Get started---",
-    "index",
-    "installation",
+    "(get-started)",
+    "foundations",
+    "components",
     "accessibility",
-    "porting",
-    "---Foundations---",
-    "...foundations",
-    "---Components---",
-    "...components"
+    "porting"
   ]
 }
