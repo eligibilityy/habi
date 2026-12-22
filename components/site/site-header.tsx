@@ -1,29 +1,18 @@
 "use client";
 
-import type { ComponentProps, ComponentType } from "react";
+import type { ComponentProps } from "react";
 import type { Root } from "fumadocs-core/page-tree";
 import { useTreeContext } from "fumadocs-ui/contexts/tree";
-import { useHomeLayout } from "fumadocs-ui/layouts/home";
-import { useNotebookLayout } from "fumadocs-ui/layouts/notebook";
 
 import { NavLinks } from "@/components/site/nav-links";
 import { SiteMenu } from "@/components/site/site-menu";
-import { iconButton, siteBar } from "@/components/site/styles";
+import { SearchButton, SearchField } from "@/components/site/site-search";
+import { siteBar } from "@/components/site/styles";
 import { Wordmark } from "@/components/site/wordmark";
 import { figmaUrl, githubUrl } from "@/lib/shared";
 import { cn } from "@/registry/habi/lib/utils";
 
-type SearchTrigger =
-  | {
-      sm: ComponentType<{ hideIfDisabled?: boolean; className?: string }>;
-      full: ComponentType<{ hideIfDisabled?: boolean; className?: string }>;
-    }
-  | false;
-
-type SiteHeaderProps = ComponentProps<"header"> & {
-  tree: Root;
-  search: SearchTrigger;
-};
+type SiteHeaderProps = ComponentProps<"header"> & { tree: Root };
 
 const outsideLink =
   "rounded-sm text-body-sm text-text-secondary outline-none hover:text-text-primary focus-visible:focus-ring max-md:hidden";
@@ -32,32 +21,22 @@ const outsideLink =
  * The top bar, the same on every page: the name and sections on the left, then
  * search, Figma and GitHub. On phones, search and the menu replace the links.
  */
-function SiteHeader({ tree, search, className, ...props }: SiteHeaderProps) {
+function SiteHeader({ tree, className, ...props }: SiteHeaderProps) {
   return (
     <header {...props} className={cn("sticky top-0 z-20", className)}>
       <div className={siteBar}>
         <Wordmark />
         <NavLinks />
         <div className="ms-auto flex items-center md:gap-4 lg:gap-6">
-          {search && (
-            <>
-              <search.full
-                hideIfDisabled
-                className="w-48 max-lg:hidden xl:w-64"
-              />
-              <search.sm
-                hideIfDisabled
-                className={cn(iconButton, "lg:hidden")}
-              />
-            </>
-          )}
+          <SearchField className="w-52 max-lg:hidden xl:w-64" />
+          <SearchButton className="lg:hidden" />
           <a href={figmaUrl} className={outsideLink}>
             Figma
           </a>
           <a href={githubUrl} className={outsideLink}>
             GitHub
           </a>
-          <SiteMenu tree={tree} search={search ? search.sm : undefined} />
+          <SiteMenu tree={tree} />
         </div>
       </div>
     </header>
@@ -66,7 +45,6 @@ function SiteHeader({ tree, search, className, ...props }: SiteHeaderProps) {
 
 /** The top bar inside Fumadocs' docs layout. */
 export function DocsHeader(props: ComponentProps<"header">) {
-  const { slots } = useNotebookLayout();
   const { full: tree } = useTreeContext();
 
   return (
@@ -74,7 +52,6 @@ export function DocsHeader(props: ComponentProps<"header">) {
       id="nd-subnav"
       {...props}
       tree={tree}
-      search={slots.searchTrigger}
       className="[grid-area:header] layout:[--fd-header-height:--spacing(16)]"
     />
   );
@@ -82,7 +59,5 @@ export function DocsHeader(props: ComponentProps<"header">) {
 
 /** The top bar inside Fumadocs' home layout. */
 export function HomeHeader({ tree }: { tree: Root }) {
-  const { slots } = useHomeLayout();
-
-  return <SiteHeader tree={tree} search={slots.searchTrigger} />;
+  return <SiteHeader tree={tree} />;
 }

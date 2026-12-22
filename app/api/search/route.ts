@@ -1,4 +1,6 @@
-import { source } from "@/lib/source";
-import { createFromSource } from "fumadocs-core/search/server";
+import { searchSite } from "@/lib/search";
 
-export const { GET } = createFromSource(source);
+export async function GET(request: Request) {
+  const query = new URL(request.url).searchParams.get("query")?.trim();
+  return Response.json(query ? await searchSite(query) : []);
+}
