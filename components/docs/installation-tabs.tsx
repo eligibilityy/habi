@@ -6,6 +6,11 @@ import { cn } from "@/registry/habi/lib/utils";
 export const tabClass =
   "text-label text-text-secondary hover:text-text-primary data-active:text-text-primary data-active:border-interactive-default focus-visible:outline-focus-default -mb-px flex h-12 items-center border-b-2 border-transparent px-3 focus-visible:outline-2 focus-visible:-outline-offset-2";
 
+export const tabPanelClass = cn(
+  "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-default",
+  "[&>:first-child]:mt-6 [&>:last-child]:mb-0",
+);
+
 /** Command and Manual tabs for a component page's Installation section. */
 export function InstallationTabs({ children }: { children: ReactNode }) {
   return (
@@ -31,13 +36,7 @@ export function InstallationTab({
   children: ReactNode;
 }) {
   return (
-    <Tabs.Panel
-      value={value}
-      className={cn(
-        "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-default",
-        "[&>:first-child]:mt-6 [&>:last-child]:mb-0",
-      )}
-    >
+    <Tabs.Panel value={value} className={tabPanelClass}>
       {children}
     </Tabs.Panel>
   );

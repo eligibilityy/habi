@@ -28,6 +28,7 @@ import {
 } from "@/components/docs/component-preview";
 import { DocsCard } from "@/components/docs/docs-card";
 import { FigmaExport } from "@/components/docs/figma-export";
+import { FrameworkTab, FrameworkTabs } from "@/components/docs/framework-tabs";
 import {
   InstallationTab,
   InstallationTabs,
@@ -61,6 +62,8 @@ export function getMDXComponents(components?: MDXComponents) {
     ComponentPreview,
     ComponentSource,
     FigmaExport,
+    FrameworkTab,
+    FrameworkTabs,
     InstallationTab,
     InstallationTabs,
     PropsTable,
