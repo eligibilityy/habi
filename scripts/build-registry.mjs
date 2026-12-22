@@ -2,6 +2,7 @@
 // everything that lists Habi's components, from the files themselves:
 //   - registry/habi/ui/*.variants.ts: copies of packages/core/src/variants/.
 //   - registry/habi/ui/icons.tsx: a copy of packages/icons/src/react.tsx.
+//   - registry/habi/lib/utils.ts: a copy of packages/core/src/cn.ts.
 //   - registry/habi/examples/index.ts: every demo, for <ComponentPreview>.
 //   - registry.json: every component, its packages and the Habi parts it
 //     uses, for `shadcn build`.
@@ -18,6 +19,7 @@ const EXAMPLES_DIR = "registry/habi/examples";
 const UI_DIR = "registry/habi/ui";
 const VARIANTS_DIR = "packages/core/src/variants";
 const ICONS = "packages/icons/src/react.tsx";
+const CN = "packages/core/src/cn.ts";
 const UTILS = "registry/habi/lib/utils.ts";
 const DOCS_DIR = "content/docs";
 const COMPONENT_DOCS_DIR = "content/docs/components";
@@ -69,6 +71,8 @@ for (const file of variantsFiles) {
     "typescript",
   );
 }
+
+await writeFormatted(UTILS, await readFile(CN, "utf8"), "typescript");
 
 // Components import this copy until @habi-ph/icons is on npm. Importing the
 // package before then would break every install that uses an icon.
